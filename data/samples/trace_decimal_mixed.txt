@@ -1,0 +1,5 @@
+# mix of decimal and hex, with pids
+P1 64
+P1 0x10A0
+P2 4096
+P2 0x1000

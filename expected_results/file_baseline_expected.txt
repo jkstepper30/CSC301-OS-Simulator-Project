@@ -1,0 +1,34 @@
+# File baseline - hand worked expected results for data/baseline/fs_script_baseline.txt
+# line | command                          | expected outcome
+1  | mkdir /docs                       | OK
+2  | mkfile /docs/notes.txt            | OK
+3  | write /docs/notes.txt Hello OS    | OK (8 bytes written, content "Hello OS")
+4  | append /docs/notes.txt !!         | OK (2 bytes written, content "Hello OS!!")
+5  | cat /docs/notes.txt               | OK -> Hello OS!!
+6  | ls /docs                          | OK -> notes.txt
+7  | mkdir /docs                       | ERROR already exists
+8  | rmdir /docs                       | ERROR directory not empty
+9  | cat /missing.txt                  | ERROR path not found
+10 | mkdir /docs/archive               | OK
+11 | ls /docs                          | OK -> archive/ notes.txt
+12 | rm /docs/notes.txt                | OK
+13 | rmdir /docs/archive               | OK
+14 | ls /docs                          | OK -> (empty)
+15 | mkfile /docs/todo.txt             | OK
+16 | ls /                              | OK -> docs/
+
+# totals
+commands: 16 (13 OK, 3 ERROR)
+bytes written: 10
+created: 4 (/docs, /docs/notes.txt, /docs/archive, /docs/todo.txt)
+deleted: 2 (/docs/notes.txt, /docs/archive)
+
+# final tree
+/
+  docs/
+    todo.txt   (0 bytes)
+
+# rules used
+- ls prints names in alphabetical order, directories end with /
+- rmdir only works on an empty directory
+- a failed command does not change anything

@@ -1,0 +1,13 @@
+# baseline memory trace (page size 256 bytes, 3 frames)
+# first 4 addresses are the ones quoted in the project doc, the rest are ours
+# lines are "address" or "pid address", hex (0x..) or decimal
+0x0040
+0x10A0
+0x0044
+0x20B0
+0x0048
+0x30C0
+0x10A4
+0x004C
+0x20B4
+0x30C4

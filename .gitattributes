@@ -1,0 +1,3 @@
+# keep windows scripts as CRLF and shell scripts as LF no matter who commits them
+*.bat text eol=crlf
+*.sh text eol=lf

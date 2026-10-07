@@ -1,0 +1,18 @@
+# baseline file system script (our own case until we get the official /docs/notes.txt sequence)
+# format: command path [text]
+mkdir /docs
+mkfile /docs/notes.txt
+write /docs/notes.txt Hello OS
+append /docs/notes.txt !!
+cat /docs/notes.txt
+ls /docs
+mkdir /docs
+rmdir /docs
+cat /missing.txt
+mkdir /docs/archive
+ls /docs
+rm /docs/notes.txt
+rmdir /docs/archive
+ls /docs
+mkfile /docs/todo.txt
+ls /

@@ -1,0 +1,4 @@
+mkdir /docs
+delete /docs
+write /docs/notes.txt
+mkdir docs
