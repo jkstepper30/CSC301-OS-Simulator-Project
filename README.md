@@ -59,6 +59,9 @@ java -cp out tests.TestRunner
 | Standards, review workflow, risks and next sprint | [Contributing](CONTRIBUTING.md), [risk register](docs/risk_register.md), and [assigned two-week backlog](docs/sprint_backlog.md) |
 | Small baseline inputs and expected results | [Baseline directory](data/baseline/) and [worked solutions](expected_results/worked_solutions.md) |
 
+The report keeps all required M1 sections in its main body, including the four-column traceability matrix
+in Section 3. Figures and tables follow their section's narrative; each figure links to its editable source.
+
 The report and design artifacts describe M1 deliverables and planned work. They do not imply that later
 manager algorithms, team sign-off, a remote CI run, a submission or a release tag have been completed.
 
@@ -180,3 +183,11 @@ third-party libraries or copied code. Student modification and verification: n/a
 **Sourced Tools - External Tool Entry:** Tool/source: GitHub and GitHub Actions (github.com). Access date: 10/1/2026.
 Purpose: version control, pull request reviews and automated test runs. Contribution: hosting and CI only.
 Student modification and verification: n/a. License/citation: n/a. Affected files/sections: .github/workflows/tests.yml.
+
+**Sourced Tools - External Tool Entry:** Tool/source: draw.io (diagrams.net web application, https://app.diagrams.net).
+Access date: 10/7/2026. Purpose: open editable architecture diagrams and export report figures. Contribution: loaded
+three native `.drawio` sources initially generated using Python's standard-library XML tools and exported their PNG figures.
+Student modification and verification: labels, styles, shape geometry and connector paths were checked against the
+diagram data embedded in each PNG; report images were verified as identical to those exports. License/citation:
+draw.io / diagrams.net, https://www.drawio.com. Affected files/sections: docs/diagrams/system_context.drawio,
+component_architecture.drawio, shared_data_model.drawio, their matching PNG exports, and M1 report Figures 1-3.

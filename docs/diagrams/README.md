@@ -18,4 +18,4 @@ Export settings: PNG, 200% zoom, Diagram size, white background, and Include a c
 
 To update a figure, open its `.drawio` file in draw.io, edit it, export a new PNG with the settings above, and replace the matching image in the report. Submit the `.drawio` files as the editable diagram sources.
 
-This note records the diagram technology. The existing Sourced Tools disclosures in the main README were left unchanged for the team's manual update.
+The main README and M1 report include a Sourced Tools entry for draw.io. Earlier disclosure entries remain as supplied by the team for its manual review.
