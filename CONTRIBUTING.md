@@ -36,7 +36,7 @@ Keep the code simple enough that anyone on the team can explain any file at the 
 - Every new algorithm or command gets a normal test and at least one boundary or invalid-input test, added to the right
   `*Tests.java` file in `src/tests/`.
 - Expected values come from a hand calculation that goes in `expected_results/`.
-- `sim test` (Windows) / `./sim.sh test` (Mac/Linux) must pass before you open a pull request.
+- `.\sim.bat test` (Windows PowerShell) / `sh sim.sh test` (Mac/Linux/Git Bash) must pass before you open a pull request.
 
 ## Branching and review workflow
 
@@ -57,17 +57,41 @@ Keep the code simple enough that anyone on the team can explain any file at the 
   and `git push --tags`.
 - Use the GitHub Issues / Project board for the sprint backlog. Link each pull request to its issue.
 
-## Setting up the repo the first time
+## Working in the existing GitHub checkout
 
-```
-cd OS_Simulator
-git init
-git add .
-git commit -m "Milestone 1 prototype"
-git branch -M main
-git remote add origin https://github.com/jkstepper30/CSC301-OS-Simulator-Project.git
-git push -u origin main
+Use `CSC301-OS-Simulator-Project` for ongoing development. It is already a Git repository with a remote;
+do not initialize it again or repeat the initial import from the separate `OS_Simulator` folder.
+
+Start by checking the checkout:
+
+```text
+cd CSC301-OS-Simulator-Project
+git status
+git remote -v
 ```
 
-Then in GitHub, go to Settings > Branches and add a rule for `main` that requires a pull request, 1 approval and passing status checks.
-Add every team member and the instructor as collaborators.
+Keep any existing changes on their intended feature branch. When the working tree is clean, update `main`
+before creating the task branch described above:
+
+```text
+git switch main
+git pull --ff-only
+git switch -c feature/short-description
+```
+
+Replace the example branch name with the backlog item's actual branch name. If `git pull --ff-only` cannot
+fast-forward, resolve the branch history with the project lead before continuing.
+
+A teammate who does not yet have a checkout can create a fresh copy:
+
+```text
+git clone https://github.com/jkstepper30/CSC301-OS-Simulator-Project.git
+cd CSC301-OS-Simulator-Project
+```
+
+Build and test with `.\sim.bat test` in Windows PowerShell or `sh sim.sh test` in Mac/Linux/Git Bash.
+Use `.\sim.bat` or `sh sim.sh` to open the dashboard.
+
+The project lead verifies that GitHub Settings > Branches requires a pull request, one approval and passing
+status checks for `main`, and that every team member and the instructor has the required collaborator access.
+These are setup checks, not a claim that remote permissions or branch protections have been verified.
