@@ -1,0 +1,8 @@
+[
+  {"pid":"A","arrival":0,"burst":3,"priority":3,"ioAfter":1,"ioDuration":2},
+  {"pid":"B","arrival":0.5,"burst":2,"priority":1,"ioAfter":0,"ioDuration":0},
+  {"pid":"C","arrival":1,"burst":1,"priority":2,"ioAfter":0,"ioDuration":0},
+  {"pid":"D","arrival":4,"burst":1,"priority":0,"ioAfter":0,"ioDuration":0},
+  {"pid":"E","arrival":4.5,"burst":0.5,"priority":4,"ioAfter":0,"ioDuration":0},
+  {"pid":"F","arrival":5,"burst":1.5,"priority":5,"ioAfter":0,"ioDuration":0}
+]

@@ -1,8 +1,14 @@
+/*
+ * Jonah Goodwine - Group 6
+ * Dr. Walters Williams
+ * CSC 301
+ * Milestone 2 - Executed CPU chart
+ */
 package dashboard;
 
 import managers.ProcessManager;
 import model.GanttSlice;
-
+import engine.SimTime;
 import javax.swing.JPanel;
 import java.awt.Color;
 import java.awt.Dimension;
@@ -10,79 +16,80 @@ import java.awt.Font;
 import java.awt.Graphics;
 import java.util.ArrayList;
 
-// draws the CPU gantt chart (FCFS preview for milestone 1)
-// every block has its label written in it so it doesnt rely on color alone
 public class GanttPanel extends JPanel {
-
-   // colors for the processes, IDLE is light grey and CS is dark grey
    static final Color[] COLORS = {
-      new Color(86, 132, 207), new Color(232, 145, 76), new Color(102, 176, 110), new Color(176, 112, 196),
-      new Color(214, 99, 120), new Color(70, 170, 180), new Color(190, 170, 80), new Color(140, 140, 160)
+      new Color(166, 193, 235), new Color(247, 194, 144), new Color(166, 216, 171),
+      new Color(207, 175, 222), new Color(238, 169, 183), new Color(155, 219, 226)
    };
+   ProcessManager manager;
+   ArrayList<GanttSlice> savedSlices = new ArrayList<GanttSlice>();
+   ArrayList<String> processIds = new ArrayList<String>();
 
-   // instance variables
-   ProcessManager pm;
-
-   public GanttPanel(ProcessManager pm){
-      this.pm = pm;
-      setPreferredSize(new Dimension(600, 140));
+   public GanttPanel(ProcessManager manager){
+      this.manager = manager;
+      refresh();
+      setPreferredSize(new Dimension(700, 155));
       setBackground(Color.WHITE);
+      getAccessibleContext().setAccessibleName("Executed CPU Gantt chart; the Gantt intervals table provides all labels and times");
    }
 
-   // methods
-   public void paintComponent(Graphics g){
-      super.paintComponent(g);
+   public void setManager(ProcessManager manager){
+      this.manager = manager;
+      refresh();
+   }
 
-      g.setColor(Color.BLACK);
-      g.setFont(new Font("SansSerif", Font.BOLD, 13));
-      g.drawString("CPU Gantt chart preview - FCFS, time in ms (other policies in milestone 2)", 15, 35);
+   public void refresh(){
+      savedSlices.clear();
+      ArrayList<GanttSlice> source = manager.getGantt();
+      for(int i = 0; i < source.size(); i++){
+         GanttSlice slice = source.get(i);
+         savedSlices.add(new GanttSlice(slice.getLabel(), slice.getStart(), slice.getEnd()));
+      }
+      processIds.clear();
+      for(int i = 0; i < manager.getProcesses().size(); i++) processIds.add(manager.getProcesses().get(i).getPid());
+      repaint();
+   }
 
-      if(pm.getProcesses().size() == 0){
-         g.setFont(new Font("SansSerif", Font.PLAIN, 12));
-         g.drawString("Load processes to see the chart.", 15, 65);
+   public void paintComponent(Graphics graphics){
+      super.paintComponent(graphics);
+      graphics.setColor(Color.BLACK);
+      graphics.setFont(new Font("SansSerif", Font.BOLD, 13));
+      graphics.drawString("Executed CPU intervals (ms)", 15, 28);
+      ArrayList<GanttSlice> slices = savedSlices;
+      if(slices.size() == 0){
+         graphics.drawString("Run or Step to produce execution intervals.", 15, 58);
          return;
       }
-
-      ArrayList<GanttSlice> chart = pm.fcfsPreview();
-      int end = chart.get(chart.size() - 1).getEnd();
-      int left = 15;
-      int top = 50;
-      int barHeight = 40;
-      double scale = (getWidth() - 40) / (double) end;
-
-      g.setFont(new Font("SansSerif", Font.PLAIN, 11));
-      for(int i = 0; i < chart.size(); i++){
-         GanttSlice s = chart.get(i);
-         int x = left + (int) (s.getStart() * scale);
-         int w = (int) (s.getLength() * scale);
-
-         g.setColor(colorFor(s.getLabel()));
-         g.fillRect(x, top, w, barHeight);
-         g.setColor(Color.BLACK);
-         g.drawRect(x, top, w, barHeight);
-
-         // label inside the block if it fits
-         if(w > 18)
-            g.drawString(s.getLabel(), x + 4, top + 24);
-
-         // time tick under the start of each block
-         g.drawString("" + s.getStart(), x - 2, top + barHeight + 15);
+      int end = slices.get(slices.size() - 1).getEnd();
+      if(end <= 0) return;
+      double scale = Math.max(1, getWidth() - 45) / (double) end;
+      graphics.setFont(new Font("SansSerif", Font.PLAIN, 11));
+      int lastTickX = -100;
+      for(int i = 0; i < slices.size(); i++){
+         GanttSlice slice = slices.get(i);
+         int x = 15 + (int) (slice.getStart() * scale);
+         int width = Math.max(1, (int) (slice.getLength() * scale));
+         graphics.setColor(colorFor(slice.getLabel()));
+         graphics.fillRect(x, 43, width, 38);
+         graphics.setColor(Color.BLACK);
+         graphics.drawRect(x, 43, width, 38);
+         if(graphics.getFontMetrics().stringWidth(slice.getLabel()) + 6 < width)
+            graphics.drawString(slice.getLabel(), x + 3, 67);
+         if(x - lastTickX >= 42){
+            graphics.drawString(SimTime.format(slice.getStart()), x, 98);
+            lastTickX = x;
+         }
       }
-      g.drawString("" + end, left + (int) (end * scale) - 4, top + barHeight + 15);
-      g.drawString("Legend: each block = pid, IDLE = cpu idle, CS = context switch", left, top + barHeight + 35);
+      graphics.drawString(SimTime.format(end), Math.max(15, getWidth() - 40), 114);
+      graphics.drawString("PID = running process; IDLE = no running process; CS = context switch.", 15, 135);
    }
 
    private Color colorFor(String label){
-      if(label.equals("IDLE"))
-         return new Color(225, 225, 225);
-      if(label.equals("CS"))
-         return new Color(120, 120, 120);
-
-      // same color every time for the same process (based on its input order)
-      for(int i = 0; i < pm.getProcesses().size(); i++){
-         if(pm.getProcesses().get(i).getPid().equals(label))
-            return COLORS[i % COLORS.length];
+      if(label.equals("IDLE")) return new Color(230, 230, 230);
+      if(label.equals("CS")) return new Color(180, 180, 180);
+      for(int i = 0; i < processIds.size(); i++){
+         if(processIds.get(i).equals(label)) return COLORS[i % COLORS.length];
       }
-      return Color.GRAY;
+      return Color.LIGHT_GRAY;
    }
 }

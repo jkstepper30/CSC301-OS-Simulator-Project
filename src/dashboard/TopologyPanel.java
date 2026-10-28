@@ -1,3 +1,9 @@
+/*
+ * Jonah Goodwine - Group 6
+ * Dr. Walters Williams
+ * CSC 301
+ * Milestone 2 - Planned network topology
+ */
 package dashboard;
 
 import managers.NetworkManager;

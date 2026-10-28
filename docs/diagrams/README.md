@@ -1,4 +1,6 @@
-# Architecture diagrams
+# Architecture diagrams from Milestone 1
+
+These are the retained M1 architecture figures and matching editable sources. The formerly planned M2 event engine is now implemented; use [current architecture notes](../architecture_notes.md) for the executable contract. The drawings preserve the M1 design snapshot rather than claiming to be updated M2 implementation diagrams.
 
 The M1 report embeds three black-and-white diagrams:
 

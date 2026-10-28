@@ -1,3 +1,9 @@
+/*
+Jonah Goodwine - Group 6
+Dr. Walters Williams
+CSC 301
+Milestone 2 Baseline Oracle Tests
+*/
 package tests;
 
 import tests.TestRunner.TestResult;
@@ -11,10 +17,12 @@ import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.ArrayList;
 import java.util.Scanner;
+import java.util.HashMap;
+import java.util.Locale;
+import engine.SimulationController;
 
 // checks the code against the hand worked files in expected_results/
-// only the parts that exist in milestone 1 are checked (FCFS + page numbers + command count)
-// the SJF/SRTF/RR/priority rows and FIFO/LRU columns get checked once those are built
+// M2 checks all CPU variants; memory and file execution remain later milestones
 public class BaselineTests {
 
    static final String G = "Baseline";
@@ -22,28 +30,33 @@ public class BaselineTests {
    public static ArrayList<TestResult> runAll(){
       ArrayList<TestResult> r = new ArrayList<TestResult>();
 
-      // FCFS rows in process_baseline_expected.csv vs the FCFS preview
-      ProcessManager pm = new ProcessManager(new EventLog(), new SimClock());
-      pm.load("data/baseline/processes_baseline.csv");
-      pm.fcfsPreview();
-      ArrayList<String[]> actual = pm.getResultRows();
+      // all six policy variants are checked against the original hand-worked CSV
+      String[] names = {"FCFS", "SJF", "SRTF", "RR_q4", "PRIORITY_NP", "PRIORITY_P"};
+      String[] policies = {"FCFS", "SJF", "SRTF", "RR", "Priority (aging)", "Priority (aging)"};
       ArrayList<String[]> expected = readCsv("expected_results/process_baseline_expected.csv");
-
-      int row = 0;
-      for(int i = 0; i < expected.size(); i++){
-         String[] e = expected.get(i);
-         if(!e[0].equals("FCFS"))
-            continue;
-         String[] a = actual.get(row);
-         // e = algorithm,pid,start,completion,turnaround,waiting,response
-         // a = pid,arrival,burst,start,completion,turnaround,waiting,response
-         String exp = e[1] + " " + e[2] + " " + e[3] + " " + e[4] + " " + e[5] + " " + e[6];
-         String act = a[0] + " " + a[3] + " " + a[4] + " " + a[5] + " " + a[6] + " " + a[7];
-         r.add(new TestResult(G, "FCFS " + e[1] + " (pid start completion TAT WT RT)", exp, act));
-         row++;
+      for(int policy = 0; policy < names.length; policy++){
+         HashMap<String, String> config = SchedulingTests.settings(policies[policy], "4", "0");
+         config.put("priorityPreemptive", "" + (policy != 4));
+         SimulationController controller = SchedulingTests.controller("data/baseline/processes_baseline.csv", config, "100");
+         controller.runToEnd();
+         ProcessManager manager = SchedulingTests.process(controller);
+         ArrayList<String[]> actual = manager.getResultRows();
+         int row = 0;
+         for(int i = 0; i < expected.size(); i++){
+            String[] e = expected.get(i);
+            if(!e[0].equals(names[policy]))
+               continue;
+            String[] a = actual.get(row);
+            String wanted = e[1];
+            String got = a[0];
+            for(int column = 2; column < e.length; column++){
+               wanted += " " + String.format(Locale.ROOT, "%.2f", Double.parseDouble(e[column]));
+               got += " " + String.format(Locale.ROOT, "%.2f", Double.parseDouble(a[column + 1]));
+            }
+            r.add(new TestResult(G, names[policy] + " " + e[1] + " start completion TAT WT RT", wanted, got));
+            row++;
+         }
       }
-      r.add(new TestResult(G, "FCFS average waiting", "8.75", String.format("%.2f", pm.average("waiting"))));
-      r.add(new TestResult(G, "FCFS average turnaround", "15.25", String.format("%.2f", pm.average("turnaround"))));
 
       // page numbers in memory_baseline_expected.csv vs the trace
       MemoryManager mm = new MemoryManager(new EventLog(), new SimClock());
@@ -69,18 +82,20 @@ public class BaselineTests {
    static ArrayList<String[]> readCsv(String path){
       ArrayList<String[]> rows = new ArrayList<String[]>();
       try {
-         Scanner in = new Scanner(new File(path));
-         if(in.hasNextLine())
-            in.nextLine();
-         while(in.hasNextLine()){
-            String line = in.nextLine().trim();
+         Scanner keyboard = new Scanner(new File(path));
+         if(keyboard.hasNextLine())
+            keyboard.nextLine();
+         while(keyboard.hasNextLine()){
+            String line = keyboard.nextLine().trim();
             if(!line.equals(""))
                rows.add(line.split(","));
          }
-         in.close();
+         keyboard.close();
       } catch (FileNotFoundException e){
-         System.out.println("Missing expected results file: " + path);
+         throw new IllegalStateException("Missing expected results file: " + path, e);
       }
+      if(rows.size() == 0)
+         throw new IllegalStateException("Expected results file has no data rows: " + path);
       return rows;
    }
 
@@ -88,13 +103,13 @@ public class BaselineTests {
    static int countExpectedCommands(){
       int count = 0;
       try {
-         Scanner in = new Scanner(new File("expected_results/file_baseline_expected.txt"));
-         while(in.hasNextLine()){
-            String line = in.nextLine().trim();
+         Scanner keyboard = new Scanner(new File("expected_results/file_baseline_expected.txt"));
+         while(keyboard.hasNextLine()){
+            String line = keyboard.nextLine().trim();
             if(line.matches("^[0-9]+\\s+\\|.*"))
                count++;
          }
-         in.close();
+         keyboard.close();
       } catch (FileNotFoundException e){
          System.out.println("Missing expected results file");
       }

@@ -1,25 +1,33 @@
+/*
+Jonah Goodwine - Group 6
+Dr. Walters Williams
+CSC 301
+Shared Simulation Clock
+*/
 package engine;
 
-// the one shared simulation clock
-// 1 tick = 1 simulated ms, it never waits on real time
+// the controller advances this clock; one tick is 0.1 ms
 public class SimClock {
+   private int time = 0;
 
-   // instance variables
-   int time = 0;
-
-   // methods
    public int getTime(){
       return time;
    }
 
    public void tick(){
-      time++;
+      advance(1);
    }
 
-   // for jumping ahead (context switch cost, page fault delay etc. later on)
    public void advance(int amount){
-      if(amount > 0)
-         time += amount;
+      if(amount < 0)
+         throw new IllegalArgumentException("Cannot move time backward");
+      time = Math.addExact(time, amount);
+   }
+
+   public void setTime(int newTime){
+      if(newTime < time)
+         throw new IllegalArgumentException("Cannot move time backward");
+      time = newTime;
    }
 
    public void reset(){

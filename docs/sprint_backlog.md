@@ -1,5 +1,7 @@
 # Sprint backlog - next 2 weeks (Milestone 2: Process Manager and Simulation Core)
 
+M2 update: the original assigned backlog below is retained as planning history. Current four-share ownership is in [M2 team tasks](m2_team_tasks.md), and completion evidence belongs in [M2 review checklist](m2_review_checklist.md). Local implementation does not establish human review, an agreed meeting time, remote CI or release approval.
+
 Sprint goal: run the required CPU scheduling policies through the shared engine and dashboard, with correct
 fractional context-switch costs, metrics, Gantt charts, and tests against hand-worked results.
 
@@ -20,7 +22,7 @@ approval. Zay coordinates regression testing, but that does not replace each ass
 | S3 | 1 | Non-preemptive SJF | Hamza | Zay | 2 | Results match the SJF baseline, including arrival and tie cases |
 | S4 | 2 | SRTF; preempt on arrival only when remaining time is shorter | Hamza | Jude | 2 | Results match the SRTF baseline; equal remaining time keeps the current process; preemption count is correct |
 | S5 | 2 | Round Robin with quantum q and context-switch cost cs | Hamza | Zay | 3 | RR q=4 baseline passes; simultaneous arrival/quantum expiry and fractional cs tests pass |
-| S6 | 2 | Priority with aging; document the aging rule and preemption choice | Hamza | Jude | 3 | Priority baseline passes under stated assumptions; tests demonstrate starvation without aging and progress with aging |
+| S6 | 2 | Priority with aging; document the aging rule and preemption choice | Hamza | Jude | 3 | Priority baseline passes under stated assumptions; tests demonstrate long waiting without aging and earlier progress with aging |
 | S7 | 1 | Account for context-switch overhead and idle time separately | Hamza | Juvan | 1 | Timeline totals reconcile with elapsed time; fractional overhead and idle are reported separately |
 | S8 | 2 | Per-process metrics and CSV results: start, completion, waiting, turnaround, response, dispatch count, preemption count and final state | Jonah | Hamza | 2 | Dashboard and CSV use engine results and explicit ms units; hand-worked values match |
 | S9 | 2 | System metrics: throughput, CPU utilization, idle time, cs overhead, averages and queue length | Jonah | Juvan | 2 | Results and Overview display consistent units and values; totals and averages match checked examples |

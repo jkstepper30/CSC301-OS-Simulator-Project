@@ -1,3 +1,9 @@
+/*
+Jonah Goodwine - Group 6
+Dr. Walters Williams
+CSC 301
+File Script Prototype Timing Adapter
+*/
 package managers;
 
 import engine.BaseManager;
@@ -88,18 +94,18 @@ public class FileManager extends BaseManager {
    public boolean load(String filePath){
       errors.clear();
       ArrayList<FileCommand> temp = new ArrayList<FileCommand>();
-      Scanner in;
+      Scanner keyboard;
 
       try {
-         in = new Scanner(new File(filePath));
+         keyboard = new Scanner(new File(filePath));
       } catch (FileNotFoundException e){
          errors.add("File not found: " + filePath);
          return false;
       }
 
       int lineNum = 0;
-      while(in.hasNextLine()){
-         String line = in.nextLine().trim();
+      while(keyboard.hasNextLine()){
+         String line = keyboard.nextLine().trim();
          lineNum++;
 
          if(line.equals("") || line.startsWith("#"))
@@ -109,7 +115,7 @@ public class FileManager extends BaseManager {
          if(c != null)
             temp.add(c);
       }
-      in.close();
+      keyboard.close();
 
       if(errors.size() == 0 && temp.size() == 0)
          errors.add("Script has no commands");
@@ -182,8 +188,12 @@ public class FileManager extends BaseManager {
 
    // milestone 1: one command per tick, just logged as queued
    public void step(int time){
-      if(time < commands.size()){
-         FileCommand c = commands.get(time);
+      // the M1 observation stays one per millisecond; the shared clock uses 0.1 ms ticks
+      if(time < 0 || time % 10 != 0)
+         return;
+      int index = time / 10;
+      if(index < commands.size()){
+         FileCommand c = commands.get(index);
          logEventAt(time, "COMMAND", c.getPath(), c.getCommand(), "-", "QUEUED", "PENDING", 0,
             c.toString() + " (runs in milestone 3)");
       }

@@ -1,8 +1,13 @@
+/*
+ * Jonah Goodwine - Group 6
+ * Dr. Walters Williams
+ * CSC 301
+ * Milestone 2 - Manager workspaces
+ */
 package dashboard;
 
 import engine.Manager;
 import tests.TestRunner;
-
 import javax.swing.BorderFactory;
 import javax.swing.BoxLayout;
 import javax.swing.JButton;
@@ -18,211 +23,178 @@ import javax.swing.JTextField;
 import javax.swing.table.DefaultTableModel;
 import java.awt.BorderLayout;
 import java.awt.FlowLayout;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import java.io.File;
-import java.io.FileNotFoundException;
 import java.io.PrintWriter;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 
-// one workspace tab for a manager: inputs, policy + settings, controls, state table, visual, metrics
-// the same class is used for all 7 tabs since every manager follows the Manager interface
 public class ManagerPanel extends JPanel {
-
-   // instance variables
    Dashboard dash;
    Manager manager;
    JTextField fileField;
    JComboBox<String> policyBox;
    HashMap<String, JTextField> configFields = new LinkedHashMap<String, JTextField>();
    DefaultTableModel tableModel;
-   JTable table;
    JPanel visual;
-   JTextArea infoArea = new JTextArea(6, 40);
+   JTextArea infoArea = new JTextArea(5, 40);
 
    public ManagerPanel(Dashboard dash, Manager manager, String defaultFile, JPanel visual){
       this.dash = dash;
       this.manager = manager;
       this.visual = visual;
       setLayout(new BorderLayout());
-
       add(buildInputs(defaultFile), BorderLayout.NORTH);
-
-      // middle: state table on top, visual underneath
-      tableModel = new DefaultTableModel(manager.getTableHeaders(), 0){
-         public boolean isCellEditable(int row, int col){
-            return false;
-         }
-      };
-      table = new JTable(tableModel);
-      JScrollPane tableScroll = new JScrollPane(table);
-      tableScroll.setBorder(BorderFactory.createTitledBorder(manager.getName() + " state"));
-      visual.setBorder(BorderFactory.createTitledBorder(manager.getName() + " visualization"));
-
-      JSplitPane split = new JSplitPane(JSplitPane.VERTICAL_SPLIT, tableScroll, visual);
+      tableModel = ResultsPanel.tableModel(manager.getTableHeaders());
+      JTable table = new JTable(tableModel);
+      table.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
+      for(int i = 0; i < table.getColumnCount(); i++) table.getColumnModel().getColumn(i).setPreferredWidth(100);
+      JScrollPane state = new JScrollPane(table);
+      state.setBorder(BorderFactory.createTitledBorder(manager.getName() + " state (times in ms)"));
+      visual.setBorder(BorderFactory.createTitledBorder("Executed process chart / planned manager visual"));
+      JSplitPane split = new JSplitPane(JSplitPane.VERTICAL_SPLIT, state, visual);
       split.setResizeWeight(0.5);
       add(split, BorderLayout.CENTER);
-
       infoArea.setEditable(false);
-      JScrollPane infoScroll = new JScrollPane(infoArea);
-      infoScroll.setBorder(BorderFactory.createTitledBorder("Metrics and validation"));
-      add(infoScroll, BorderLayout.SOUTH);
+      JScrollPane info = new JScrollPane(infoArea);
+      info.setBorder(BorderFactory.createTitledBorder("Metrics and validation"));
+      add(info, BorderLayout.SOUTH);
    }
 
-   // methods
-   private JPanel buildInputs(String defaultFile){
+   private JButton actionButton(String title, final String command){
+      JButton button = new JButton(title);
+      button.addActionListener(new ActionListener(){
+         public void actionPerformed(ActionEvent event){
+            if(command.equals("browse")) browse();
+            if(command.equals("load")) loadFile();
+            if(command.equals("apply")) applySettings();
+            if(command.equals("run")) dash.runSim();
+            if(command.equals("reset")) dash.resetSim();
+            if(command.equals("test")) runTests();
+            if(command.equals("export")) exportCsv();
+         }
+      });
+      return button;
+   }
+
+   private JPanel buildInputs(String path){
       JPanel top = new JPanel();
       top.setLayout(new BoxLayout(top, BoxLayout.Y_AXIS));
-      top.setBorder(BorderFactory.createTitledBorder(manager.getName() + " Manager - inputs and controls"));
-
-      // row 1: input file
-      JPanel row1 = new JPanel(new FlowLayout(FlowLayout.LEFT));
-      fileField = new JTextField(defaultFile, 32);
-      JButton browseButton = new JButton("Browse...");
-      JButton loadButton = new JButton("Load");
-      browseButton.addActionListener(e -> browse());
-      loadButton.addActionListener(e -> loadFile());
-      row1.add(new JLabel("Input file:"));
-      row1.add(fileField);
-      row1.add(browseButton);
-      row1.add(loadButton);
-
-      // row 2: policy and the manager's own settings
-      JPanel row2 = new JPanel(new FlowLayout(FlowLayout.LEFT));
+      String heading = manager.getName() + " inputs and controls";
+      if(!manager.getName().equals("Process")) heading += " - parser/demo, full execution is planned";
+      top.setBorder(BorderFactory.createTitledBorder(heading));
+      JPanel files = new JPanel(new FlowLayout(FlowLayout.LEFT));
+      fileField = new JTextField(path, 40);
+      files.add(new JLabel("Input file:"));
+      files.add(fileField);
+      files.add(actionButton("Browse", "browse"));
+      files.add(actionButton("Validate and load", "load"));
+      top.add(files);
+      JPanel policy = new JPanel(new FlowLayout(FlowLayout.LEFT));
       policyBox = new JComboBox<String>(manager.getPolicies());
-      row2.add(new JLabel("Policy:"));
-      row2.add(policyBox);
-
+      policyBox.setSelectedItem(manager.getConfigValue("policy"));
+      policy.add(new JLabel("Policy:"));
+      policy.add(policyBox);
       String[] keys = manager.getConfigKeys();
       for(int i = 0; i < keys.length; i++){
-         if(keys[i].equals("policy"))
-            continue;
-         JTextField field = new JTextField(manager.getConfigValue(keys[i]), 4);
+         if(keys[i].equals("policy")) continue;
+         JTextField field = new JTextField(manager.getConfigValue(keys[i]), 5);
          configFields.put(keys[i], field);
-         row2.add(new JLabel(keys[i] + ":"));
-         row2.add(field);
+         policy.add(new JLabel(keys[i] + ":"));
+         policy.add(field);
       }
-      JButton applyButton = new JButton("Apply Settings");
-      applyButton.addActionListener(e -> applySettings());
-      row2.add(applyButton);
-
-      // row 3: run / reset / test / export for just this manager
-      JPanel row3 = new JPanel(new FlowLayout(FlowLayout.LEFT));
-      JButton runButton = new JButton("Run This Manager");
-      JButton resetButton = new JButton("Reset");
-      JButton testButton = new JButton("Run Tests");
-      JButton exportButton = new JButton("Export CSV");
-      runButton.addActionListener(e -> runManager());
-      resetButton.addActionListener(e -> resetManager());
-      testButton.addActionListener(e -> runTests());
-      exportButton.addActionListener(e -> exportCsv());
-      row3.add(runButton);
-      row3.add(resetButton);
-      row3.add(testButton);
-      row3.add(exportButton);
-
-      top.add(row1);
-      top.add(row2);
-      top.add(row3);
+      top.add(policy);
+      JPanel actions = new JPanel(new FlowLayout(FlowLayout.LEFT));
+      actions.add(actionButton("Apply settings and reset", "apply"));
+      if(manager.getName().equals("Process")) actions.add(actionButton("Run shared simulation", "run"));
+      actions.add(actionButton("Reset shared simulation", "reset"));
+      String testLabel = "Run tests";
+      if(manager.getName().equals("Process")) testLabel = "Run scheduler tests";
+      actions.add(actionButton(testLabel, "test"));
+      actions.add(actionButton("Export state CSV", "export"));
+      top.add(actions);
+      if(manager.getName().equals("Process")){
+         top.add(new JLabel("  Time settings use ms. priorityPreemptive is true/false. Apply settings before Run or Compare."));
+      }
       return top;
    }
 
    private void browse(){
       JFileChooser chooser = new JFileChooser(new File("data"));
-      if(chooser.showOpenDialog(this) == JFileChooser.APPROVE_OPTION)
-         fileField.setText(chooser.getSelectedFile().getPath());
+      if(chooser.showOpenDialog(this) == JFileChooser.APPROVE_OPTION) fileField.setText(chooser.getSelectedFile().getPath());
    }
 
    private void loadFile(){
+      if(!dash.prepareEdit()) return;
       String path = fileField.getText().trim();
-      if(path.equals("")){
-         dash.error("Pick an input file first.");
-         return;
-      }
-
+      if(path.length() == 0){ dash.error("Choose an input file first."); return; }
       if(manager.load(path)){
-         dash.getController().setScenarioName(new File(path).getName());
-         dash.info(manager.getName() + ": loaded " + manager.getTableRows().size() + " rows from " + path);
+         dash.scenarioChanged(new File(path).getName());
+         if(manager.getName().equals("Process")) dash.builder.copyFromManager();
+         dash.info("Loaded " + path + ". The shared run was reset.");
       } else {
-         dash.error(manager.getName() + " could not load the file:\n\n" + problemsText());
+         dash.error("Input rejected; loaded state is unchanged.\n" + problemsText());
+         dash.refreshAll();
       }
-      dash.refreshAll();
    }
 
    private void applySettings(){
-      HashMap<String, String> newConfig = new HashMap<String, String>();
-      newConfig.put("policy", (String) policyBox.getSelectedItem());
-      for(String key : configFields.keySet())
-         newConfig.put(key, configFields.get(key).getText());
-
-      if(!manager.configure(newConfig))
-         dash.error("Settings not applied:\n\n" + problemsText());
-      dash.refreshAll();
-   }
-
-   // runs only this manager from 0 to the stop time (manager level testing)
-   private void runManager(){
-      manager.reset();
-      manager.run(dash.getStopTime());
-      dash.refreshAll();
-   }
-
-   private void resetManager(){
-      manager.reset();
-      dash.refreshAll();
+      if(!dash.prepareEdit()) return;
+      HashMap<String, String> values = new HashMap<String, String>();
+      values.put("policy", (String) policyBox.getSelectedItem());
+      for(String key : configFields.keySet()) values.put(key, configFields.get(key).getText().trim());
+      if(manager.configure(values)){
+         dash.scenarioChanged(dash.getController().getScenarioName());
+      } else {
+         dash.error("Settings rejected; active settings are unchanged.\n" + problemsText());
+         dash.refreshAll();
+      }
    }
 
    private void runTests(){
-      String[] groups = TestRunner.GROUPS;
-      for(int i = 0; i < groups.length; i++){
-         if(groups[i].equals(manager.getName())){
+      if(manager.getName().equals("Process")){
+         dash.runTestsFor("Scheduling");
+         return;
+      }
+      for(int i = 0; i < TestRunner.GROUPS.length; i++){
+         if(TestRunner.GROUPS[i].equals(manager.getName())){
             dash.runTestsFor(manager.getName());
             return;
          }
       }
-      dash.info("The " + manager.getName() + " test suite gets added when this manager is built (see the sprint backlog).");
+      dash.info("This manager's execution tests are planned for its implementation milestone.");
    }
 
    private void exportCsv(){
+      if(!dash.prepareEdit()) return;
       new File("exports").mkdirs();
       String path = "exports/" + manager.getName().toLowerCase() + "_state.csv";
       try {
-         PrintWriter out = new PrintWriter(path);
-         out.print(manager.export("csv"));
-         out.close();
+         RunExports.writeTable(path, manager.getTableHeaders(), manager.getTableRows());
          dash.info("Saved " + path);
-      } catch (FileNotFoundException e){
-         dash.error("Could not save " + path);
+      } catch(Exception exception){
+         dash.error("Export failed: " + exception.getMessage());
       }
    }
 
    private String problemsText(){
+      StringBuilder text = new StringBuilder();
       ArrayList<String> problems = manager.validate();
-      String str = "";
-      for(int i = 0; i < problems.size(); i++)
-         str += problems.get(i) + "\n";
-      return str;
+      for(int i = 0; i < problems.size(); i++) text.append(problems.get(i)).append('\n');
+      return text.toString();
    }
 
-   // reload the table and the metrics box from the manager
    public void refresh(){
-      tableModel.setRowCount(0);
-      ArrayList<String[]> rows = manager.getTableRows();
-      for(int i = 0; i < rows.size(); i++)
-         tableModel.addRow(rows.get(i));
-
-      policyBox.setSelectedItem(manager.getConfigValue("policy"));
-
-      String text = "Status: " + manager.getStatus() + "\n";
-      HashMap<String, String> m = manager.metrics();
-      for(String key : m.keySet())
-         text += key + ": " + m.get(key) + "\n";
-
-      ArrayList<String> problems = manager.validate();
-      for(int i = 0; i < problems.size(); i++)
-         text += problems.get(i) + "\n";
-      infoArea.setText(text);
-
-      visual.repaint();
+      ResultsPanel.fill(tableModel, manager.getTableRows());
+      StringBuilder text = new StringBuilder("Status: " + manager.getStatus() + "\n");
+      HashMap<String, String> metrics = manager.metrics();
+      for(String key : metrics.keySet()) text.append(key).append(": ").append(metrics.get(key)).append('\n');
+      text.append(problemsText());
+      infoArea.setText(text.toString());
+      if(visual instanceof GanttPanel) ((GanttPanel) visual).refresh();
+      else visual.repaint();
    }
 }

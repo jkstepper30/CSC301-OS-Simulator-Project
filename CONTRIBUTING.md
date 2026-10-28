@@ -9,6 +9,7 @@ Keep the code simple enough that anyone on the team can explain any file at the 
 - Opening brace on the same line: `public void step(int time){`, `if(x > 0){`, `} else {`
 - A one-line `if` or `for` body can skip the braces, but put it on the next line, indented.
 - One public class per file, with the file named after the class.
+- Use Jonah's undergraduate style: explicit loops and readable helpers, no lambdas or streams. Ordinary Java collections and explicit Swing listeners are appropriate; avoid unnecessary frameworks or clever expressions.
 
 **Naming**
 - Classes are `PascalCase` (`ProcessManager`). Methods and variables are `camelCase` (`loadFile`, `readyQueue`).
@@ -21,10 +22,14 @@ Keep the code simple enough that anyone on the team can explain any file at the 
 - Put a comment at the top of every class saying what it does and which milestone it belongs to.
 - Comment the *why*, especially rules like tie breakers and time units.
 - Use `// instance variables` and `// methods` to split up a class.
+- Start authored Java files with a plain name/team, professor, course and title block. Use `keyboard` for Scanner, `rnd` for Random and `tptr` for linked-node traversal when applicable.
+- Use meaningful constructors rather than adding unused no-arg/partial forms with invalid defaults. In GUI code return data and diagnostics for display instead of printing away the model's results.
 
 **Design rules (from the project doc)**
-- Every manager implements `engine.Manager` (or extends `engine.BaseManager`). The dashboard only talks to managers through it.
-- Managers only change state inside `step()`, `load()`, `configure()` or `reset()`, and log what happened with `logEvent(...)`.
+- Every manager implements `engine.Manager` (or extends `engine.BaseManager`). M2's Process Manager additionally exposes process results and the controller's event-participant contract.
+- Managers change simulation state during validated loading/configuration/reset or controller-owned event handling/advance. Read-only table, chart, metric and paint methods must not execute a scheduler or mutate the active run.
+- The controller owns pending work and advances integer 0.1 ms ticks. Public input/display/export uses milliseconds; convert exactly through `SimTime`.
+- Keep dashboard work responsive with explicit SwingWorker/listener classes. A comparison executes independent input copies through the same engine.
 - No real time: no `Thread.sleep()` in simulation code. Time only moves through `SimClock`.
 - Never touch real files outside `data/` and `exports/`. Never run host commands, never use the real network,
   and never use real passwords.

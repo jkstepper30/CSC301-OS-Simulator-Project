@@ -1,3 +1,9 @@
+/*
+ * Jonah Goodwine - Group 6
+ * Dr. Walters Williams
+ * CSC 301
+ * Milestone 2 - Event log explorer
+ */
 package dashboard;
 
 import engine.Manager;
@@ -13,6 +19,8 @@ import javax.swing.JTextField;
 import javax.swing.table.DefaultTableModel;
 import java.awt.BorderLayout;
 import java.awt.FlowLayout;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import java.util.ArrayList;
 
 // event explorer: the shared event log as a table, filter by manager and search text
@@ -38,18 +46,25 @@ public class EventExplorerPanel extends JPanel {
 
       JButton filterButton = new JButton("Filter");
       JButton clearButton = new JButton("Clear Filter");
-      filterButton.addActionListener(e -> refresh());
-      clearButton.addActionListener(e -> clearFilter());
-      searchField.addActionListener(e -> refresh());   // pressing enter in the box also filters
+      filterButton.addActionListener(new ActionListener(){
+         public void actionPerformed(ActionEvent event){ refresh(); }
+      });
+      clearButton.addActionListener(new ActionListener(){
+         public void actionPerformed(ActionEvent event){ clearFilter(); }
+      });
+      searchField.addActionListener(new ActionListener(){
+         public void actionPerformed(ActionEvent event){ refresh(); }
+      });
 
       JPanel top = new JPanel(new FlowLayout(FlowLayout.LEFT));
       top.add(new JLabel("Manager:"));
       top.add(managerBox);
-      top.add(new JLabel("Search (entity, type, message, correlation id):"));
+      top.add(new JLabel("Search events:"));
       top.add(searchField);
       top.add(filterButton);
       top.add(clearButton);
-      top.add(countLabel);
+      add(countLabel, BorderLayout.SOUTH);
+      searchField.setToolTipText("Search entity, event type, message or correlation ID");
       add(top, BorderLayout.NORTH);
 
       // same order as SimEvent.toRow(), just easier to read than the csv names
@@ -62,6 +77,7 @@ public class EventExplorerPanel extends JPanel {
       };
       JTable table = new JTable(model);
       table.setAutoCreateRowSorter(true);
+      table.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
       for(int i = 0; i < widths.length; i++)
          table.getColumnModel().getColumn(i).setPreferredWidth(widths[i]);
       add(new JScrollPane(table), BorderLayout.CENTER);
@@ -75,10 +91,11 @@ public class EventExplorerPanel extends JPanel {
    }
 
    public void refresh(){
+      if(dash.busy) return;
       ArrayList<SimEvent> events = dash.getController().getLog().filter((String) managerBox.getSelectedItem(), searchField.getText());
       model.setRowCount(0);
-      for(int i = 0; i < events.size(); i++)
-         model.addRow(events.get(i).toRow());
-      countLabel.setText("   Showing " + events.size() + " of " + dash.getController().getLog().size() + " events");
+      int start = Math.max(0, events.size() - 2000);
+      for(int i = start; i < events.size(); i++) model.addRow(events.get(i).toRow());
+      countLabel.setText("   Latest " + (events.size() - start) + " of " + events.size() + " matches; Export Run keeps all events");
    }
 }
