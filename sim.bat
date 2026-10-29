@@ -6,7 +6,7 @@ rem    sim build    only builds
 cd /d "%~dp0"
 
 if not exist out mkdir out
-javac -d out src\model\*.java src\engine\*.java src\managers\*.java src\tests\*.java src\dashboard\*.java
+javac -encoding UTF-8 -d out src\model\*.java src\engine\*.java src\managers\*.java src\tests\*.java src\dashboard\*.java
 if errorlevel 1 (
    echo BUILD FAILED
    exit /b 1

@@ -1,4 +1,12 @@
+/*
+Jonah Goodwine - Group 6
+Dr. Walters Williams
+CSC 301
+CPU Execution Interval
+*/
 package model;
+
+import engine.SimTime;
 
 // one block on a gantt chart, label can be a pid, IDLE or CS (context switch)
 public class GanttSlice {
@@ -36,6 +44,6 @@ public class GanttSlice {
    }
 
    public String toString(){
-      return label + " " + start + "-" + end;
+      return label + " " + SimTime.format(start) + "-" + SimTime.format(end);
    }
 }

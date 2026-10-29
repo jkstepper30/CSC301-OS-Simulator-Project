@@ -1,3 +1,9 @@
+/*
+Jonah Goodwine - Group 6
+Dr. Walters Williams
+CSC 301
+Memory Trace Prototype Timing Adapter
+*/
 package managers;
 
 import engine.BaseManager;
@@ -85,18 +91,18 @@ public class MemoryManager extends BaseManager {
    public boolean load(String filePath){
       errors.clear();
       ArrayList<MemoryReference> temp = new ArrayList<MemoryReference>();
-      Scanner in;
+      Scanner keyboard;
 
       try {
-         in = new Scanner(new File(filePath));
+         keyboard = new Scanner(new File(filePath));
       } catch (FileNotFoundException e){
          errors.add("File not found: " + filePath);
          return false;
       }
 
       int lineNum = 0;
-      while(in.hasNextLine()){
-         String line = in.nextLine().trim();
+      while(keyboard.hasNextLine()){
+         String line = keyboard.nextLine().trim();
          lineNum++;
 
          if(line.equals("") || line.startsWith("#"))
@@ -124,7 +130,7 @@ public class MemoryManager extends BaseManager {
 
          temp.add(new MemoryReference(temp.size() + 1, raw, address, pageNumber(address), pid));
       }
-      in.close();
+      keyboard.close();
 
       if(errors.size() == 0 && temp.size() == 0)
          errors.add("Trace has no addresses");
@@ -144,8 +150,12 @@ public class MemoryManager extends BaseManager {
 
    // milestone 1: one reference per tick, just logged (hit/fault comes in milestone 3)
    public void step(int time){
-      if(time < references.size()){
-         MemoryReference r = references.get(time);
+      // the M1 observation stays one per millisecond; the shared clock uses 0.1 ms ticks
+      if(time < 0 || time % 10 != 0)
+         return;
+      int index = time / 10;
+      if(index < references.size()){
+         MemoryReference r = references.get(index);
          logEventAt(time, "REFERENCE", "ref" + r.getIndex(), "translate", "-", "page " + r.getPageNumber(), "PENDING", 0,
             r.getRawAddress() + " -> page " + r.getPageNumber() + " (replacement in milestone 3)");
       }

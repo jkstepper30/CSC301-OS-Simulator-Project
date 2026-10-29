@@ -1,3 +1,9 @@
+/*
+Jonah Goodwine - Group 6
+Dr. Walters Williams
+CSC 301
+Milestone 2 Test Runner
+*/
 package tests;
 
 import java.util.ArrayList;
@@ -6,7 +12,7 @@ import java.util.ArrayList;
 // command line: java -cp out tests.TestRunner   (exits with 1 if anything fails so github actions catches it)
 public class TestRunner {
 
-   public static final String[] GROUPS = {"Engine", "Process", "Memory", "File", "Baseline"};
+   public static final String[] GROUPS = {"Engine", "Queue", "Process", "Scheduling", "Dashboard", "Memory", "File", "Baseline"};
 
    // group can be "All"
    public static ArrayList<TestResult> run(String group){
@@ -14,8 +20,14 @@ public class TestRunner {
 
       if(group.equals("All") || group.equals("Engine"))
          results.addAll(EngineTests.runAll());
+      if(group.equals("All") || group.equals("Queue"))
+         results.addAll(QueueTests.runAll());
       if(group.equals("All") || group.equals("Process"))
          results.addAll(ProcessTests.runAll());
+      if(group.equals("All") || group.equals("Scheduling"))
+         results.addAll(SchedulingTests.runAll());
+      if(group.equals("All") || group.equals("Dashboard"))
+         results.addAll(DashboardTests.runAll());
       if(group.equals("All") || group.equals("Memory"))
          results.addAll(MemoryTests.runAll());
       if(group.equals("All") || group.equals("File"))

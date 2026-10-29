@@ -1,6 +1,13 @@
+/*
+ * Jonah Goodwine - Group 6
+ * Dr. Walters Williams
+ * CSC 301
+ * Milestone 2 - System overview
+ */
 package dashboard;
 
 import engine.Manager;
+import engine.SimTime;
 import engine.SimulationController;
 
 import javax.swing.BorderFactory;
@@ -25,7 +32,7 @@ public class OverviewPanel extends JPanel {
       setLayout(new BorderLayout());
 
       JLabel title = new JLabel("<html><h2>Operating System Simulator</h2>"
-         + "Discrete-event simulator (not a real kernel). Start here: click <b>Load Baseline Scenario</b>, "
+         + "M2 process scheduling with shared event time; other managers retain parser/demo workspaces. Start here: click <b>Load Baseline Scenario</b>, "
          + "then <b>Step</b> or <b>Run</b>. Each manager has its own tab on the left.</html>");
       title.setBorder(BorderFactory.createEmptyBorder(5, 10, 5, 10));
       add(title, BorderLayout.NORTH);
@@ -72,10 +79,10 @@ public class OverviewPanel extends JPanel {
          }
       }
 
-      String text = "Current time: " + c.getClock().getTime() + " ms (1 tick = 1 ms)\n";
+      String text = "Current time: " + SimTime.format(c.getClock().getTime()) + " ms (1 tick = 0.1 ms)\n";
       text += "Run state: " + c.getRunState() + "\n";
       text += "Active scenario: " + c.getScenarioName() + "\n";
-      text += "Seed: " + c.getSeed() + "    Stop at: " + c.getStopTime() + " ms\n";
+      text += "Seed: " + c.getSeed() + "    Stop at: " + SimTime.format(c.getStopTime()) + " ms\n";
       text += "Events logged: " + c.getLog().size() + "\n";
       text += "Warnings: " + warnings + "\n" + warningText;
       summary.setText(text);

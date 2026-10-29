@@ -1,0 +1,101 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" agent="Python XML generator" version="1.0">
+  <diagram name="system_context" id="system_context">
+    <mxGraphModel dx="1400" dy="990" grid="1" gridSize="10" page="1" pageScale="1" pageWidth="1400" pageHeight="990">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="user" value="Student or instructor&#10;Configure and run&#10;Inspect and compare" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=30;spacing=10;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="40" y="40" width="380" height="150" />
+        </mxCell>
+        <mxCell id="simulator" value="OS Simulator&#10;Java Swing dashboard&#10;Controller and shared clock&#10;Six OS managers&#10;Parallel component&#10;Shared events and results" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=30;spacing=10;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="485" y="300" width="500" height="340" />
+        </mxCell>
+        <mxCell id="inputs" value="Scenario inputs&#10;CSV and text in M1&#10;JSON in later milestones&#10;Baseline expected results" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=30;spacing=10;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="40" y="740" width="380" height="180" />
+        </mxCell>
+        <mxCell id="outputs" value="Saved outputs&#10;CSV results&#10;Event logs&#10;Scenario files" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=30;spacing=10;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1010" y="740" width="350" height="180" />
+        </mxCell>
+        <mxCell id="tests" value="Testing tools&#10;Console TestRunner&#10;Dashboard tests&#10;GitHub Actions" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=30;spacing=10;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1010" y="40" width="350" height="180" />
+        </mxCell>
+        <mxCell id="edge0" style="html=0;strokeColor=#000000;strokeWidth=2;endArrow=block;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="230" y="190" />
+            <mxPoint as="targetPoint" x="485" y="350" />
+            <Array as="points">
+              <mxPoint x="230" y="350" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge1" style="html=0;strokeColor=#000000;strokeWidth=2;endArrow=block;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="485" y="570" />
+            <mxPoint as="targetPoint" x="290" y="190" />
+            <Array as="points">
+              <mxPoint x="290" y="570" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge2" style="html=0;strokeColor=#000000;strokeWidth=2;endArrow=block;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="420" y="820" />
+            <mxPoint as="targetPoint" x="650" y="640" />
+            <Array as="points">
+              <mxPoint x="650" y="820" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge3" style="html=0;strokeColor=#000000;strokeWidth=2;endArrow=block;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="820" y="640" />
+            <mxPoint as="targetPoint" x="1010" y="820" />
+            <Array as="points">
+              <mxPoint x="820" y="820" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge4" style="html=0;strokeColor=#000000;strokeWidth=2;endArrow=block;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="1185" y="220" />
+            <mxPoint as="targetPoint" x="985" y="355" />
+            <Array as="points">
+              <mxPoint x="1185" y="355" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge5" style="html=0;strokeColor=#000000;strokeWidth=2;endArrow=block;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="985" y="565" />
+            <mxPoint as="targetPoint" x="1245" y="220" />
+            <Array as="points">
+              <mxPoint x="1245" y="565" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="label0" value="controls and inputs" style="text;html=0;align=left;verticalAlign=top;whiteSpace=wrap;fontFamily=Arial;fontSize=27;fontColor=#000000;fillColor=#ffffff;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="65" y="260" width="327.8" height="39" />
+        </mxCell>
+        <mxCell id="label1" value="views and validation" style="text;html=0;align=left;verticalAlign=top;whiteSpace=wrap;fontFamily=Arial;fontSize=27;fontColor=#000000;fillColor=#ffffff;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="48" y="595" width="344.0" height="39" />
+        </mxCell>
+        <mxCell id="label2" value="load" style="text;html=0;align=left;verticalAlign=top;whiteSpace=wrap;fontFamily=Arial;fontSize=27;fontColor=#000000;fillColor=#ffffff;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="454" y="846" width="84.8" height="39" />
+        </mxCell>
+        <mxCell id="label3" value="export" style="text;html=0;align=left;verticalAlign=top;whiteSpace=wrap;fontFamily=Arial;fontSize=27;fontColor=#000000;fillColor=#ffffff;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="854" y="846" width="117.2" height="39" />
+        </mxCell>
+        <mxCell id="label4" value="test cases" style="text;html=0;align=left;verticalAlign=top;whiteSpace=wrap;fontFamily=Arial;fontSize=27;fontColor=#000000;fillColor=#ffffff;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1068" y="257" width="182.0" height="39" />
+        </mxCell>
+        <mxCell id="label5" value="test results" style="text;html=0;align=left;verticalAlign=top;whiteSpace=wrap;fontFamily=Arial;fontSize=27;fontColor=#000000;fillColor=#ffffff;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1100" y="592" width="214.4" height="39" />
+        </mxCell>
+        <mxCell id="label6" value="Boundary: all OS resources are simulated; local input and export files support the exercise." style="text;html=0;align=left;verticalAlign=top;whiteSpace=wrap;fontFamily=Arial;fontSize=26;fontColor=#000000;fillColor=#ffffff;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="42" y="941" width="1358" height="38" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

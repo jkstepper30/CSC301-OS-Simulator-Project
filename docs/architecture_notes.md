@@ -1,89 +1,86 @@
-# Architecture notes (Milestone 1)
+# Architecture notes — Milestone 2
 
-These notes describe what the code does. The system context/component diagram is kept separately in `docs/`.
+The Process Manager now executes on the shared event-driven controller. Dashboard results and charts read executed state; they do not run a calculated FCFS preview. The retained M1 diagrams describe the original architecture design. Memory/file execution and the security/device/network/parallel algorithms remain later work.
 
-## Layers
+## Components and ownership
 
-| Layer (project doc section 3) | Where it lives |
+| Component | Implemented responsibility |
 |---|---|
-| Dashboard | `src/dashboard/` (`Dashboard`, `ManagerPanel`, `ScenarioBuilderPanel`, `TestingCenterPanel`, `ResultsPanel`, `EventExplorerPanel`, `OverviewPanel`, `GanttPanel`, `TopologyPanel`) |
-| Simulation controller | `engine.SimulationController`: clock, run state, seed, stop time, steps the managers in a fixed order |
-| Manager modules | `src/managers/`: each one extends `engine.BaseManager`, which implements `engine.Manager` |
-| Shared model | `src/model/`: SimProcess, GanttSlice, MemoryReference, FileNode, FileCommand, SimUser, DeviceRequest, Packet, ParallelTask |
-| Data and persistence | each manager's `load()` (CSV / text import + validation); `export("csv")`; `EventLog.exportCsv()`; the Scenario Builder saves to `data/scenarios/` |
-| Testing layer | `src/tests/`: TestRunner + one test class per area, also run by the dashboard and GitHub Actions |
+| SimulationController | Shared SimClock, seed, pending PriorityQueue, run state, inclusive stop horizon, reset and emitted EventLog |
+| ScheduledEvent | Due tick, phase, insertion sequence, target, event type, process index and cancellation token |
+| ProcessManager | Validated input/settings, ready queue, policies, CPU/I/O state transitions, accounting and actual results |
+| SimProcess | Immutable input fields plus remaining CPU, state, start/completion, READY wait, blocked time, dispatch/preemption counts |
+| Dashboard | Input/configuration, responsive controls, actual Gantt/state views, independent A/B runs, tests and exports |
+| Memory/File and other managers | Retained M1 import/demo behavior; finite observations share the new clock without claiming later algorithms |
 
-## Manager interface (appendix A)
+Managers own operational state. Shared model types define relationships; they do not authorize unrestricted cross-manager mutation. A process I/O block in M2 is a simulated delay, not a completed device, file or network manager integration.
 
-```
-boolean configure(HashMap<String,String> config)   validate + apply settings (all or nothing)
-boolean load(String filePath)                      import input; on error, nothing changes
-void reset()                                       back to the known start state (keeps the loaded input)
-void step(int time)                                advance one tick, may log events
-void run(int stopTime)                             step from 0 to stopTime on its own (manager-level test)
-String snapshot()                                  current state as text
-HashMap<String,String> metrics()                   measurements, units in the key name
-ArrayList<String> validate()                       "ERROR: ..." / "WARNING: ..." lines
-String export(String format)                       csv text of the manager's state table
-```
+## Manager API and event participation
 
-Extra methods the dashboard uses: `getName`, `getStatus`, `getPolicies`, `getConfigKeys`, `getConfigValue`,
-`getTableHeaders`, `getTableRows`.
+The common Manager interface has nine core operations: configure, load, reset, step, run, snapshot, metrics, validate and export. It also has dashboard helper methods for settings and table views.
 
-## Shared event record (section 3.1)
+- `configure(HashMap<String,String>)` validates settings atomically. Process settings reset the attached run only after acceptance.
+- `load(String)` validates CSV/JSON before replacing input. Rejection retains the previous scenario and run state; success clears obsolete pending work through reset.
+- `reset()` restores loaded input/configuration to initial state. A controller reset also clears pending events, emitted events and sequence counters and restores the seed.
+- Process `step(int)` and `run(int)` accept tick horizons for isolated engine execution. Interactive single-event Step is `SimulationController.step()`.
+- `snapshot()` and read-only result/metric helpers inspect state. `validate()` returns diagnostics. Process `export("csv")` returns actual per-process results.
+- `EventParticipant` adds bindController, initializeEvents, isEventValid, handleEvent and advanceTo. The controller calls these; the manager never jumps the shared clock to skip other work.
 
-Every manager logs events with `SimEvent`, which has these fields:
+## Time and event ordering
 
-| Field | Meaning |
-|---|---|
-| sequence | order the event was logged in (set by EventLog) |
-| timestamp | simulated time in ms |
-| manager | Process, Memory, File, Security, Device, Network or Parallel |
-| eventType | e.g. LOAD, CONFIG, ARRIVAL, REFERENCE, COMMAND (more get added each milestone: DISPATCH, PREEMPT, PAGE_FAULT, DENIED, ...) |
-| entityId | pid, ref number, path, user, device, packet or task id |
-| action | what was attempted |
-| previousState / newState | state before and after |
-| outcome | OK, REJECTED, PENDING, later DENIED / FAILED / DROPPED ... |
-| cost | duration or cost in ms |
-| message | readable explanation |
-| correlationId | scenario id (`SCN-1`) so one scenario can be traced across managers |
+One integer tick equals 0.1 ms. SimTime parses exact decimal milliseconds, multiplies by ten, and rejects negative, non-finite, overflowing or finer-than-tenth values. Display/export converts ticks to labelled milliseconds. Counts, priorities, identifiers and addresses are not scaled.
 
-## Simulation-time strategy
+The pending queue orders by `(due tick, phase, insertion sequence)`:
 
-- **Discrete-event with a fixed tick:** one shared `SimClock`, 1 tick = 1 simulated ms. The controller calls
-  `step(time)` on every manager, then advances the clock. There is no real-time waiting. The dashboard's Run button
-  uses a Swing timer only to animate the steps.
-- **Deterministic ordering:** managers are always stepped in the same order, and every event gets a sequence number,
-  so events at the same timestamp always come out in the same order. The parallel component will step cores
-  0, 1, 2, ... in order for the same reason.
-- **Seed:** the controller owns one `Random` seeded from the dashboard. Anything random must use
-  `controller.getRandom()` (never `Math.random()`). Reset re-seeds it, so the same seed replays exactly.
-  This is tested in `EngineTests`.
-- **Costs:** context switch, page fault latency, file operation latency, device service time and network delay are
-  all counted in ticks. `SimClock.advance()` handles jumps.
-- **Same-time rules:** completions are handled before arrivals and before new decisions at the same time. In RR,
-  arrivals at time t go into the queue before a process whose quantum expired at time t.
-- **Stop condition:** run stops when the clock passes the stop time. Later milestones will also stop early when
-  every manager reports that it is done.
+1. CPU completion, quantum expiry, I/O completion and dispatcher completion.
+2. New arrivals and aging updates.
+3. RR requeue after same-time arrivals.
+4. Scheduling decisions.
 
-## Cross-manager flow (planned for milestones 3-4 and integration)
+Each Step advances to and settles one complete timestamp, including newly scheduled same-time work. Run repeats Step. The horizon includes events exactly at that time; an earlier horizon accounts the partial CPU/idle/switch interval without inventing completion. Execution finishes early if no work remains. Tokens invalidate obsolete CPU, dispatcher and aging events after preemption/reset.
 
-A process asks a manager for something (memory reference, file op, device request, packet). Security checks file,
-device and network requests first. The process is set to BLOCKED until the completion event, then goes back to READY.
-When a process terminates, its memory, open files, device requests and network resources are released.
-Every step is logged with the same correlation id.
+All CPU durations and switching costs are simulated. Swing animation delay affects visual speed only. A/B comparisons deep-copy process input and use independent controllers, event logs and seeds. Comparisons do not mutate the live run. The current policies are deterministic; they do not choose scheduling ties randomly. The seeded generator is reset and available for future stochastic workloads.
 
-## Dashboard and UI inspiration
+## Scheduling contract
 
-- **Look:** we wanted the simulator to feel like a native Windows desktop utility, since it's an operating-system
-  tool. It uses Java Swing's built-in system look and feel, so buttons, tables and dialogs match the operating system
-  it's running on, with no extra libraries.
-- **Layout:** modelled on Windows system tools. A toolbar of simulation controls runs across the top, a tab list down
-  the left side holds one tab per manager plus the tools (scenario builder, testing center, results, event explorer),
-  and a status bar along the bottom shows time, run state, scenario, seed and event count.
-- **Every manager tab uses the same layout:** inputs and settings at the top, a current-state table, a visualization
-  area, and metrics and validation messages. Users learn it once and it works for all seven.
-- **Accessibility basics:** Alt-key shortcuts on the main controls; Gantt blocks are labelled with text, so nothing
-  relies on color alone; invalid input gets a specific message and changes nothing.
-- **Visual polish** (custom styling, icons, more charts) is planned for a later milestone, once the managers work.
+- FCFS and RR use actual ready-entry FIFO order, including processes returning from I/O. Equal-time arrivals retain input order; RR expiry rejoins after those arrivals.
+- SJF is non-preemptive and selects the least remaining CPU work at a dispatch. SRTF uses that ordering and preempts only when a ready process has strictly less remaining work.
+- Priority uses lower numerical values first. `priorityPreemptive` selects its mode; an equal effective priority does not preempt the current process.
+- SJF/SRTF/Priority selection ties use original arrival time, then input order. The running process continues on an equal preemptive comparison.
+- Aging effective priority is `basePriority - floor(cumulativeReadyWait / agingInterval) * agingStep`. READY wait includes earlier ready episodes and excludes RUNNING/BLOCKED time. It is fixed while running. Effective priorities may become negative, allowing a long-waiting process to outrank base priority zero. `agingStep=0` disables aging.
+- A direct replacement of one process by a different process incurs the configured context-switch cost. A first dispatch, dispatch after idle, or continuing the same sole RR process has no switch charge. Dispatcher overhead is represented by this cost and is not charged twice.
+- New arrivals and completions during a switch are processed on time. At the end of the overhead, select from the then-ready set. Do not reserve an outdated candidate at switch start.
 
+For LOW(0,2,5), HIGH(0,12,0), agingInterval=1, agingStep=1 and preemption=true, HIGH runs 0–6, LOW 6–8 and HIGH 8–14. At 5 ms LOW only ties HIGH; at 6 ms it outranks it. With aging disabled, LOW starts at 12 ms.
+
+## Input and process states
+
+Required fields are pid, arrival, burst and priority. Optional ioAfter/ioDuration describe one block after that many CPU milliseconds have been consumed. Both zero means no block; otherwise require 0 < ioAfter < burst and a positive duration. The six-process CSV/JSON pair demonstrates fractional arrivals, priorities and blocking.
+
+Process limits: 100 processes; arrival 0–1000 ms; CPU burst greater than zero and at most 100 ms; base priority 0–99. Configured time values are at most 1000 ms. PID uses letters, digits, underscore or hyphen; IDLE and CS are reserved chart labels. Process imports stay inside the project's data directory. Unknown/duplicate fields, duplicate PIDs, malformed JSON/CSV and invalid values are rejected without partial replacement.
+
+Transitions are NEW→READY on arrival; READY→RUNNING on dispatch; RUNNING→READY on preemption/quantum expiry; RUNNING→BLOCKED for the optional I/O; BLOCKED→READY on completion; RUNNING→TERMINATED when remaining CPU reaches zero. State history records timestamp, PID, previous/new state and reason. ParallelTask dependency IDs describe prerequisite tasks, and file usernames describe owners; their complete cross-manager behavior is still planned.
+
+## Accounting and output
+
+Per-process results contain arrival/burst, first start, completion, turnaround, READY waiting, response, dispatch count, preemption count and current/final state. Turnaround is completion−arrival; response is first start−arrival. READY waiting excludes RUNNING and BLOCKED time and includes time waiting through dispatcher overhead. Unfinished start/completion/turnaround values display a dash rather than a fabricated finished result.
+
+Aggregate results include useful CPU, idle and switch time; elapsed time; throughput; useful CPU utilization; completed count; averages; ready-queue length, maximum and time-weighted mean; dispatches and preemptions. Averages use completed processes only and the population is labelled. Process accounting stops when its workload completes, even if a retained M1 manager has later observation events. During a horizon-limited run, elapsed and utilization reflect the observed partial interval.
+
+The CPU Gantt is built from executed intervals including IDLE and CS. The process timeline and its table expose transitions and blocking reasons. Export bundles include settings/seed/horizon, input, per-process results, metrics, state history, events and Gantt data.
+
+## Shared event record
+
+SimEvent retains sequence, timestamp, manager, eventType, entityId, action, previousState, newState, outcome, cost, message and correlationId. Sequence is the emitted-log order, separate from the pending queue's insertion sequence. Timestamp/cost are integer ticks internally and `timestamp_ms`/`cost_ms` in CSV. Text is CSV-quoted rather than altered. Scenario correlation is retained for related work and reset/replay remains reproducible.
+
+## Decisions and evidence
+
+| Decision | Reason | Status |
+|---|---|---|
+| Java/Swing and ordinary standard-library collections | Fits the existing code and can be explained without an external scheduling framework | Implemented; human review remains to be recorded |
+| Integer tenths and controller-owned event queue | Exact fractional overhead and deterministic same-time rules | Implemented; queue/timing tests |
+| Actual run results plus independent comparison copies | Prevents paint/refresh from changing simulation state | Implemented; snapshot/export tests |
+| Cumulative READY aging with optional preemption | Makes priority improvement explicit and supports a controlled no-aging baseline | Implemented; aging and baseline cases |
+| One simulated process I/O interval | Demonstrates blocking without claiming complete later-manager integration | Implemented; six-process and single-block cases |
+
+See [worked expectations](../expected_results/m2_worked_solutions.md), `src/tests/`, [team task ownership](m2_team_tasks.md) and [review checklist](m2_review_checklist.md). Actual peer approval, contribution records, meeting times, remote CI and a reviewed release tag require team evidence.

@@ -1,3 +1,9 @@
+/*
+Jonah Goodwine - Group 6
+Dr. Walters Williams
+CSC 301
+Shared Manager Helpers
+*/
 package engine;
 
 import java.util.ArrayList;
@@ -115,10 +121,12 @@ public abstract class BaseManager implements Manager {
          status = "READY";
    }
 
-   // run this manager on its own, from 0 up to the stop time
+   // M1 parser observations are one row per ms; Process overrides this with its event engine
    public void run(int stopTime){
-      for(int t = 0; t <= stopTime; t++){
+      for(int t = 0; t <= stopTime; t += SimTime.TICKS_PER_MS){
          step(t);
+         if(stopTime - t < SimTime.TICKS_PER_MS)
+            break;
       }
    }
 

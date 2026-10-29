@@ -1,0 +1,2 @@
+pid,arrival,burst,priority,ioAfter,ioDuration
+A,0,2,1,1,3

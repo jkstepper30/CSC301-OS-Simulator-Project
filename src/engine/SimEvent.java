@@ -1,3 +1,9 @@
+/*
+Jonah Goodwine - Group 6
+Dr. Walters Williams
+CSC 301
+Shared Simulation Event
+*/
 package engine;
 
 // the shared event record every manager uses (project doc section 3.1)
@@ -89,29 +95,32 @@ public class SimEvent {
 
    // header line for the csv export, has to stay in the same order as toCsvRow
    public static String csvHeader(){
-      return "sequence,timestamp,manager,eventType,entityId,action,previousState,newState,outcome,cost,message,correlationId";
+      return "sequence,timestamp_ms,manager,eventType,entityId,action,previousState,newState,outcome,cost_ms,message,correlationId";
    }
 
    public String toCsvRow(){
-      return sequence + "," + timestamp + "," + manager + "," + eventType + "," + entityId + "," + action + ","
-         + previousState + "," + newState + "," + outcome + "," + cost + "," + clean(message) + "," + correlationId;
+      return sequence + "," + SimTime.format(timestamp) + "," + clean(manager) + "," + clean(eventType) + ","
+         + clean(entityId) + "," + clean(action) + "," + clean(previousState) + "," + clean(newState) + ","
+         + clean(outcome) + "," + SimTime.format(cost) + "," + clean(message) + "," + clean(correlationId);
    }
 
    // used for the event explorer table
    public String[] toRow(){
-      String[] row = {"" + sequence, "" + timestamp, manager, eventType, entityId, action,
-                      previousState, newState, outcome, "" + cost, message, correlationId};
+      String[] row = {"" + sequence, SimTime.format(timestamp), manager, eventType, entityId, action,
+                      previousState, newState, outcome, SimTime.format(cost), message, correlationId};
       return row;
    }
 
-   // commas in the message would break the csv so swap them out
+   // quoted CSV preserves messages and any embedded punctuation
    private String clean(String str){
       if(str == null)
          return "";
-      return str.replace(",", ";");
+      if(str.contains(",") || str.contains("\"") || str.contains("\n") || str.contains("\r"))
+         return "\"" + str.replace("\"", "\"\"") + "\"";
+      return str;
    }
 
    public String toString(){
-      return "[t=" + timestamp + "] " + manager + " " + eventType + " " + entityId + ": " + message;
+      return "[t=" + SimTime.format(timestamp) + " ms] " + manager + " " + eventType + " " + entityId + ": " + message;
    }
 }

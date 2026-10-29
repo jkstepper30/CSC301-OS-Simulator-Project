@@ -1,3 +1,9 @@
+/*
+Jonah Goodwine - Group 6
+Dr. Walters Williams
+CSC 301
+Milestone 2 Engine Tests
+*/
 package tests;
 
 import tests.TestRunner.TestResult;
@@ -27,8 +33,13 @@ public class EngineTests {
       clock.tick();
       clock.advance(3);
       r.add(new TestResult(G, "tick twice + advance 3", "5", "" + clock.getTime()));
-      clock.advance(-4);
-      r.add(new TestResult(G, "negative advance is ignored", "5", "" + clock.getTime()));
+      boolean backwardRejected = false;
+      try {
+         clock.advance(-4);
+      } catch (IllegalArgumentException e){
+         backwardRejected = true;
+      }
+      r.add(new TestResult(G, "negative advance rejected without changing clock", "true / 5", backwardRejected + " / " + clock.getTime()));
       clock.reset();
       r.add(new TestResult(G, "clock reset", "0", "" + clock.getTime()));
 
@@ -75,9 +86,11 @@ public class EngineTests {
 
       // stops at the stop time
       SimulationController c2 = buildController();
+      c2.getManager("Process").load("data/baseline/processes_baseline.csv");
+      c2.reset();
       c2.setStopTime(5);
       c2.runToEnd();
-      r.add(new TestResult(G, "runs until stop time then finishes", "6 / FINISHED", c2.getClock().getTime() + " / " + c2.getRunState()));
+      r.add(new TestResult(G, "runs until stop time then finishes", "5 / FINISHED", c2.getClock().getTime() + " / " + c2.getRunState()));
 
       return r;
    }
@@ -97,7 +110,7 @@ public class EngineTests {
       c.getManager("Memory").load("data/baseline/trace_baseline.txt");
       c.getManager("File").load("data/baseline/fs_script_baseline.txt");
       c.reset();
-      c.setStopTime(20);
+      c.setStopTime(200);
       c.runToEnd();
       return c.getLog().toCsv();
    }

@@ -1,0 +1,4 @@
+pid,arrival,burst,priority
+A,0,1,2
+B,0,4,3
+C,1.2,0.5,1

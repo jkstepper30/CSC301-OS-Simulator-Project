@@ -1,3 +1,9 @@
+/*
+ * Jonah Goodwine - Group 6
+ * Dr. Walters Williams
+ * CSC 301
+ * Milestone 2 - Simulator entry point
+ */
 package dashboard;
 
 import javax.swing.SwingUtilities;

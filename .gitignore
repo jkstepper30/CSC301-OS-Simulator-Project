@@ -18,3 +18,16 @@ Thumbs.db
 # never commit keys or real credentials
 *.json.key
 credentials/
+
+# milestone report is submitted separately
+/Milestone 1*.docx
+/Milestone 1*.pdf
+/docs/Milestone 1*.docx
+/docs/Milestone 1*.pdf
+
+# all milestone report files stay outside the repository and source package
+/Milestone Reports/
+**/Milestone 2*.docx
+**/Milestone 2*.pdf
+**/Group 6 Milestone*.docx
+**/Group 6 Milestone*.pdf
