@@ -1,0 +1,5 @@
+task,job,user,arrival_ms,priority,dependencies,actions
+A,J1,student,0,1,-,cpu:6
+B,J1,student,0,1,-,cpu:4
+C,J1,student,0,1,-,cpu:2
+Join,J1,student,0,1,A B C,cpu:2

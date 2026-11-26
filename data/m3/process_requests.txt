@@ -1,0 +1,12 @@
+# PID consumed_CPU_ms kind payload
+# Identity comes from processes.csv; a request cannot choose its own user.
+P1 0.5 file mkdir /docs
+P1 1 file mkfile /docs/notes.txt
+P1 1.5 file write /docs/notes.txt Hello
+P1 2 memory 0x0000
+P1 2.5 memory 0x0004
+P1 3 file cat /docs/notes.txt
+P2 0.5 memory 0x0100
+P2 1 file write /docs/notes.txt intrude
+P2 1.5 file cat /docs/notes.txt
+P2 2 memory 0x0008

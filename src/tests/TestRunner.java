@@ -2,7 +2,7 @@
 Jonah Goodwine - Group 6
 Dr. Walters Williams
 CSC 301
-Milestone 2 Test Runner
+Milestone 3 Test Runner
 */
 package tests;
 
@@ -12,7 +12,7 @@ import java.util.ArrayList;
 // command line: java -cp out tests.TestRunner   (exits with 1 if anything fails so github actions catches it)
 public class TestRunner {
 
-   public static final String[] GROUPS = {"Engine", "Queue", "Process", "Scheduling", "Dashboard", "Memory", "File", "Baseline"};
+   public static final String[] GROUPS = {"Engine", "Queue", "Process", "Scheduling", "Dashboard", "Memory", "File", "Integration", "Baseline", "Security", "Device", "Network", "Parallel", "Scenario"};
 
    // group can be "All"
    public static ArrayList<TestResult> run(String group){
@@ -32,8 +32,21 @@ public class TestRunner {
          results.addAll(MemoryTests.runAll());
       if(group.equals("All") || group.equals("File"))
          results.addAll(FileTests.runAll());
+      if(group.equals("All") || group.equals("Integration"))
+         results.addAll(IntegrationTests.runAll());
       if(group.equals("All") || group.equals("Baseline"))
          results.addAll(BaselineTests.runAll());
+
+      if(group.equals("All") || group.equals("Security"))
+         results.addAll(SecurityTests.runAll());
+      if(group.equals("All") || group.equals("Device"))
+         results.addAll(DeviceTests.runAll());
+      if(group.equals("All") || group.equals("Network"))
+         results.addAll(NetworkTests.runAll());
+      if(group.equals("All") || group.equals("Parallel"))
+         results.addAll(ParallelTests.runAll());
+      if(group.equals("All") || group.equals("Scenario"))
+         results.addAll(ScenarioTests.runAll());
 
       return results;
    }

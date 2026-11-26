@@ -1,8 +1,7 @@
 /*
-Jonah Goodwine - Group 6
-Dr. Walters Williams
-CSC 301
-Milestone 2 Scheduling Verification
+Jonah Goodwine
+Dr. Williams
+CSC301 Operating Systems
 */
 package tests;
 
@@ -32,7 +31,86 @@ public class SchedulingTests {
       checkHorizonAndReplay(results);
       checkValidation(results);
       checkConservation(results);
+      checkEqualTiesAndPartialOverhead(results);
+      checkUnblockPreemption(results);
       return results;
+   }
+
+   // R2: A waiting process returning to READY can trigger preemption.
+   static void checkUnblockPreemption(ArrayList<TestResult> results){
+      Path input = null;
+      try {
+         Files.createDirectories(Path.of("data/scenarios"));
+         input = Files.createTempFile(Path.of("data/scenarios"), "m2-unblock-", ".csv");
+         String csv = "pid,arrival,burst,priority,ioAfter,ioDuration\n"
+            + "A,0,2,0,1,1\nB,0,5,2,0,0\n";
+         Files.writeString(input, csv, StandardCharsets.UTF_8);
+         ProcessManager srtf = run(input.toString(), "SRTF", "1", "0");
+         add(results, "SRTF reevaluates on I/O completion", "A:0-1;B:1-2;A:2-3;B:3-7", chart(srtf));
+         add(results, "unblock preempts the longer running process", 1, srtf.getProcesses().get(1).getPreemptionCount());
+         add(results, "blocked process has no READY waiting in this schedule", 0, srtf.getProcesses().get(0).getWaiting());
+         String[] policies = {"FCFS", "SJF", "SRTF", "RR", "Priority (aging)"};
+         for(int policy = 0; policy < policies.length; policy++){
+            ProcessManager manager = run(input.toString(), policies[policy], "1", "0.1");
+            boolean correct = true;
+            ArrayList<SimProcess> processes = manager.getProcesses();
+            for(int i = 0; i < processes.size(); i++){
+               SimProcess process = processes.get(i);
+               int turnaround = process.getCompletionTime() - process.getArrival();
+               int accounted = process.getBurst() + process.getWaiting() + process.getBlockedTime();
+               if(turnaround != accounted || !process.getState().equals("TERMINATED"))
+                  correct = false;
+            }
+            add(results, policies[policy] + " turnaround equals CPU plus READY wait plus blocking", true, correct);
+         }
+      } catch(Exception exception){
+         add(results, "unblock verification", "no error", exception.toString());
+      } finally {
+         if(input != null){
+            try {
+               Files.deleteIfExists(input);
+            } catch(Exception exception){
+               add(results, "unblock input cleanup", "deleted", exception.toString());
+            }
+         }
+      }
+   }
+
+   // Exact ties and a horizon inside dispatcher overhead need explicit oracles.
+   static void checkEqualTiesAndPartialOverhead(ArrayList<TestResult> results){
+      Path input = null;
+      try {
+         Files.createDirectories(Path.of("data/scenarios"));
+         input = Files.createTempFile(Path.of("data/scenarios"), "m2-ties-", ".csv");
+         Files.writeString(input, "pid,arrival,burst,priority\nZ,0,2,1\nA,0,2,1\n", StandardCharsets.UTF_8);
+         String[] policies = {"FCFS", "SJF", "SRTF", "RR", "Priority (aging)"};
+         for(String policy : policies)
+            add(results, policy + " equal keys preserve input order rather than PID order",
+               "Z:0-2;A:2-4", chart(run(input.toString(), policy, "4", "0")));
+         Files.writeString(input, "pid,arrival,burst,priority\nA,0,3,1\nB,1,2,1\n", StandardCharsets.UTF_8);
+         ProcessManager tied = run(input.toString(), "SRTF", "4", "0");
+         add(results, "equal remaining work does not preempt SRTF", "A:0-3;B:3-5", chart(tied));
+         add(results, "equal remaining work creates no preemption", 0, tied.getProcesses().get(0).getPreemptionCount());
+         SimulationController partial = controller(input.toString(), settings("FCFS", "4", "1"), "3.5");
+         partial.runToEnd();
+         ProcessManager manager = process(partial);
+         add(results, "horizon inside switch records only elapsed overhead", "A:0-3;CS:3-3.5", chart(manager));
+         add(results, "partial switch overhead metric", "0.5", manager.metrics().get("context-switch overhead (ms)"));
+         add(results, "process waits throughout partial switch", "2.5", manager.getResultRows().get(1)[6]);
+         partial.setStopTime(SimTime.parseMillis("10"));
+         partial.runToEnd();
+         add(results, "resume completes switch without charging twice", "A:0-3;CS:3-4;B:4-6", chart(manager));
+      } catch(Exception exception){
+         add(results, "tie and partial overhead verification", "no error", exception.toString());
+      } finally {
+         if(input != null){
+            try {
+               Files.deleteIfExists(input);
+            } catch(Exception exception){
+               add(results, "tie input cleanup", "deleted", exception.toString());
+            }
+         }
+      }
    }
 
    static HashMap<String, String> settings(String policy, String quantum, String cost){

@@ -1,0 +1,10 @@
+case,policy,frames,references,hits,faults,evictions,total_service_ms
+baseline,FIFO,3,10,5,5,2,26
+baseline,LRU,3,10,3,7,4,36
+baseline,Optimal,3,10,5,5,2,26
+belady,FIFO,3,12,3,9,6,46.2
+belady,LRU,3,12,2,10,7,51.2
+belady,Optimal,3,12,5,7,4,36.2
+belady,FIFO,4,12,2,10,6,51.2
+belady,LRU,4,12,4,8,4,41.2
+belady,Optimal,4,12,6,6,2,31.2

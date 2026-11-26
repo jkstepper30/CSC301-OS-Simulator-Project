@@ -68,6 +68,7 @@ public class SimulationController {
    public int getStopTime(){ return stopTime; }
    public boolean isFinished(){ return runState.equals("FINISHED"); }
    public boolean isResetting(){ return resetting; }
+   public boolean isInitialized(){ return initialized; }
 
    public Manager getManager(String name){
       for(int i = 0; i < managers.size(); i++){
@@ -107,6 +108,9 @@ public class SimulationController {
       if(time == clock.getTime() && phase < currentPhase)
          throw new IllegalArgumentException("Cannot schedule an earlier phase at the current timestamp");
       pending.add(new ScheduledEvent(time, phase, sequence++, target, null, type, entity, token));
+      // A live file command may add work after the previous queue finished.
+      if(isFinished() && clock.getTime() < stopTime)
+         runState = "PAUSED";
    }
 
    private void initialize(){
@@ -142,8 +146,15 @@ public class SimulationController {
    public void step(){
       if(isFinished())
          return;
-      if(!initialized)
-         initialize();
+      if(!initialized){
+         try {
+            initialize();
+         } catch(RuntimeException ex){
+            // A failed participant must not leave a partially initialized queue.
+            reset();
+            throw ex;
+         }
+      }
       discardCanceled();
       if(pending.isEmpty()){
          runState = "FINISHED";

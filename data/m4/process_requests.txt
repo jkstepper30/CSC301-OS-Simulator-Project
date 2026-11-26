@@ -1,0 +1,13 @@
+# PID, consumed CPU time in ms, manager, request. Identity comes from processes.csv.
+P1 0.1 network A D 400 2 4
+P1 0.3 file mkdir /docs
+P1 0.6 file mkfile /docs/notes.txt
+P1 0.9 file write /docs/notes.txt Hello
+P1 1.2 memory 0x0000
+P1 1.5 device disk0 1.0 55
+P1 2.0 network A C 100 2 4
+P1 2.5 parallel J1
+P1 3.0 file cat /docs/notes.txt
+P2 0.4 memory 0x0000
+P2 1.0 file write /docs/notes.txt intrude
+P2 1.5 device disk0 1.0 60

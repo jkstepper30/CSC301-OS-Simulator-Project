@@ -1,0 +1,19 @@
+# M3 file exercise; all commands run as the configured student user.
+# The extra space after the append path is one leading content space.
+mkdir /docs
+mkfile /docs/notes.txt
+write /docs/notes.txt Hello
+append /docs/notes.txt  OS
+cat /docs/notes.txt
+chmod /docs/notes.txt r--r--r--
+append /docs/notes.txt !
+cat /docs/notes.txt
+chmod /docs/notes.txt rw-------
+mkdir /docs/archive
+ls /docs
+rmdir /docs
+rm /docs/notes.txt
+rmdir /docs/archive
+ls /docs
+rmdir /docs
+ls /

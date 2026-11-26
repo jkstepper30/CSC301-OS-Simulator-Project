@@ -25,26 +25,41 @@ import java.awt.FlowLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.io.File;
-import java.io.PrintWriter;
-import java.nio.charset.StandardCharsets;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
 
 public class ScenarioBuilderPanel extends JPanel {
    Dashboard dash;
-   String[] processColumns = {"pid", "arrival", "burst", "priority", "ioAfter", "ioDuration"};
+   String[] processColumns = {"pid", "arrival", "burst", "priority", "ioAfter", "ioDuration", "user"};
    DefaultTableModel processModel = new DefaultTableModel(processColumns, 0);
    JTable processTable = new JTable(processModel);
    JTextArea traceArea = new JTextArea(15, 30);
    JTextArea scriptArea = new JTextArea(15, 30);
+   JTextArea requestArea = new JTextArea(15, 30);
+
+   String[] newNames = {"Security", "Device", "Network", "Parallel"};
+   JTextArea[] newInputs = new JTextArea[newNames.length];
 
    public ScenarioBuilderPanel(Dashboard dash){
       this.dash = dash;
       setLayout(new BorderLayout());
       JTabbedPane inner = new JTabbedPane();
       inner.addTab("Processes", buildProcessTab());
-      inner.addTab("Memory trace (parser)", buildTextTab(traceArea, "trace"));
-      inner.addTab("File script (parser)", buildTextTab(scriptArea, "script"));
-      inner.addTab("Other managers", dash.placeholder("Users, devices, network and parallel editors are planned for later milestones."));
+      inner.addTab("Memory trace", buildTextTab(traceArea, "trace"));
+      inner.addTab("File script", buildTextTab(scriptArea, "script"));
+      inner.addTab("Process requests", buildRequestTab());
+      for(int i = 0; i < newNames.length; i++){
+         newInputs[i] = new JTextArea(15, 30);
+         inner.addTab(newNames[i], buildTextTab(newInputs[i], newNames[i]));
+      }
+      JPanel storage = new JPanel(new FlowLayout(FlowLayout.LEFT));
+      storage.add(actionButton("Save applied scenario", "saveScenario"));
+      storage.add(actionButton("Open scenario", "openScenario"));
+      storage.add(new JLabel("Apply edited inputs first. Opening a scenario starts at time zero."));
+      add(storage, BorderLayout.NORTH);
       add(inner, BorderLayout.CENTER);
       sixProcesses();
       traceArea.setText("# address or pid address; hexadecimal or decimal\n0x0040\n0x10A0\n0x0044\n0x20B0\n");
@@ -71,29 +86,69 @@ public class ScenarioBuilderPanel extends JPanel {
       JButton button = new JButton(title);
       button.addActionListener(new ActionListener(){
          public void actionPerformed(ActionEvent event){
-            if(action.equals("add")) processModel.addRow(new String[]{"P" + (processModel.getRowCount() + 1), "0", "1", "1", "0", "0"});
+            if(action.equals("add")) processModel.addRow(new String[]{"P" + (processModel.getRowCount() + 1), "0", "1", "1", "0", "0", "student"});
             if(action.equals("remove")) removeRow();
             if(action.equals("example")) sixProcesses();
-            if(action.equals("copy")) copyFromManager();
+            if(action.equals("copy")) copyInput(dash.getProcessManager());
             if(action.equals("load")) loadProcesses();
             if(action.equals("send")) sendProcesses();
+            if(action.equals("saveScenario") || action.equals("openScenario")) scenarioDialog(action.equals("saveScenario"));
          }
       });
       return button;
    }
 
+   private void scenarioDialog(boolean saving){
+      if(!dash.prepareEdit()) return;
+      JFileChooser chooser = new JFileChooser(new File("data/scenarios"));
+      chooser.setFileFilter(new FileNameExtensionFilter("OS Simulator scenario (.scenario)", "scenario"));
+      try {
+         if(saving){
+            if(!dash.applyRunSettings() || chooser.showSaveDialog(this) != JFileChooser.APPROVE_OPTION) return;
+            File target = chooser.getSelectedFile();
+            if(!target.getName().endsWith(".scenario")) target = new File(target.getPath() + ".scenario");
+            if(target.exists() && javax.swing.JOptionPane.showConfirmDialog(this, "Replace " + target.getName() + "?",
+                  "Save scenario", javax.swing.JOptionPane.YES_NO_OPTION) != javax.swing.JOptionPane.YES_OPTION) return;
+            engine.ScenarioFile.save(target.toPath(), dash.getController());
+            dash.info("Saved " + target.getName());
+         } else if(chooser.showOpenDialog(this) == JFileChooser.APPROVE_OPTION){
+            dash.installScenario(engine.ScenarioFile.open(chooser.getSelectedFile().toPath()));
+            dash.showTab("Scenario Builder");
+         }
+      } catch(Exception exception){ dash.error(exception.getMessage()); }
+   }
+
    private JPanel buildTextTab(final JTextArea area, final String kind){
       JPanel panel = new JPanel(new BorderLayout());
       panel.add(new JScrollPane(area), BorderLayout.CENTER);
-      JButton button = new JButton("Validate, save and apply parser input");
+      JButton button = new JButton("Validate, save and apply input");
       button.addActionListener(new ActionListener(){
          public void actionPerformed(ActionEvent event){
             if(kind.equals("trace")) saveAndLoad(area.getText(), "data/scenarios/builder_trace.txt", "Memory");
-            else saveAndLoad(area.getText(), "data/scenarios/builder_fs_script.txt", "File");
+            else if(kind.equals("script")) saveAndLoad(area.getText(), "data/scenarios/builder_fs_script.txt", "File");
+            else {
+               String extension = ".json";
+               if(kind.equals("Parallel")) extension = ".csv";
+               saveAndLoad(area.getText(), "data/scenarios/builder_" + kind + extension, kind);
+            }
          }
       });
       panel.add(button, BorderLayout.SOUTH);
-      panel.setBorder(BorderFactory.createTitledBorder("M1 parser retained; full execution is planned for M3"));
+      panel.setBorder(BorderFactory.createTitledBorder("Edit input, then apply before running or saving the scenario"));
+      return panel;
+   }
+
+   private JPanel buildRequestTab(){
+      JPanel panel = new JPanel(new BorderLayout());
+      panel.add(new JLabel("Format: PID consumed_CPU_ms manager payload. Managers: memory, file, device, network, parallel."), BorderLayout.NORTH);
+      panel.add(new JScrollPane(requestArea), BorderLayout.CENTER);
+      JButton button = new JButton("Validate, save and attach requests");
+      button.addActionListener(new ActionListener(){
+         public void actionPerformed(ActionEvent event){
+            saveAndLoad(requestArea.getText(), "data/scenarios/builder_requests.txt", "Process requests");
+         }
+      });
+      panel.add(button, BorderLayout.SOUTH);
       return panel;
    }
 
@@ -119,14 +174,29 @@ public class ScenarioBuilderPanel extends JPanel {
 
    public void copyFromManager(){
       if(dash.busy) return;
+      for(Manager manager : dash.getController().getManagers()) copyInput(manager);
+   }
+
+   public void copyInput(Manager manager){
+      String name = manager.getName();
+      if(!name.equals("Process")){
+         String text = ((engine.BaseManager) manager).getInputSource();
+         if(name.equals("Memory")) traceArea.setText(text);
+         if(name.equals("File")) scriptArea.setText(text);
+         for(int i = 0; i < newNames.length; i++)
+            if(name.equals(newNames[i])) newInputs[i].setText(text);
+         return;
+      }
       if(processTable.isEditing()) processTable.getCellEditor().stopCellEditing();
       processModel.setRowCount(0);
       ArrayList<SimProcess> processes = dash.getProcessManager().getProcesses();
       for(int i = 0; i < processes.size(); i++){
          SimProcess process = processes.get(i);
          processModel.addRow(new String[]{process.getPid(), SimTime.format(process.getArrival()), SimTime.format(process.getBurst()),
-            "" + process.getPriority(), SimTime.format(process.getIoAfter()), SimTime.format(process.getIoDuration())});
+            "" + process.getPriority(), SimTime.format(process.getIoAfter()), SimTime.format(process.getIoDuration()), process.getUser()});
       }
+      requestArea.setText(dash.getProcessManager().requestText());
+
    }
 
    private void loadProcesses(){
@@ -137,7 +207,7 @@ public class ScenarioBuilderPanel extends JPanel {
       String path = chooser.getSelectedFile().getPath();
       if(dash.getProcessManager().load(path)){
          dash.scenarioChanged(chooser.getSelectedFile().getName());
-         copyFromManager();
+         copyInput(dash.getProcessManager());
          dash.info("Validated and loaded " + path + ". The shared run was reset.");
       } else {
          dash.error("Input rejected; the current run is preserved.\n" + problems(dash.getProcessManager()));
@@ -147,7 +217,7 @@ public class ScenarioBuilderPanel extends JPanel {
 
    private void sendProcesses(){
       if(processTable.isEditing() && !processTable.getCellEditor().stopCellEditing()) return;
-      StringBuilder text = new StringBuilder("pid,arrival,burst,priority,ioAfter,ioDuration\n");
+      StringBuilder text = new StringBuilder(String.join(",", processColumns) + "\n");
       for(int row = 0; row < processModel.getRowCount(); row++){
          for(int column = 0; column < processColumns.length; column++){
             Object value = processModel.getValueAt(row, column);
@@ -157,7 +227,8 @@ public class ScenarioBuilderPanel extends JPanel {
                dash.error("Cells cannot contain commas, quotes or line breaks.");
                return;
             }
-            if(column >= 4 && cell.length() == 0) cell = "0";
+            if((column == 4 || column == 5) && cell.length() == 0) cell = "0";
+            if(column == 6 && cell.length() == 0) cell = "student";
             if(column > 0) text.append(',');
             text.append(cell);
          }
@@ -168,23 +239,51 @@ public class ScenarioBuilderPanel extends JPanel {
 
    private void saveAndLoad(String text, String path, String name){
       if(!dash.prepareEdit()) return;
-      new File("data/scenarios").mkdirs();
+      boolean requests = name.equals("Process requests");
+      engine.BaseManager manager = requests ? dash.getProcessManager() : (engine.BaseManager)dash.getController().getManager(name);
       try {
-         PrintWriter output = new PrintWriter(path, StandardCharsets.UTF_8);
-         output.print(text);
-         output.close();
-         if(output.checkError()) throw new java.io.IOException("Write failed");
-      } catch(Exception exception){
-         dash.error("Cannot save the input: " + exception.getMessage());
-         return;
-      }
-      Manager manager = dash.getController().getManager(name);
-      if(manager.load(path)){
+         if(!applyAndSaveInput(manager,text,Path.of(path),requests)){
+            dash.error("Input rejected.\n" + problems(manager));
+            dash.refreshAll();
+            return;
+         }
          dash.scenarioChanged("builder");
-         dash.info("Validated and saved " + path + ". The shared run was reset.");
-      } else {
-         dash.error("Input saved for correction but rejected; the current run is preserved.\n" + problems(manager));
+         if(requests) dash.info("Requests attached and saved. Set their managers to process mode before Run.");
+         else {
+            copyInput(manager);
+            dash.info("Validated and saved " + path + ". The shared run was reset.");
+         }
+      } catch(IOException error){
+         dash.error(error.getMessage());
          dash.refreshAll();
+      }
+   }
+
+   // Preserve the last accepted fixture when an edited input fails validation.
+   public static boolean applyAndSaveInput(engine.BaseManager manager, String text, Path target, boolean requests) throws IOException {
+      String filename = target.getFileName().toString();
+      String extension = filename.substring(filename.lastIndexOf('.'));
+      Path directory = target.toAbsolutePath().getParent();
+      Files.createDirectories(directory);
+      Path candidate = Files.createTempFile(directory,"builder-",extension);
+      try {
+         Files.writeString(candidate,text);
+         boolean accepted;
+         if(requests) accepted = ((managers.ProcessManager)manager).loadRequestText(text);
+         else accepted = manager.loadScenarioInput(text,extension);
+         if(!accepted) return false;
+         try {
+            try {
+               Files.move(candidate,target,StandardCopyOption.ATOMIC_MOVE,StandardCopyOption.REPLACE_EXISTING);
+            } catch(java.nio.file.AtomicMoveNotSupportedException error){
+               Files.move(candidate,target,StandardCopyOption.REPLACE_EXISTING);
+            }
+         } catch(IOException error){
+            throw new IOException("Input applied to the simulator. Saving " + filename + " failed: " + error.getMessage(),error);
+         }
+         return true;
+      } finally {
+         Files.deleteIfExists(candidate);
       }
    }
 

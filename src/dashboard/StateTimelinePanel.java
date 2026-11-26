@@ -49,8 +49,9 @@ public class StateTimelinePanel extends JPanel {
 
    public void paintComponent(Graphics graphics){
       super.paintComponent(graphics);
-      graphics.setColor(Color.BLACK);
-      graphics.setFont(new Font("SansSerif", Font.PLAIN, 11));
+      WorkspaceTheme.smooth(graphics);
+      graphics.setColor(WorkspaceTheme.text);
+      graphics.setFont(WorkspaceTheme.font(Font.PLAIN, 11.5f));
       graphics.drawString("State timeline (ms): NEW, READY, RUNNING, BLOCKED, TERMINATED", 12, 20);
       if(endTime == 0){
          graphics.drawString("Run or Step to produce state intervals. Exact changes are in State transitions.", 12, 45);
@@ -60,7 +61,7 @@ public class StateTimelinePanel extends JPanel {
       for(int i = 0; i < processIds.size(); i++){
          String pid = processIds.get(i);
          int y = 45 + i * 32;
-         graphics.setColor(Color.BLACK);
+         graphics.setColor(WorkspaceTheme.text);
          graphics.drawString(pid, 12, y + 16);
          int start = 0;
          String state = "NEW";
@@ -75,7 +76,7 @@ public class StateTimelinePanel extends JPanel {
          }
          drawInterval(graphics, start, endTime, state, y, scale);
       }
-      graphics.setColor(Color.BLACK);
+      graphics.setColor(WorkspaceTheme.secondary);
       graphics.drawString("0", 80, 39);
       graphics.drawString(SimTime.format(endTime), Math.max(80, getWidth() - 45), 39);
       graphics.drawString("Labels identify states; the transition table retains every time and reason.", 12, 75 + processIds.size() * 32);
@@ -85,15 +86,14 @@ public class StateTimelinePanel extends JPanel {
       if(end <= start) return;
       int x = 80 + (int) (start * scale);
       int width = Math.max(1, (int) ((end - start) * scale));
-      Color color = new Color(230, 230, 230);
-      if(state.equals("READY")) color = new Color(249, 214, 163);
-      if(state.equals("RUNNING")) color = new Color(166, 216, 171);
-      if(state.equals("BLOCKED")) color = new Color(170, 204, 238);
-      if(state.equals("TERMINATED")) color = new Color(195, 195, 195);
+      Color color = new Color(240, 240, 240);
+      if(state.equals("READY")) color = new Color(255, 224, 153);
+      if(state.equals("RUNNING")) color = new Color(178, 222, 178);
+      if(state.equals("BLOCKED")) color = new Color(173, 214, 255);
+      if(state.equals("TERMINATED")) color = new Color(214, 214, 214);
       graphics.setColor(color);
-      graphics.fillRect(x, y, width, 23);
-      graphics.setColor(Color.BLACK);
-      graphics.drawRect(x, y, width, 23);
+      graphics.fillRoundRect(x, y, Math.max(1, width - 1), 23, 6, 6);
+      graphics.setColor(WorkspaceTheme.text);
       if(graphics.getFontMetrics().stringWidth(state) + 4 < width) graphics.drawString(state, x + 2, y + 16);
    }
 }

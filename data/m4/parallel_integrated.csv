@@ -1,0 +1,4 @@
+task,job,user,arrival_ms,priority,dependencies,actions
+MapA,J1,student,0,1,-,wait:slots;cpu:1;memory:0;file:mkfile /parallel.txt;signal:slots
+MapB,J1,student,0,1,-,wait:slots;cpu:1;device:disk0 1.0 55;network:A C 100 2 4;signal:slots
+Join,J1,student,0,1,MapA MapB,cpu:0.5

@@ -1,0 +1,14 @@
+# Classic Belady sequence with page size 256 bytes.
+# Pages: 1 2 3 4 1 2 5 1 2 3 4 5
+0x0100
+512
+0x0300
+1024
+256
+0x0200
+1280
+0x0100
+512
+768
+0x0400
+1280

@@ -1,0 +1,30 @@
+{
+  "nodes": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "links": [
+    {"id":"AB","from":"A","to":"B","bytesPerMs":100,"delay":0.1,"buffer":2},
+    {"id":"BD","from":"B","to":"D","bytesPerMs":100,"delay":0.1,"buffer":2},
+    {"id":"AC","from":"A","to":"C","bytesPerMs":100,"delay":0.1,"buffer":2},
+    {"id":"CD","from":"C","to":"D","bytesPerMs":100,"delay":0.1,"buffer":2}
+  ],
+  "packets": [
+    {"id":"N1","pid":"P1","user":"student","from":"A","to":"D","arrival":0,"bytes":100,"priority":2,"ttl":3},
+    {"id":"N2","pid":"P2","user":"student","from":"A","to":"D","arrival":0.1,"bytes":100,"priority":8,"ttl":3},
+    {"id":"N3","pid":"P3","user":"student","from":"A","to":"D","arrival":0.2,"bytes":100,"priority":1,"ttl":3},
+    {"id":"N4","pid":"P4","user":"student","from":"A","to":"D","arrival":0.3,"bytes":100,"priority":0,"ttl":3},
+    {"id":"N5","pid":"P5","user":"student","from":"A","to":"D","arrival":1.6,"bytes":100,"priority":1,"ttl":2},
+    {"id":"N6","pid":"P6","user":"student","from":"A","to":"D","arrival":3,"bytes":100,"priority":2,"ttl":1},
+    {"id":"N7","pid":"P7","user":"student","from":"A","to":"D","arrival":4.3,"bytes":100,"priority":2,"ttl":3},
+    {"id":"N8","pid":"P8","user":"student","from":"A","to":"D","arrival":5,"bytes":100,"priority":2,"ttl":2}
+  ],
+  "events": [
+    {"time":1.5,"action":"down","target":"AB"},
+    {"time":4.2,"action":"down","target":"AC"},
+    {"time":4.5,"action":"up","target":"AB"},
+    {"time":4.6,"action":"up","target":"AC"}
+  ]
+}

@@ -43,7 +43,8 @@ public class MetricComparisonPanel extends JPanel {
 
    public void paintComponent(Graphics graphics){
       super.paintComponent(graphics);
-      graphics.setColor(Color.BLACK);
+      WorkspaceTheme.smooth(graphics);
+      graphics.setColor(WorkspaceTheme.secondary);
       graphics.drawString("A and B share a scale within each metric; different metrics have different units.", 12, 20);
       for(int i = 0; i < values.size(); i++){
          String[] row = values.get(i);
@@ -52,15 +53,15 @@ public class MetricComparisonPanel extends JPanel {
          double b = Math.max(0, Double.parseDouble(row[2]));
          double maximum = Math.max(1, Math.max(a, b));
          int available = Math.max(1, getWidth() - 150);
-         graphics.setColor(Color.BLACK);
+         graphics.setColor(WorkspaceTheme.text);
          graphics.drawString(row[0], 12, y);
-         graphics.setColor(new Color(166, 193, 235));
-         graphics.fillRect(30, y + 4, (int) (a / maximum * available), 17);
-         graphics.setColor(Color.BLACK);
+         graphics.setColor(WorkspaceTheme.chart[0]);
+         graphics.fillRoundRect(30, y + 4, (int) (a / maximum * available), 17, 4, 4);
+         graphics.setColor(WorkspaceTheme.text);
          graphics.drawString("A " + row[1], 35, y + 17);
-         graphics.setColor(new Color(247, 194, 144));
-         graphics.fillRect(30, y + 24, (int) (b / maximum * available), 17);
-         graphics.setColor(Color.BLACK);
+         graphics.setColor(WorkspaceTheme.chart[1]);
+         graphics.fillRoundRect(30, y + 24, (int) (b / maximum * available), 17, 4, 4);
+         graphics.setColor(WorkspaceTheme.text);
          graphics.drawString("B " + row[2], 35, y + 37);
       }
    }

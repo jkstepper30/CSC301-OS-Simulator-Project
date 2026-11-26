@@ -11,7 +11,7 @@ public interface Manager {
    boolean configure(HashMap<String, String> config);   // validate and apply settings
    boolean load(String filePath);                       // import an input file
    void reset();                                        // back to the known starting state
-   void step(int time);                                 // advance one tick, can emit events
+   void step(int time);                                 // execute through a tick horizon
    void run(int stopTime);                              // keep stepping until stopTime
    String snapshot();                                   // current state as text
    HashMap<String, String> metrics();                   // measurements, units in the key name

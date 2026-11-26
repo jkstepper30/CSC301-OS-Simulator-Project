@@ -1,31 +1,32 @@
+/*
+Jonah Goodwine - Group 6
+Dr. Walters Williams
+CSC 301
+Milestone 3 In Memory File Node
+*/
 package model;
 
+import java.nio.charset.StandardCharsets;
 import java.util.TreeMap;
 
-// a file or a directory in the in-memory file system
-// directories use children, files use content (never both)
+// file data and metadata stay in RAM; directories store children alphabetically
 public class FileNode {
+   private String name;
+   private boolean directory;
+   private TreeMap<String, FileNode> children;
+   private String content;
+   private String owner;
+   private String permissions;
+   private int createdTime;
+   private int modifiedTime;
 
-   // instance variables
-   String name;
-   boolean isDir;
-   TreeMap<String, FileNode> children;   // treemap so ls comes out alphabetical
-   String content;
-
-   // metadata
-   String owner;
-   String permissions;
-   int createdTime;
-   int modifiedTime;
-
-   public FileNode(String name, boolean isDir, String owner, int time){
+   public FileNode(String name, boolean directory, String owner, int time){
       this.name = name;
-      this.isDir = isDir;
+      this.directory = directory;
       this.owner = owner;
-      this.createdTime = time;
-      this.modifiedTime = time;
-
-      if(isDir){
+      createdTime = time;
+      modifiedTime = time;
+      if(directory){
          children = new TreeMap<String, FileNode>();
          permissions = "rwxr-xr-x";
       } else {
@@ -34,54 +35,38 @@ public class FileNode {
       }
    }
 
-   // methods
-   public String getName(){
-      return name;
+   public String getName(){ return name; }
+   public boolean isDir(){ return directory; }
+   public TreeMap<String, FileNode> getChildren(){ return children; }
+   public String getContent(){ return content; }
+   public String getOwner(){ return owner; }
+   public String getPermissions(){ return permissions; }
+   public int getCreatedTime(){ return createdTime; }
+   public int getModifiedTime(){ return modifiedTime; }
+
+   public void setContent(String value, int time){
+      if(directory || value == null)
+         throw new IllegalArgumentException("Only files can store text");
+      content = value;
+      modifiedTime = time;
    }
 
-   public boolean isDir(){
-      return isDir;
+   public void setPermissions(String value, int time){
+      if(value == null || !value.matches("[r-][w-][x-][r-][w-][x-][r-][w-][x-]"))
+         throw new IllegalArgumentException("Permissions must contain nine rwx or - characters");
+      permissions = value;
+      modifiedTime = time;
    }
 
-   public TreeMap<String, FileNode> getChildren(){
-      return children;
-   }
+   public void touch(int time){ modifiedTime = time; }
 
-   public String getContent(){
-      return content;
-   }
-
-   public void setContent(String content, int time){
-      this.content = content;
-      this.modifiedTime = time;
-   }
-
-   public String getOwner(){
-      return owner;
-   }
-
-   public String getPermissions(){
-      return permissions;
-   }
-
-   // size is the number of characters, directories count as 0
    public int getSize(){
-      if(isDir)
-         return 0;
-      return content.length();
-   }
-
-   public int getCreatedTime(){
-      return createdTime;
-   }
-
-   public int getModifiedTime(){
-      return modifiedTime;
+      if(directory) return 0;
+      return content.getBytes(StandardCharsets.UTF_8).length;
    }
 
    public String toString(){
-      if(isDir)
-         return name + "/";
+      if(directory) return name + "/";
       return name;
    }
 }

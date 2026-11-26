@@ -1,0 +1,3 @@
+task,job,user,arrival_ms,priority,dependencies,actions
+Left,J1,student,0,0,-,read;cpu:1;write
+Right,J1,student,0,0,-,read;cpu:1;write

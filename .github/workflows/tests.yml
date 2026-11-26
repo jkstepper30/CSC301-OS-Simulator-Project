@@ -5,6 +5,7 @@ name: build-and-test
 on:
   push:
   pull_request:
+  workflow_dispatch:
 
 jobs:
   test:
@@ -25,4 +26,17 @@ jobs:
         run: sh sim.sh build
       - name: Run tests
         shell: bash
-        run: java -cp out tests.TestRunner
+        run: |
+          set -o pipefail
+          java -cp out tests.TestRunner | tee test-output.txt
+      - name: Run integrated demonstration
+        shell: bash
+        run: java -cp out dashboard.MilestoneDemo
+      - name: Preserve run evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: results-${{ matrix.os }}-java-${{ matrix.java }}
+          path: |
+            test-output.txt
+            exports/current/events.csv

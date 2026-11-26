@@ -18,6 +18,7 @@ public class SimProcess {
    private int inputOrder;
    private int ioAfter;
    private int ioDuration;
+   private String user = "student";
 
    // runtime state
    private int remaining;
@@ -56,6 +57,8 @@ public class SimProcess {
    public int getInputOrder(){ return inputOrder; }
    public int getIoAfter(){ return ioAfter; }
    public int getIoDuration(){ return ioDuration; }
+   public String getUser(){ return user; }
+   public void setUser(String value){ user = value; }
    public int getRemaining(){ return remaining; }
    public void setRemaining(int value){ remaining = value; }
    public String getState(){ return state; }
@@ -80,7 +83,9 @@ public class SimProcess {
    public void setIoDone(boolean value){ ioDone = value; }
 
    public SimProcess copyInput(){
-      return new SimProcess(pid, arrival, burst, priority, inputOrder, ioAfter, ioDuration);
+      SimProcess copy = new SimProcess(pid, arrival, burst, priority, inputOrder, ioAfter, ioDuration);
+      copy.setUser(user);
+      return copy;
    }
 
    public void reset(){
