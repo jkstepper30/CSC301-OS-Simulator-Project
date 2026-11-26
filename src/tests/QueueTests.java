@@ -1,8 +1,7 @@
 /*
-Jonah Goodwine - Group 6
-Dr. Walters Williams
-CSC 301
-Milestone 2 Event Queue Verification
+Jonah Goodwine
+Dr. Williams
+CSC301 Operating Systems
 */
 package tests;
 
@@ -12,6 +11,7 @@ import engine.ScheduledEvent;
 import engine.SimulationController;
 import tests.TestRunner.TestResult;
 import java.util.ArrayList;
+import java.util.PriorityQueue;
 
 // small managers isolate the controller from CPU scheduling policy decisions
 public class QueueTests {
@@ -22,7 +22,33 @@ public class QueueTests {
       checkOrderingAndReset(results);
       checkHorizon(results);
       checkCanceledEvent(results);
+      checkComparisonKeys(results);
       return results;
+   }
+
+   // R1: Check the actual polling order, not the heap's printed contents.
+   static void checkComparisonKeys(ArrayList<TestResult> results){
+      ScheduledEvent early = new ScheduledEvent(1, 3, 9, null, null, "early", 0, 0);
+      ScheduledEvent late = new ScheduledEvent(2, 0, 0, null, null, "late", 0, 0);
+      ScheduledEvent first = new ScheduledEvent(2, 1, 0, null, null, "first", 0, 0);
+      ScheduledEvent last = new ScheduledEvent(2, 1, Long.MAX_VALUE, null, null, "last", 0, 0);
+      add(results, "timestamp takes precedence over phase", true, early.compareTo(late) < 0);
+      add(results, "phase takes precedence over insertion", true, late.compareTo(first) < 0);
+      add(results, "large sequence compares without subtraction overflow", true, first.compareTo(last) < 0);
+      add(results, "reverse sequence comparison", true, last.compareTo(first) > 0);
+      add(results, "identical event keys compare equally", 0, first.compareTo(first));
+      PriorityQueue<ScheduledEvent> queue = new PriorityQueue<ScheduledEvent>();
+      queue.add(last);
+      queue.add(first);
+      queue.add(late);
+      queue.add(early);
+      String order = "";
+      while(!queue.isEmpty()){
+         if(!order.equals(""))
+            order += ",";
+         order += queue.remove().type;
+      }
+      add(results, "polling follows timestamp phase and sequence", "early,late,first,last", order);
    }
 
    static void add(ArrayList<TestResult> results, String name, Object expected, Object actual){
@@ -114,7 +140,9 @@ public class QueueTests {
          this.scenario = scenario;
       }
 
-      public void bindController(SimulationController value){ controller = value; }
+      public void bindController(SimulationController value){
+         controller = value;
+      }
 
       public void initializeEvents(){
          if(scenario == 0){
@@ -134,7 +162,9 @@ public class QueueTests {
          }
       }
 
-      public boolean isEventValid(ScheduledEvent event){ return event.token != 1; }
+      public boolean isEventValid(ScheduledEvent event){
+         return event.token != 1;
+      }
 
       public void handleEvent(ScheduledEvent event){
          if(!trace.equals(""))
@@ -149,7 +179,9 @@ public class QueueTests {
             controller.schedule(this, event.time, SimulationController.SCHEDULING, "createdDispatch", 0, 0);
       }
 
-      public void advanceTo(int time){ advanced.add(time); }
+      public void advanceTo(int time){
+         advanced.add(time);
+      }
 
       public void reset(){
          super.reset();
@@ -158,10 +190,18 @@ public class QueueTests {
          clockMatched = true;
       }
 
-      public boolean load(String filePath){ return false; }
-      public void step(int time) { }
-      public String[] getPolicies(){ return new String[0]; }
-      public String[] getTableHeaders(){ return new String[0]; }
-      public ArrayList<String[]> getTableRows(){ return new ArrayList<String[]>(); }
+      public boolean load(String filePath){
+         return false;
+      }
+      public void step(int time){ }
+      public String[] getPolicies(){
+         return new String[0];
+      }
+      public String[] getTableHeaders(){
+         return new String[0];
+      }
+      public ArrayList<String[]> getTableRows(){
+         return new ArrayList<String[]>();
+      }
    }
 }

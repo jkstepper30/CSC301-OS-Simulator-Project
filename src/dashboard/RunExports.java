@@ -10,6 +10,9 @@ import engine.SimTime;
 import engine.SimEvent;
 import engine.SimulationController;
 import managers.ProcessManager;
+import managers.MemoryManager;
+import managers.FileManager;
+import engine.Manager;
 import model.GanttSlice;
 import model.SimProcess;
 import java.io.File;
@@ -56,6 +59,32 @@ public class RunExports {
    public static void writeRun(ProcessManager manager, SimulationController controller, String directory) throws IOException {
       writeProcess(manager, controller.getSeed(), controller.getStopTime(), controller.getScenarioName(), directory);
       if(!controller.getLog().exportCsv(directory + "/events.csv")) throw new IOException("Could not write event log.");
+      if(!manager.hasRequests() && controller.getManager("Memory") instanceof MemoryManager)
+         writeMemory((MemoryManager) controller.getManager("Memory"), directory + "/memory");
+      if(!manager.hasRequests() && controller.getManager("File") instanceof FileManager)
+         writeFile((FileManager) controller.getManager("File"), directory + "/files");
+      for(Manager service : controller.getManagers()){
+         String name = service.getName();
+         if(name.equals("Process") || name.equals("Memory") || name.equals("File")) continue;
+         String folder = directory + "/" + name.toLowerCase(java.util.Locale.ROOT);
+         writeManagerSettings(service, controller, folder);
+         writeTable(folder + "/state.csv", service.getTableHeaders(), service.getTableRows());
+         writeEvents(controller.getLog().filter(name, ""), folder + "/events.csv");
+         if(service instanceof managers.DeviceManager){
+            managers.DeviceManager device = (managers.DeviceManager) service;
+            writeTable(folder + "/history.csv", device.getHistoryHeaders(), device.getHistoryRows());
+         } else if(service instanceof managers.NetworkManager){
+            managers.NetworkManager network = (managers.NetworkManager) service;
+            writeTable(folder + "/history.csv", network.getHistoryHeaders(), network.getHistoryRows());
+         } else if(service instanceof managers.SecurityManager){
+            managers.SecurityManager security = (managers.SecurityManager) service;
+            writeTable(folder + "/audit.csv", security.getAuditHeaders(), security.getAuditRows());
+         } else if(service instanceof managers.ParallelManager){
+            managers.ParallelManager parallel = (managers.ParallelManager) service;
+            writeTable(folder + "/history.csv", parallel.getHistoryHeaders(), parallel.getHistoryRows());
+            writeTable(folder + "/cores.csv", new String[]{"core","task","activity","start_tick","end_tick"}, parallel.getGanttRows());
+         }
+      }
    }
 
    public static void writeProcess(ProcessManager manager, long seed, int stop, String scenario, String directory) throws IOException {
@@ -84,8 +113,67 @@ public class RunExports {
       ArrayList<SimProcess> processes = manager.getProcesses();
       for(int i = 0; i < processes.size(); i++){
          SimProcess process = processes.get(i);
-         input.add(new String[]{process.getPid(), SimTime.format(process.getArrival()), SimTime.format(process.getBurst()), "" + process.getPriority(), SimTime.format(process.getIoAfter()), SimTime.format(process.getIoDuration())});
+         input.add(new String[]{process.getPid(), SimTime.format(process.getArrival()), SimTime.format(process.getBurst()), "" + process.getPriority(), SimTime.format(process.getIoAfter()), SimTime.format(process.getIoDuration()), process.getUser()});
       }
-      writeTable(directory + "/processes.csv", new String[]{"pid", "arrival", "burst", "priority", "ioAfter", "ioDuration"}, input);
+      writeTable(directory + "/processes.csv", new String[]{"pid", "arrival", "burst", "priority", "ioAfter", "ioDuration", "user"}, input);
+      if(manager.hasRequests()){
+         java.nio.file.Files.writeString(java.nio.file.Path.of(directory, "process_requests.txt"), manager.requestText());
+         SimulationController integrated = manager.getController();
+         if(integrated.getManager("Memory") instanceof MemoryManager)
+            writeMemory((MemoryManager) integrated.getManager("Memory"), directory + "/memory");
+         if(integrated.getManager("File") instanceof FileManager)
+            writeFile((FileManager) integrated.getManager("File"), directory + "/files");
+      }
+   }
+
+   private static void writeManagerSettings(Manager manager, SimulationController controller, String directory) throws IOException {
+      java.nio.file.Files.createDirectories(java.nio.file.Path.of(directory));
+      ArrayList<String[]> rows = new ArrayList<String[]>();
+      String[] keys = manager.getConfigKeys();
+      for(int i = 0; i < keys.length; i++) rows.add(new String[]{keys[i], manager.getConfigValue(keys[i])});
+      if(controller != null){
+         rows.add(new String[]{"seed", "" + controller.getSeed()});
+         rows.add(new String[]{"stop_ms", SimTime.format(controller.getStopTime())});
+         rows.add(new String[]{"scenario", controller.getScenarioName()});
+      }
+      rows.add(new String[]{"time_unit_ms", "0.1"});
+      writeTable(directory + "/configuration.csv", new String[]{"setting", "value"}, rows);
+      rows.clear();
+      HashMap<String, String> metrics = manager.metrics();
+      for(String key : metrics.keySet()) rows.add(new String[]{key, metrics.get(key)});
+      writeTable(directory + "/metrics.csv", new String[]{"metric", "value"}, rows);
+   }
+
+   private static void writeEvents(ArrayList<SimEvent> events, String path) throws IOException {
+      ArrayList<String[]> rows = new ArrayList<String[]>();
+      for(int i = 0; i < events.size(); i++) rows.add(events.get(i).toRow());
+      writeTable(path, new String[]{"sequence", "timestamp_ms", "manager", "event", "entity", "action", "previous_state", "new_state", "outcome", "cost_ms", "message", "scenario"}, rows);
+   }
+
+   public static void writeMemory(MemoryManager manager, String directory) throws IOException {
+      writeManagerSettings(manager, manager.getController(), directory);
+      writeTable(directory + "/history.csv", manager.getHistoryHeaders(), manager.getHistoryRows());
+      writeTable(directory + "/frames.csv", manager.getFrameHeaders(), manager.getFrameRows());
+      writeTable(directory + "/page_table.csv", manager.getPageTableHeaders(), manager.getPageTableRows());
+      writeEvents(manager.getEvents(), directory + "/events.csv");
+      StringBuilder trace = new StringBuilder();
+      ArrayList<model.MemoryReference> input = manager.getReferences();
+      for(int i = 0; i < input.size(); i++){
+         model.MemoryReference reference = input.get(i);
+         if(!reference.getPid().equals("-")) trace.append(reference.getPid()).append(' ');
+         trace.append(reference.getRawAddress()).append('\n');
+      }
+      java.nio.file.Files.writeString(java.nio.file.Path.of(directory, "trace.txt"), trace.toString());
+   }
+
+   public static void writeFile(FileManager manager, String directory) throws IOException {
+      writeManagerSettings(manager, manager.getController(), directory);
+      writeTable(directory + "/history.csv", manager.getHistoryHeaders(), manager.getHistoryRows());
+      writeTable(directory + "/tree.csv", manager.getTreeHeaders(), manager.getTreeRows());
+      writeEvents(manager.getEvents(), directory + "/events.csv");
+      StringBuilder script = new StringBuilder();
+      ArrayList<model.FileCommand> input = manager.getCommands();
+      for(int i = 0; i < input.size(); i++) script.append(input.get(i).toString()).append('\n');
+      java.nio.file.Files.writeString(java.nio.file.Path.of(directory, "script.txt"), script.toString());
    }
 }

@@ -2,7 +2,7 @@
 Jonah Goodwine - Group 6
 Dr. Walters Williams
 CSC 301
-Milestone 2 Process Scheduling
+Milestone 3 Process Scheduling and Manager Requests
 */
 package managers;
 
@@ -53,6 +53,24 @@ public class ProcessManager extends BaseManager implements EventParticipant {
    private long queueArea = 0;
    private int maxQueueLength = 0;
    private boolean started = false;
+   private ArrayList<ProcessRequest> requests = new ArrayList<ProcessRequest>();
+   private HashMap<String, String> externalWait = new HashMap<String, String>();
+
+   // Requests are issued after a process consumes the stated amount of CPU time.
+   private static class ProcessRequest {
+      String pid;
+      int cpuTime;
+      String kind;
+      String value;
+      boolean issued;
+
+      ProcessRequest(String pid, int cpuTime, String kind, String value){
+         this.pid = pid;
+         this.cpuTime = cpuTime;
+         this.kind = kind;
+         this.value = value;
+      }
+   }
 
    public ProcessManager(EventLog log, SimClock clock){
       super("Process", log, clock);
@@ -71,6 +89,143 @@ public class ProcessManager extends BaseManager implements EventParticipant {
 
    public ArrayList<SimProcess> getProcesses(){
       return processes;
+   }
+
+   public SimulationController getController(){ return controller; }
+
+   public boolean hasRequests(){ return !requests.isEmpty(); }
+
+   public String requestText(){
+      StringBuilder text = new StringBuilder("# pid cpu_ms memory address OR pid cpu_ms file command path [text]\n");
+      for(int i = 0; i < requests.size(); i++){
+         ProcessRequest request = requests.get(i);
+         text.append(request.pid).append(' ').append(SimTime.format(request.cpuTime)).append(' ')
+            .append(request.kind).append(' ').append(request.value).append('\n');
+      }
+      return text.toString();
+   }
+
+   public boolean loadRequests(String filePath){
+      errors.clear();
+      try {
+         Path path = Path.of(filePath).toAbsolutePath().normalize();
+         Path data = Path.of("data").toAbsolutePath().normalize();
+         if(!path.startsWith(data) || !path.toRealPath().startsWith(data.toRealPath()))
+            throw new IllegalArgumentException("Request input must be inside data/");
+         return loadRequestText(Files.readString(path));
+      } catch(Exception exception){
+         errors.add(exception.getMessage());
+         return false;
+      }
+   }
+
+   public boolean loadRequestText(String text){
+      errors.clear();
+      ArrayList<ProcessRequest> next = new ArrayList<ProcessRequest>();
+      HashMap<String, Integer> lastOffset = new HashMap<String, Integer>();
+      try {
+         if(text.startsWith("\uFEFF"))
+            text = text.substring(1);
+         String[] lines = text.split("\\R");
+         for(int i = 0; i < lines.length; i++){
+            String line = lines[i].stripLeading();
+            if(line.trim().isEmpty() || line.startsWith("#")) continue;
+            String[] fields = line.split("\\s+", 4);
+            if(fields.length != 4)
+               throw new IllegalArgumentException("Line " + (i + 1) + ": expected pid cpu_ms kind request");
+            SimProcess process = findProcess(fields[0]);
+            if(process == null) throw new IllegalArgumentException("Unknown request PID: " + fields[0]);
+            int offset = SimTime.parseMillis(fields[1]);
+            if(offset <= 0 || offset >= process.getBurst() || offset == process.getIoAfter())
+               throw new IllegalArgumentException("Request CPU offset must be inside the burst and differ from ioAfter");
+            if(lastOffset.containsKey(fields[0]) && offset <= lastOffset.get(fields[0]))
+               throw new IllegalArgumentException("Request CPU offsets must increase for each PID");
+            if(fields[2].equals("memory")){
+               if(MemoryManager.parseAddress(fields[3]) < 0)
+                  throw new IllegalArgumentException("Invalid memory address: " + fields[3]);
+            } else if(fields[2].equals("file")){
+               if(controller == null || !(controller.getManager("File") instanceof FileManager))
+                  throw new IllegalArgumentException("Attach a File Manager before loading file requests");
+               String problem = ((FileManager) controller.getManager("File")).validateCommand(fields[3]);
+               if(!problem.isEmpty()) throw new IllegalArgumentException(problem);
+            } else {
+               if(controller == null) throw new IllegalArgumentException("Attach a controller first");
+               String kind = fields[2];
+               if(kind.equals("device") && controller.getManager("Device") instanceof DeviceManager)
+                  ((DeviceManager) controller.getManager("Device")).validateRequest(fields[3]);
+               else if(kind.equals("network") && controller.getManager("Network") instanceof NetworkManager)
+                  ((NetworkManager) controller.getManager("Network")).validateRequest(fields[3]);
+               else if(kind.equals("parallel") && controller.getManager("Parallel") instanceof ParallelManager){
+                  if(!((ParallelManager) controller.getManager("Parallel")).hasJob(fields[3]))
+                     throw new IllegalArgumentException("Unknown parallel job: " + fields[3]);
+               } else throw new IllegalArgumentException("Unknown or unavailable request manager: " + kind);
+            }
+            next.add(new ProcessRequest(fields[0], offset, fields[2], fields[3]));
+            lastOffset.put(fields[0], offset);
+            if(next.size() > 1000) throw new IllegalArgumentException("At most 1000 process requests are allowed");
+         }
+         if(next.isEmpty()) throw new IllegalArgumentException("Request script is empty");
+      } catch(Exception exception){
+         errors.add(exception.getMessage());
+         return false;
+      }
+      requests = next;
+      resetRun();
+      return true;
+   }
+
+   public void clearRequests(){
+      requests.clear();
+      resetRun();
+   }
+
+   private SimProcess findProcess(String pid){
+      for(int i = 0; i < processes.size(); i++){
+         if(processes.get(i).getPid().equals(pid)) return processes.get(i);
+      }
+      return null;
+   }
+
+   private ProcessRequest nextRequest(SimProcess process){
+      for(int i = 0; i < requests.size(); i++){
+         ProcessRequest request = requests.get(i);
+         if(!request.issued && request.pid.equals(process.getPid())) return request;
+      }
+      return null;
+   }
+
+   public String integrationProblem(){
+      for(int i = 0; i < requests.size(); i++){
+         ProcessRequest request = requests.get(i);
+         String kind = request.kind;
+         String name = Character.toUpperCase(kind.charAt(0)) + kind.substring(1);
+         if(controller == null || controller.getManager(name) == null)
+            return "Attach the " + name + " Manager for process requests.";
+         engine.Manager target = controller.getManager(name);
+         if(!target.getConfigValue("mode").equals("process"))
+            return "Set " + name + " mode to process, or clear process requests.";
+         // A new topology, device list, or task file may invalidate previously attached requests.
+         try {
+            if(target instanceof DeviceManager) ((DeviceManager)target).validateRequest(request.value);
+            if(target instanceof NetworkManager) ((NetworkManager)target).validateRequest(request.value);
+            if(target instanceof ParallelManager && !((ParallelManager)target).hasJob(request.value))
+               throw new IllegalArgumentException("Unknown parallel job: " + request.value);
+         } catch(IllegalArgumentException error){
+            return request.pid + " " + kind + " request: " + error.getMessage();
+         }
+      }
+      return "";
+   }
+
+   // Only the matching service completion can release this process.
+   public void completeExternalRequest(String pid, String kind){
+      SimProcess process = findProcess(pid);
+      if(process == null || !process.getState().equals("BLOCKED") || !kind.equals(externalWait.get(pid)))
+         return;
+      int time = clock.getTime();
+      externalWait.remove(pid);
+      process.addBlockedTime(time - process.getBlockedSince());
+      makeReady(process, time, kind + " service complete");
    }
 
    public void bindController(SimulationController value){
@@ -147,11 +302,13 @@ public class ProcessManager extends BaseManager implements EventParticipant {
             throw new IllegalArgumentException("No processes in file");
          if(next.size() > MAX_PROCESSES)
             throw new IllegalArgumentException("Too many processes (max " + MAX_PROCESSES + ")");
+         inputSource = text;
       } catch (Exception e){
          errors.add(e.getMessage() == null ? "Could not read input" : e.getMessage());
          return false;
       }
       processes = next;
+      requests.clear();
       loaded = true;
       loadedFile = filePath;
       resetRun();
@@ -233,7 +390,7 @@ public class ProcessManager extends BaseManager implements EventParticipant {
       for(int i = 0; i < keys.size(); i++){
          String key = keys.get(i);
          if(!key.equals("pid") && !key.equals("arrival") && !key.equals("burst") && !key.equals("priority")
-            && !key.equals("ioafter") && !key.equals("ioduration"))
+            && !key.equals("ioafter") && !key.equals("ioduration") && !key.equals("user"))
             throw new IllegalArgumentException("Unknown process field: " + key);
          if(keys.indexOf(key) != i)
             throw new IllegalArgumentException("Duplicate process field: " + key);
@@ -303,7 +460,12 @@ public class ProcessManager extends BaseManager implements EventParticipant {
       }
       if(next.size() >= MAX_PROCESSES)
          throw new IllegalArgumentException("Too many processes (max " + MAX_PROCESSES + ")");
-      next.add(new SimProcess(pid, arrival, burst, priority, next.size(), ioAfter, ioDuration));
+      String user = row.getOrDefault("user", "student").trim();
+      if(!user.equals("student") && !user.equals("guest") && !user.equals("root"))
+         throw new IllegalArgumentException("Process user must be student, guest or root");
+      SimProcess process = new SimProcess(pid, arrival, burst, priority, next.size(), ioAfter, ioDuration);
+      process.setUser(user);
+      next.add(process);
    }
 
    public void reset(){
@@ -329,6 +491,8 @@ public class ProcessManager extends BaseManager implements EventParticipant {
       queueArea = 0;
       maxQueueLength = 0;
       started = false;
+      externalWait.clear();
+      for(int i = 0; i < requests.size(); i++) requests.get(i).issued = false;
       for(int i = 0; i < processes.size(); i++){
          processes.get(i).reset();
          ageTokens[i]++;
@@ -336,6 +500,8 @@ public class ProcessManager extends BaseManager implements EventParticipant {
    }
 
    public void initializeEvents(){
+      String problem = integrationProblem();
+      if(!problem.isEmpty()) throw new IllegalStateException(problem);
       started = true;
       for(int i = 0; i < processes.size(); i++){
          SimProcess process = processes.get(i);
@@ -521,6 +687,9 @@ public class ProcessManager extends BaseManager implements EventParticipant {
          length = Math.min(length, candidate.getIoAfter() - (candidate.getBurst() - candidate.getRemaining()));
       if(config.get("policy").equals("RR"))
          length = Math.min(length, timeConfig("quantum"));
+      ProcessRequest request = nextRequest(candidate);
+      if(request != null)
+         length = Math.min(length, request.cpuTime - (candidate.getBurst() - candidate.getRemaining()));
       controller.schedule(this, time + length, SimulationController.COMPLETION,
          "RUN_END", candidate.getInputOrder(), runToken);
    }
@@ -531,6 +700,29 @@ public class ProcessManager extends BaseManager implements EventParticipant {
       if(process.getRemaining() == 0){
          process.setCompletionTime(time);
          transition(process, "TERMINATED", time, "CPU work complete");
+         if(controller.getManager("Memory") instanceof MemoryManager)
+            ((MemoryManager) controller.getManager("Memory")).releaseProcess(process.getPid());
+      } else if(nextRequest(process) != null
+                && nextRequest(process).cpuTime == process.getBurst() - process.getRemaining()){
+         ProcessRequest request = nextRequest(process);
+         request.issued = true;
+         process.setBlockedSince(time);
+         externalWait.put(process.getPid(), request.kind);
+         transition(process, "BLOCKED", time, request.kind + " request: " + request.value);
+         String pid = process.getPid();
+         String user = process.getUser();
+         boolean accepted = true;
+         if(request.kind.equals("memory"))
+            ((MemoryManager) controller.getManager("Memory")).requestReference(pid, user, MemoryManager.parseAddress(request.value));
+         else if(request.kind.equals("file"))
+            accepted = ((FileManager) controller.getManager("File")).requestCommand(pid, user, request.value);
+         else if(request.kind.equals("device"))
+            accepted = ((DeviceManager) controller.getManager("Device")).request(pid, user, request.value);
+         else if(request.kind.equals("network"))
+            accepted = ((NetworkManager) controller.getManager("Network")).request(pid, user, request.value);
+         else if(request.kind.equals("parallel"))
+            accepted = ((ParallelManager) controller.getManager("Parallel")).startJob(pid, request.value);
+         if(!accepted) completeExternalRequest(pid, request.kind);
       } else if(!process.isIoDone() && process.getIoAfter() > 0
                 && process.getBurst() - process.getRemaining() == process.getIoAfter()){
          process.setIoDone(true);
@@ -602,9 +794,42 @@ public class ProcessManager extends BaseManager implements EventParticipant {
    }
 
    public ProcessManager compare(String policy, int stopTicks, long seed){
+      String problem = integrationProblem();
+      if(!problem.isEmpty())
+         throw new IllegalStateException(problem);
+      if(controller != null && controller.getManager("Security") != null){
+         try {
+            SimulationController replay = engine.ScenarioFile.restore(engine.ScenarioFile.capture(controller));
+            ProcessManager cpu = (ProcessManager) replay.getManager("Process");
+            HashMap<String, String> settings = new HashMap<String, String>();
+            settings.put("policy", policy);
+            if(!cpu.configure(settings)) throw new IllegalArgumentException(cpu.validate().toString());
+            replay.setSeed(seed);
+            replay.setStopTime(stopTicks);
+            replay.reset();
+            replay.runToEnd();
+            return cpu;
+         } catch(java.io.IOException exception){
+            throw new IllegalArgumentException(exception.getMessage(), exception);
+         }
+      }
       SimulationController copyController = new SimulationController();
       ProcessManager copy = new ProcessManager(copyController.getLog(), copyController.getClock());
       copyController.addManager(copy);
+      // Integrated comparisons keep the same memory/file settings and requests.
+      if(!requests.isEmpty()){
+         MemoryManager memory = new MemoryManager(copyController.getLog(), copyController.getClock());
+         FileManager files = new FileManager(copyController.getLog(), copyController.getClock());
+         copyController.addManager(memory);
+         copyController.addManager(files);
+         if(!memory.configure(managerSettings(controller.getManager("Memory")))
+            || !files.configure(managerSettings(controller.getManager("File"))))
+            throw new IllegalArgumentException("Cannot copy integrated manager settings");
+         for(int i = 0; i < requests.size(); i++){
+            ProcessRequest request = requests.get(i);
+            copy.requests.add(new ProcessRequest(request.pid, request.cpuTime, request.kind, request.value));
+         }
+      }
       for(int i = 0; i < processes.size(); i++)
          copy.processes.add(processes.get(i).copyInput());
       copy.loaded = loaded;
@@ -622,6 +847,14 @@ public class ProcessManager extends BaseManager implements EventParticipant {
       copyController.reset();
       copyController.runToEnd();
       return copy;
+   }
+
+   private HashMap<String, String> managerSettings(engine.Manager manager){
+      HashMap<String, String> values = new HashMap<String, String>();
+      if(manager == null) return values;
+      String[] keys = manager.getConfigKeys();
+      for(int i = 0; i < keys.length; i++) values.put(keys[i], manager.getConfigValue(keys[i]));
+      return values;
    }
 
    // retained for older callers; it cannot change live process objects

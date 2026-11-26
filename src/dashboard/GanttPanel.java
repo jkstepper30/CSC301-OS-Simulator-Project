@@ -17,10 +17,7 @@ import java.awt.Graphics;
 import java.util.ArrayList;
 
 public class GanttPanel extends JPanel {
-   static final Color[] COLORS = {
-      new Color(166, 193, 235), new Color(247, 194, 144), new Color(166, 216, 171),
-      new Color(207, 175, 222), new Color(238, 169, 183), new Color(155, 219, 226)
-   };
+   static final Color[] COLORS = WorkspaceTheme.chart;
    ProcessManager manager;
    ArrayList<GanttSlice> savedSlices = new ArrayList<GanttSlice>();
    ArrayList<String> processIds = new ArrayList<String>();
@@ -52,8 +49,9 @@ public class GanttPanel extends JPanel {
 
    public void paintComponent(Graphics graphics){
       super.paintComponent(graphics);
-      graphics.setColor(Color.BLACK);
-      graphics.setFont(new Font("SansSerif", Font.BOLD, 13));
+      WorkspaceTheme.smooth(graphics);
+      graphics.setColor(WorkspaceTheme.text);
+      graphics.setFont(WorkspaceTheme.title(13f));
       graphics.drawString("Executed CPU intervals (ms)", 15, 28);
       ArrayList<GanttSlice> slices = savedSlices;
       if(slices.size() == 0){
@@ -63,30 +61,32 @@ public class GanttPanel extends JPanel {
       int end = slices.get(slices.size() - 1).getEnd();
       if(end <= 0) return;
       double scale = Math.max(1, getWidth() - 45) / (double) end;
-      graphics.setFont(new Font("SansSerif", Font.PLAIN, 11));
+      graphics.setFont(WorkspaceTheme.font(Font.PLAIN, 11.5f));
       int lastTickX = -100;
       for(int i = 0; i < slices.size(); i++){
          GanttSlice slice = slices.get(i);
          int x = 15 + (int) (slice.getStart() * scale);
          int width = Math.max(1, (int) (slice.getLength() * scale));
+         // Rounded bars separated by a white hairline instead of black outlines.
          graphics.setColor(colorFor(slice.getLabel()));
-         graphics.fillRect(x, 43, width, 38);
-         graphics.setColor(Color.BLACK);
-         graphics.drawRect(x, 43, width, 38);
+         graphics.fillRoundRect(x, 43, Math.max(1, width - 1), 38, 6, 6);
+         graphics.setColor(WorkspaceTheme.text);
          if(graphics.getFontMetrics().stringWidth(slice.getLabel()) + 6 < width)
-            graphics.drawString(slice.getLabel(), x + 3, 67);
+            graphics.drawString(slice.getLabel(), x + 4, 67);
+         graphics.setColor(WorkspaceTheme.secondary);
          if(x - lastTickX >= 42){
             graphics.drawString(SimTime.format(slice.getStart()), x, 98);
             lastTickX = x;
          }
       }
+      graphics.setColor(WorkspaceTheme.secondary);
       graphics.drawString(SimTime.format(end), Math.max(15, getWidth() - 40), 114);
       graphics.drawString("PID = running process; IDLE = no running process; CS = context switch.", 15, 135);
    }
 
    private Color colorFor(String label){
-      if(label.equals("IDLE")) return new Color(230, 230, 230);
-      if(label.equals("CS")) return new Color(180, 180, 180);
+      if(label.equals("IDLE")) return new Color(240, 240, 240);
+      if(label.equals("CS")) return new Color(204, 204, 204);
       for(int i = 0; i < processIds.size(); i++){
          if(processIds.get(i).equals(label)) return COLORS[i % COLORS.length];
       }

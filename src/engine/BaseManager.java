@@ -17,6 +17,23 @@ public abstract class BaseManager implements Manager {
    protected String name;
    protected String status = "NOT LOADED";
    protected boolean loaded = false;
+   protected String inputSource = "";
+
+   public String getInputSource(){ return inputSource; }
+
+   // Replay the same importer used by the dashboard, even when the original file is gone.
+   public boolean loadScenarioInput(String source, String extension) throws java.io.IOException {
+      java.nio.file.Path temp = java.nio.file.Files.createTempFile(java.nio.file.Path.of("data"), "scenario-", extension);
+      try {
+         java.nio.file.Files.writeString(temp, source);
+         if(!load(temp.toString())) return false;
+         loadedFile = "scenario/" + name + extension;
+         return true;
+      } finally {
+         java.nio.file.Files.deleteIfExists(temp);
+      }
+   }
+
    protected String loadedFile = "";
    protected EventLog log;
    protected SimClock clock;
@@ -41,6 +58,10 @@ public abstract class BaseManager implements Manager {
 
    public boolean isLoaded(){
       return loaded;
+   }
+
+   public String getLoadedFile(){
+      return loadedFile;
    }
 
    public void setCorrelationId(String correlationId){
@@ -136,7 +157,7 @@ public abstract class BaseManager implements Manager {
          problems.add("ERROR: " + errors.get(i));
       if(!loaded && status.equals("DEMO DATA"))
          problems.add("INFO: showing demo data, real input loading comes in a later milestone");
-      else if(!loaded)
+      else if(!loaded && !"process".equals(config.get("mode")))
          problems.add("WARNING: no input loaded yet");
       return problems;
    }

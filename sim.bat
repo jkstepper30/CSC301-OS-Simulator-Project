@@ -6,7 +6,7 @@ rem    sim build    only builds
 cd /d "%~dp0"
 
 if not exist out mkdir out
-javac -encoding UTF-8 -d out src\model\*.java src\engine\*.java src\managers\*.java src\tests\*.java src\dashboard\*.java
+javac --release 17 -encoding UTF-8 -d out src\model\*.java src\engine\*.java src\managers\*.java src\tests\*.java src\dashboard\*.java
 if errorlevel 1 (
    echo BUILD FAILED
    exit /b 1
@@ -14,8 +14,13 @@ if errorlevel 1 (
 
 if /i "%1"=="build" goto done
 if /i "%1"=="test" goto test
+if /i "%1"=="demo" goto demo
 java -cp out dashboard.SimulatorDriver
 goto done
+
+:demo
+java -cp out dashboard.MilestoneDemo
+exit /b %errorlevel%
 
 :test
 java -cp out tests.TestRunner

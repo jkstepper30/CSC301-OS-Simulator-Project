@@ -1,90 +1,90 @@
-/*
- * Jonah Goodwine - Group 6
- * Dr. Walters Williams
- * CSC 301
- * Milestone 2 - System overview
- */
 package dashboard;
 
 import engine.Manager;
 import engine.SimTime;
-import engine.SimulationController;
+import java.awt.*;
+import java.awt.event.*;
+import javax.swing.*;
+import javax.swing.border.EmptyBorder;
+import javax.swing.table.DefaultTableModel;
 
-import javax.swing.BorderFactory;
-import javax.swing.JLabel;
-import javax.swing.JPanel;
-import javax.swing.JScrollPane;
-import javax.swing.JTextArea;
-import java.awt.BorderLayout;
-import java.awt.GridLayout;
-import java.util.ArrayList;
-
-// overview tab: a status card for every manager + a system summary
+// Explorer-style details view. Opening a row navigates to that manager.
 public class OverviewPanel extends JPanel {
-
-   // instance variables
-   Dashboard dash;
-   ArrayList<JLabel> cardLabels = new ArrayList<JLabel>();
-   JTextArea summary = new JTextArea(10, 40);
+   final Dashboard dash;
+   final JLabel scenario = new JLabel();
+   final JLabel summary = new JLabel();
+   final DefaultTableModel model = ResultsPanel.tableModel(
+      new String[]{"Name","Status","Policy","State rows","Events"});
+   final JTable table = new JTable(model);
 
    public OverviewPanel(Dashboard dash){
+      super(new BorderLayout(0,18));
       this.dash = dash;
-      setLayout(new BorderLayout());
-
-      JLabel title = new JLabel("<html><h2>Operating System Simulator</h2>"
-         + "M2 process scheduling with shared event time; other managers retain parser/demo workspaces. Start here: click <b>Load Baseline Scenario</b>, "
-         + "then <b>Step</b> or <b>Run</b>. Each manager has its own tab on the left.</html>");
-      title.setBorder(BorderFactory.createEmptyBorder(5, 10, 5, 10));
-      add(title, BorderLayout.NORTH);
-
-      // one card per manager
-      ArrayList<Manager> managers = dash.getController().getManagers();
-      JPanel cards = new JPanel(new GridLayout(2, 4, 8, 8));
-      cards.setBorder(BorderFactory.createEmptyBorder(5, 10, 5, 10));
-      for(int i = 0; i < managers.size(); i++){
-         JLabel label = new JLabel();
-         label.setBorder(BorderFactory.createTitledBorder(managers.get(i).getName() + " Manager"));
-         label.setVerticalAlignment(JLabel.TOP);
-         cardLabels.add(label);
-         cards.add(label);
-      }
-      add(cards, BorderLayout.CENTER);
-
-      summary.setEditable(false);
-      JScrollPane scroll = new JScrollPane(summary);
-      scroll.setBorder(BorderFactory.createTitledBorder("System summary"));
-      add(scroll, BorderLayout.SOUTH);
+      setBackground(Color.WHITE);
+      setBorder(new EmptyBorder(22,26,16,26));
+      JPanel header = new JPanel();
+      header.setOpaque(false);
+      header.setLayout(new BoxLayout(header,BoxLayout.Y_AXIS));
+      JLabel title = new JLabel("Overview");
+      title.setFont(WorkspaceTheme.title(28f));
+      title.setForeground(WorkspaceTheme.text);
+      scenario.setForeground(WorkspaceTheme.secondary);
+      header.add(title);
+      header.add(Box.createVerticalStrut(12));
+      header.add(scenario);
+      add(header,BorderLayout.NORTH);
+      table.setRowHeight(42);
+      table.setShowGrid(false);
+      table.setIntercellSpacing(new Dimension(0,0));
+      table.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+      table.setFillsViewportHeight(true);
+      table.setBackground(Color.WHITE);
+      table.setSelectionBackground(WorkspaceTheme.selected);
+      table.setSelectionForeground(WorkspaceTheme.text);
+      table.getColumnModel().getColumn(0).setPreferredWidth(185);
+      javax.swing.table.DefaultTableCellRenderer name = new javax.swing.table.DefaultTableCellRenderer();
+      name.setIcon(new ExplorerPane.FolderIcon(false));
+      name.setIconTextGap(12);
+      table.getColumnModel().getColumn(0).setCellRenderer(name);
+      table.addMouseListener(new MouseAdapter(){
+         public void mouseClicked(MouseEvent e){ if(e.getClickCount()==2 && table.rowAtPoint(e.getPoint())>=0) openManager(); }
+      });
+      table.getInputMap().put(KeyStroke.getKeyStroke("ENTER"),"open manager");
+      table.getActionMap().put("open manager",new AbstractAction(){
+         public void actionPerformed(ActionEvent e){ openManager(); }
+      });
+      JScrollPane scroll = new JScrollPane(table);
+      scroll.setColumnHeaderView(table.getTableHeader());
+      scroll.setBorder(BorderFactory.createMatteBorder(1,0,0,0,WorkspaceTheme.stroke));
+      summary.setForeground(WorkspaceTheme.secondary);
+      summary.setFont(WorkspaceTheme.font(Font.PLAIN,12f));
+      add(scroll);
+      add(summary,BorderLayout.SOUTH);
    }
 
-   // methods
+   void openManager(){
+      int row = table.getSelectedRow();
+      if(row >= 0) dash.showTab(table.getValueAt(row,0).toString());
+   }
+
    public void refresh(){
-      SimulationController c = dash.getController();
-      ArrayList<Manager> managers = c.getManagers();
+      int row = 0;
       int warnings = 0;
-      String warningText = "";
-
-      for(int i = 0; i < managers.size(); i++){
-         Manager m = managers.get(i);
-         cardLabels.get(i).setText("<html>Status: <b>" + m.getStatus() + "</b><br>"
-            + "Rows: " + m.getTableRows().size() + "<br>"
-            + "Policy: " + m.getConfigValue("policy") + "<br>"
-            + "Events: " + c.getLog().countForManager(m.getName()) + "</html>");
-
-         ArrayList<String> problems = m.validate();
-         for(int j = 0; j < problems.size(); j++){
-            if(problems.get(j).startsWith("ERROR")){
-               warnings++;
-               warningText += "  " + m.getName() + ": " + problems.get(j) + "\n";
-            }
+      StringBuilder details = new StringBuilder();
+      for(Manager m : dash.getController().getManagers()){
+         Object[] values = {m.getName()+" Manager",m.getStatus(),m.getConfigValue("policy"),
+            m.getTableRows().size(),dash.getController().getLog().countForManager(m.getName())};
+         if(row == model.getRowCount()) model.addRow(values);
+         else for(int col=0;col<values.length;col++) model.setValueAt(values[col],row,col);
+         for(String message : m.validate()) if(message.startsWith("ERROR")){
+            warnings++;
+            details.append(m.getName()).append(" — ").append(message).append(" ");
          }
+         row++;
       }
-
-      String text = "Current time: " + SimTime.format(c.getClock().getTime()) + " ms (1 tick = 0.1 ms)\n";
-      text += "Run state: " + c.getRunState() + "\n";
-      text += "Active scenario: " + c.getScenarioName() + "\n";
-      text += "Seed: " + c.getSeed() + "    Stop at: " + SimTime.format(c.getStopTime()) + " ms\n";
-      text += "Events logged: " + c.getLog().size() + "\n";
-      text += "Warnings: " + warnings + "\n" + warningText;
-      summary.setText(text);
+      scenario.setText("Scenario   /   " + dash.getController().getScenarioName());
+      summary.setText(row+" managers     ·     "+SimTime.format(dash.getController().getClock().getTime())+
+         " ms elapsed     ·     "+warnings+" validation warnings");
+      summary.setToolTipText(details.toString());
    }
 }

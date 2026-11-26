@@ -37,13 +37,15 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.KeyEvent;
 import java.util.ArrayList;
+import java.util.HashMap;
 
-public class Dashboard extends JFrame {
+public class Dashboard extends JPanel {
    SimulationController controller = new SimulationController();
    ProcessManager processManager;
    MemoryManager memoryManager;
    FileManager fileManager;
-   JTabbedPane tabs = new JTabbedPane(JTabbedPane.LEFT);
+   ExplorerPane tabs;
+   JPanel commands;
    OverviewPanel overview;
    ArrayList<ManagerPanel> managerPanels = new ArrayList<ManagerPanel>();
    ScenarioBuilderPanel builder;
@@ -52,7 +54,7 @@ public class Dashboard extends JFrame {
    EventExplorerPanel explorer;
    JLabel statusLabel = new JLabel();
    JTextField seedField = new JTextField("42", 8);
-   JTextField stopField = new JTextField("30", 6);
+   JTextField stopField = new JTextField("1000", 6);
    String[] speeds = {"Slow", "Normal", "Fast"};
    int[] speedDelays = {500, 200, 25};
    JComboBox<String> speedBox = new JComboBox<String>(speeds);
@@ -61,12 +63,19 @@ public class Dashboard extends JFrame {
    boolean pauseRequested = false;
 
    public Dashboard(){
-      super("OS Simulator - Milestone 2 CPU Scheduling");
+
       setupManagers();
+      controller.setStopTime(SimTime.parseMillis(stopField.getText()));
       setLayout(new BorderLayout());
-      add(buildControlBar(), BorderLayout.NORTH);
+
       add(buildTabs(), BorderLayout.CENTER);
-      statusLabel.setBorder(BorderFactory.createEmptyBorder(4, 8, 4, 8));
+      // Explorer status bar: small secondary text on the mica background.
+      setBackground(WorkspaceTheme.mica);
+      statusLabel.setOpaque(true);
+      statusLabel.setBackground(WorkspaceTheme.mica);
+      statusLabel.setForeground(WorkspaceTheme.secondary);
+      statusLabel.setFont(WorkspaceTheme.font(java.awt.Font.PLAIN, 12f));
+      statusLabel.setBorder(BorderFactory.createEmptyBorder(5, 16, 6, 16));
       add(statusLabel, BorderLayout.SOUTH);
       timer = new Timer(200, new ActionListener(){
          public void actionPerformed(ActionEvent event){
@@ -74,23 +83,35 @@ public class Dashboard extends JFrame {
          }
       });
       speedBox.setSelectedIndex(1);
-      setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-      setSize(1360, 880);
-      setLocationRelativeTo(null);
+
       refreshAll();
    }
 
    private void setupManagers(){
-      processManager = new ProcessManager(controller.getLog(), controller.getClock());
-      memoryManager = new MemoryManager(controller.getLog(), controller.getClock());
-      fileManager = new FileManager(controller.getLog(), controller.getClock());
-      controller.addManager(processManager);
-      controller.addManager(memoryManager);
-      controller.addManager(fileManager);
-      controller.addManager(new SecurityManager(controller.getLog(), controller.getClock()));
-      controller.addManager(new DeviceManager(controller.getLog(), controller.getClock()));
-      controller.addManager(new NetworkManager(controller.getLog(), controller.getClock()));
-      controller.addManager(new ParallelManager(controller.getLog(), controller.getClock()));
+      controller = engine.ScenarioFile.newController();
+      bindManagers();
+   }
+
+   private void bindManagers(){
+      processManager = (ProcessManager) controller.getManager("Process");
+      memoryManager = (MemoryManager) controller.getManager("Memory");
+      fileManager = (FileManager) controller.getManager("File");
+   }
+
+   public void installScenario(SimulationController next){
+      timer.stop();
+      remove(tabs);
+      controller = next;
+      bindManagers();
+      seedField.setText("" + next.getSeed());
+      stopField.setText(SimTime.format(next.getStopTime()));
+      managerPanels.clear();
+
+      add(buildTabs(), BorderLayout.CENTER);
+      builder.copyFromManager();
+      revalidate();
+      repaint();
+      refreshAll();
    }
 
    private JButton button(String title, int key, final String command){
@@ -103,22 +124,47 @@ public class Dashboard extends JFrame {
             if(command.equals("step")) stepSim();
             if(command.equals("reset")) resetSim();
             if(command.equals("baseline")) loadBaseline();
+            if(command.equals("m3")) loadM3Demo();
+            if(command.equals("m4") && prepareEdit()){
+               try { installScenario(MilestoneDemo.scenario()); showTab("Process Manager"); }
+               catch(Exception exception){ error(exception.getMessage()); }
+            }
             if(command.equals("export")) exportRun();
          }
       });
       return button;
    }
 
+   // Windows 11 Explorer command bar: one accent action, then subtle icon buttons split into groups.
    private JPanel buildControlBar(){
-      JPanel bar = new JPanel(new GridLayout(2, 1));
-      bar.setBorder(BorderFactory.createTitledBorder("Shared simulation controls"));
-      JPanel actions = new JPanel(new FlowLayout(FlowLayout.LEFT));
-      actions.add(button("Run", KeyEvent.VK_R, "run"));
-      actions.add(button("Pause", KeyEvent.VK_P, "pause"));
-      actions.add(button("Step", KeyEvent.VK_S, "step"));
-      actions.add(button("Reset", KeyEvent.VK_E, "reset"));
-      actions.add(button("Load Baseline Scenario", KeyEvent.VK_B, "baseline"));
-      actions.add(button("Export Run", KeyEvent.VK_X, "export"));
+      JPanel bar = new JPanel(new java.awt.BorderLayout());
+      bar.setBackground(WorkspaceTheme.mica);
+      bar.setBorder(BorderFactory.createEmptyBorder(0,8,6,8));
+      JPanel actions = new JPanel(new FlowLayout(FlowLayout.LEFT,4,0));
+      actions.setOpaque(false);
+      JButton run = CommandButtonUI.accent(button("Run", KeyEvent.VK_R, "run"));
+      run.setIcon(new ExplorerPane.GlyphIcon("play", java.awt.Color.WHITE));
+      actions.add(run);
+      actions.add(divider());
+      actions.add(command(button("Pause", KeyEvent.VK_P, "pause"), "pause"));
+      actions.add(command(button("Step", KeyEvent.VK_S, "step"), "step"));
+      actions.add(command(button("Reset", KeyEvent.VK_E, "reset"), "reset"));
+      actions.add(divider());
+      // Dropdown button: label first, chevron after it, like Explorer's Sort and View menus.
+      JButton load = command(new JButton("Load scenario"), "down");
+      load.setHorizontalTextPosition(SwingConstants.LEADING);
+      javax.swing.JPopupMenu scenarios = new javax.swing.JPopupMenu();
+      scenarios.setBorder(BorderFactory.createEmptyBorder(4,0,4,0));
+      for(String[] item : new String[][]{{"Load Baseline","baseline"},{"Load M3 Integration","m3"},{"Load M4 Integration","m4"}}){
+         JButton action = button(item[0],0,item[1]);
+         javax.swing.JMenuItem entry = scenarios.add(item[0]);
+         entry.setBorder(BorderFactory.createEmptyBorder(7,14,7,24));
+         entry.addActionListener(e -> action.doClick());
+      }
+      load.addActionListener(e -> scenarios.show(load,0,load.getHeight()+2));
+      actions.add(load);
+      actions.add(command(button("Export run", KeyEvent.VK_X, "export"), "export"));
+      actions.add(divider());
       JPanel settings = new JPanel(new FlowLayout(FlowLayout.LEFT));
       settings.add(new JLabel("Seed:"));
       settings.add(seedField);
@@ -131,24 +177,46 @@ public class Dashboard extends JFrame {
             if(timer != null) timer.setDelay(speedDelays[speedBox.getSelectedIndex()]);
          }
       });
-      settings.add(new JLabel("Step settles the next event time. Input/settings changes reset the run."));
+
       seedField.getAccessibleContext().setAccessibleName("Simulation seed");
       stopField.getAccessibleContext().setAccessibleName("Stop time in milliseconds");
+      JButton options = command(new JButton("Run settings"), "settings");
+      options.addActionListener(e -> JOptionPane.showMessageDialog(this,settings,"Run settings",JOptionPane.PLAIN_MESSAGE));
+      actions.add(options);
       bar.add(actions);
-      bar.add(settings);
       return bar;
    }
 
-   private JTabbedPane buildTabs(){
+   private JButton command(JButton button, String glyph){
+      CommandButtonUI.subtle(button);
+      button.setIcon(new ExplorerPane.GlyphIcon(glyph, WorkspaceTheme.text));
+      button.setBorder(BorderFactory.createEmptyBorder(7,10,7,10));
+      return button;
+   }
+
+   // Thin vertical rule between command groups, like the separators in Explorer's command bar.
+   private JPanel divider(){
+      JPanel line = new JPanel();
+      line.setBackground(WorkspaceTheme.strokeStrong);
+      line.setPreferredSize(new java.awt.Dimension(1,20));
+      JPanel gap = new JPanel(new FlowLayout(FlowLayout.CENTER,6,6));
+      gap.setOpaque(false);
+      gap.add(line);
+      return gap;
+   }
+
+   private ExplorerPane buildTabs(){
+      if(commands == null) commands = buildControlBar();
+      tabs = new ExplorerPane(commands, this::refreshAll);
       overview = new OverviewPanel(this);
       tabs.addTab("Overview", overview);
       addManagerTab(processManager, "data/baseline/processes_baseline.csv", new GanttPanel(processManager));
-      addManagerTab(memoryManager, "data/baseline/trace_baseline.txt", placeholder("Memory parsing only; replacement algorithms are planned for M3."));
-      addManagerTab(fileManager, "data/baseline/fs_script_baseline.txt", placeholder("File script parsing only; execution is planned for M3."));
-      addManagerTab(controller.getManager("Security"), "data/security.json", placeholder("Security demo only; authorization is planned for M4."));
-      addManagerTab(controller.getManager("Device"), "data/devices.json", placeholder("Device demo only; device scheduling is planned for M4."));
-      addManagerTab(controller.getManager("Network"), "data/network.json", new TopologyPanel((NetworkManager) controller.getManager("Network")));
-      addManagerTab(controller.getManager("Parallel"), "data/parallel.json", placeholder("Parallel demo only; multicore execution is planned for a later milestone."));
+      addManagerTab(memoryManager, "data/m3/trace.txt", new MemoryPanel(this));
+      addManagerTab(fileManager, "data/m3/fs_script.txt", new FilePanel(this));
+      addManagerTab(controller.getManager("Security"), "data/m4/security.json", new SecurityPanel(this, (SecurityManager) controller.getManager("Security")));
+      addManagerTab(controller.getManager("Device"), "data/m4/devices.json", new DeviceTimelinePanel((DeviceManager) controller.getManager("Device")));
+      addManagerTab(controller.getManager("Network"), "data/m4/network.json", new TopologyPanel((NetworkManager) controller.getManager("Network")));
+      addManagerTab(controller.getManager("Parallel"), "data/m4/parallel_tasks.csv", new ParallelPanel(this, (ParallelManager) controller.getManager("Parallel")));
       builder = new ScenarioBuilderPanel(this);
       testing = new TestingCenterPanel(this);
       results = new ResultsPanel(this);
@@ -157,9 +225,7 @@ public class Dashboard extends JFrame {
       tabs.addTab("Testing Center", testing);
       tabs.addTab("Results / Compare", results);
       tabs.addTab("Event Explorer", explorer);
-      tabs.addChangeListener(new ChangeListener(){
-         public void stateChanged(ChangeEvent event){ refreshAll(); }
-      });
+      tabs.rail.setSelectedIndex(0);
       return tabs;
    }
 
@@ -182,8 +248,8 @@ public class Dashboard extends JFrame {
    public int getStopTime(){ return controller.getStopTime(); }
 
    public void showTab(String title){
-      int index = tabs.indexOfTab(title);
-      if(index >= 0) tabs.setSelectedIndex(index);
+      int index = tabs.names.indexOf(title);
+      if(index >= 0) tabs.rail.setSelectedIndex(index);
    }
 
    public void runTestsFor(String group){
@@ -244,8 +310,12 @@ public class Dashboard extends JFrame {
 
    public void runSim(){
       if(!prepareEdit() || !applyRunSettings()) return;
-      if(processManager.getProcesses().size() == 0){
-         error("Load a process scenario first.");
+      if(!hasInput()){
+         error("Load a manager input or a scenario first.");
+         return;
+      }
+      if(!processManager.integrationProblem().isEmpty()){
+         error(processManager.integrationProblem());
          return;
       }
       if(controller.isFinished()){
@@ -299,11 +369,21 @@ public class Dashboard extends JFrame {
 
    private void stepSim(){
       if(!prepareEdit() || !applyRunSettings()) return;
-      if(processManager.getProcesses().size() == 0){
-         error("Load a process scenario first.");
+      if(!hasInput()){
+         error("Load a manager input or a scenario first.");
+         return;
+      }
+      if(!processManager.integrationProblem().isEmpty()){
+         error(processManager.integrationProblem());
          return;
       }
       advance(true);
+   }
+
+   private boolean hasInput(){
+      for(Manager manager : controller.getManagers())
+         if(((engine.BaseManager) manager).isLoaded()) return true;
+      return fileManager.hasPendingRequests();
    }
 
    public void resetSim(){
@@ -315,15 +395,59 @@ public class Dashboard extends JFrame {
 
    public void loadBaseline(){
       if(!prepareEdit()) return;
+      installScenario(engine.ScenarioFile.newController());
+      processManager.clearRequests();
+      HashMap<String, String> mode = new HashMap<String, String>();
+      mode.put("mode", "trace");
+      memoryManager.configure(mode);
+      mode.put("mode", "script");
+      fileManager.configure(mode);
       boolean processLoaded = processManager.load("data/baseline/processes_baseline.csv");
       boolean memoryLoaded = memoryManager.load("data/baseline/trace_baseline.txt");
       boolean fileLoaded = fileManager.load("data/baseline/fs_script_baseline.txt");
       scenarioChanged("baseline");
       if(processLoaded && memoryLoaded && fileLoaded){
          builder.copyFromManager();
-         info("Baseline loaded. Process scheduling runs in M2; memory and file workspaces remain parsers.");
+         stopField.setText("100");
+         for(int i = 0; i < managerPanels.size(); i++) managerPanels.get(i).syncSettings();
+         info("Baseline loaded. Process, Memory and File execute on the shared clock. Stop time set to 100 ms.");
       } else {
          error("Some baseline files could not load. Start from the project folder containing data/.");
+      }
+   }
+
+   public void loadM3Demo(){
+      if(!prepareEdit()) return;
+      installScenario(engine.ScenarioFile.newController());
+      HashMap<String, String> settings = new HashMap<String, String>();
+      settings.put("policy", "FCFS");
+      settings.put("contextSwitch", "0");
+      processManager.configure(settings);
+      settings.clear();
+      settings.put("policy", "FIFO");
+      settings.put("mode", "process");
+      settings.put("pageSize", "256");
+      settings.put("frames", "3");
+      settings.put("faultLatency", "2");
+      settings.put("accessLatency", "0.1");
+      boolean memoryReady = memoryManager.configure(settings);
+      settings.clear();
+      settings.put("mode", "process");
+      settings.put("user", "student");
+      settings.put("opLatency", "1");
+      boolean fileReady = fileManager.configure(settings);
+      boolean processReady = processManager.load("data/m3/processes.csv");
+      boolean requestsReady = processManager.loadRequests("data/m3/process_requests.txt");
+      if(memoryReady && fileReady && processReady && requestsReady){
+         stopField.setText("100");
+         seedField.setText("42");
+         scenarioChanged("M3 integrated memory and authorized files");
+         builder.copyFromManager();
+         for(int i = 0; i < managerPanels.size(); i++) managerPanels.get(i).syncSettings();
+         showTab("Process Manager");
+         info("M3 scenario loaded. Run it, then inspect process blocks, Memory history and File permissions.\nP1 is student; P2 is guest. The guest write must be denied.");
+      } else {
+         error("M3 input failed: " + processManager.validate() + memoryManager.validate() + fileManager.validate());
       }
    }
 
@@ -331,7 +455,7 @@ public class Dashboard extends JFrame {
       if(!prepareEdit()) return;
       try {
          RunExports.writeRun(processManager, controller, "exports/current");
-         info("Saved configuration, input, events, results, metrics, Gantt intervals and states to exports/current.\nTo reload processes.csv, copy it into data/scenarios first.");
+         info("Saved manager results, metrics and shared event evidence to exports/current.\nTo reload process inputs, copy them into data/scenarios first.");
       } catch(Exception exception){
          error("Export failed: " + exception.getMessage());
       }

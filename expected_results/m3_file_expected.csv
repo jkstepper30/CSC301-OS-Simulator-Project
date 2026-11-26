@@ -1,0 +1,18 @@
+sequence,command,path,outcome,output,storage_bytes
+1,mkdir,/docs,OK,created,0
+2,mkfile,/docs/notes.txt,OK,created,0
+3,write,/docs/notes.txt,OK,wrote 5 bytes,5
+4,append,/docs/notes.txt,OK,wrote 3 bytes,8
+5,cat,/docs/notes.txt,OK,Hello OS,8
+6,chmod,/docs/notes.txt,OK,permissions r--r--r--,8
+7,append,/docs/notes.txt,ERROR,permission denied: file write,8
+8,cat,/docs/notes.txt,OK,Hello OS,8
+9,chmod,/docs/notes.txt,OK,permissions rw-------,8
+10,mkdir,/docs/archive,OK,created,8
+11,ls,/docs,OK,archive/ notes.txt,8
+12,rmdir,/docs,ERROR,directory not empty,8
+13,rm,/docs/notes.txt,OK,removed,0
+14,rmdir,/docs/archive,OK,removed,0
+15,ls,/docs,OK,(empty),0
+16,rmdir,/docs,OK,removed,0
+17,ls,/,OK,(empty),0

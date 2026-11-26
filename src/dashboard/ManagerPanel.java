@@ -40,23 +40,34 @@ public class ManagerPanel extends JPanel {
    HashMap<String, JTextField> configFields = new LinkedHashMap<String, JTextField>();
    DefaultTableModel tableModel;
    JPanel visual;
-   JTextArea infoArea = new JTextArea(5, 40);
+   JTextArea infoArea = new JTextArea(3, 40);
 
    public ManagerPanel(Dashboard dash, Manager manager, String defaultFile, JPanel visual){
       this.dash = dash;
       this.manager = manager;
       this.visual = visual;
-      setLayout(new BorderLayout());
-      add(buildInputs(defaultFile), BorderLayout.NORTH);
+      setLayout(new BorderLayout(0,8));
+      setBackground(java.awt.Color.WHITE);
+      setBorder(BorderFactory.createEmptyBorder(10,16,8,16));
+      JScrollPane inputScroll = new JScrollPane(buildInputs(defaultFile),
+         JScrollPane.VERTICAL_SCROLLBAR_NEVER, JScrollPane.HORIZONTAL_SCROLLBAR_AS_NEEDED);
+      inputScroll.setBorder(null);
+      inputScroll.setPreferredSize(new java.awt.Dimension(100,
+         inputScroll.getPreferredSize().height + inputScroll.getHorizontalScrollBar().getPreferredSize().height));
+      add(inputScroll, BorderLayout.NORTH);
       tableModel = ResultsPanel.tableModel(manager.getTableHeaders());
       JTable table = new JTable(tableModel);
+      table.setRowHeight(26);
+      table.setShowVerticalLines(false);
+      table.setFillsViewportHeight(true);
       table.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
       for(int i = 0; i < table.getColumnCount(); i++) table.getColumnModel().getColumn(i).setPreferredWidth(100);
       JScrollPane state = new JScrollPane(table);
       state.setBorder(BorderFactory.createTitledBorder(manager.getName() + " state (times in ms)"));
-      visual.setBorder(BorderFactory.createTitledBorder("Executed process chart / planned manager visual"));
+      visual.setBorder(BorderFactory.createTitledBorder("Manager results and visuals"));
       JSplitPane split = new JSplitPane(JSplitPane.VERTICAL_SPLIT, state, visual);
       split.setResizeWeight(0.5);
+      split.setDividerLocation(150);
       add(split, BorderLayout.CENTER);
       infoArea.setEditable(false);
       JScrollPane info = new JScrollPane(infoArea);
@@ -66,6 +77,8 @@ public class ManagerPanel extends JPanel {
 
    private JButton actionButton(String title, final String command){
       JButton button = new JButton(title);
+      // The shared run is the main action on every manager page, so it gets the accent style.
+      if(command.equals("run")) CommandButtonUI.accent(button);
       button.addActionListener(new ActionListener(){
          public void actionPerformed(ActionEvent event){
             if(command.equals("browse")) browse();
@@ -83,12 +96,15 @@ public class ManagerPanel extends JPanel {
    private JPanel buildInputs(String path){
       JPanel top = new JPanel();
       top.setLayout(new BoxLayout(top, BoxLayout.Y_AXIS));
-      String heading = manager.getName() + " inputs and controls";
-      if(!manager.getName().equals("Process")) heading += " - parser/demo, full execution is planned";
-      top.setBorder(BorderFactory.createTitledBorder(heading));
+      JLabel title = new JLabel(manager.getName() + " Manager");
+      title.setFont(WorkspaceTheme.title(24f));
+      title.setForeground(WorkspaceTheme.text);
+      JPanel titleRow = new JPanel(new FlowLayout(FlowLayout.LEFT,8,5));
+      titleRow.add(title);
+      top.add(titleRow);
       JPanel files = new JPanel(new FlowLayout(FlowLayout.LEFT));
       fileField = new JTextField(path, 40);
-      files.add(new JLabel("Input file:"));
+      files.add(new JLabel("File to import:"));
       files.add(fileField);
       files.add(actionButton("Browse", "browse"));
       files.add(actionButton("Validate and load", "load"));
@@ -109,7 +125,7 @@ public class ManagerPanel extends JPanel {
       top.add(policy);
       JPanel actions = new JPanel(new FlowLayout(FlowLayout.LEFT));
       actions.add(actionButton("Apply settings and reset", "apply"));
-      if(manager.getName().equals("Process")) actions.add(actionButton("Run shared simulation", "run"));
+      actions.add(actionButton("Run shared simulation", "run"));
       actions.add(actionButton("Reset shared simulation", "reset"));
       String testLabel = "Run tests";
       if(manager.getName().equals("Process")) testLabel = "Run scheduler tests";
@@ -133,7 +149,7 @@ public class ManagerPanel extends JPanel {
       if(path.length() == 0){ dash.error("Choose an input file first."); return; }
       if(manager.load(path)){
          dash.scenarioChanged(new File(path).getName());
-         if(manager.getName().equals("Process")) dash.builder.copyFromManager();
+         dash.builder.copyInput(manager);
          dash.info("Loaded " + path + ". The shared run was reset.");
       } else {
          dash.error("Input rejected; loaded state is unchanged.\n" + problemsText());
@@ -193,8 +209,22 @@ public class ManagerPanel extends JPanel {
       HashMap<String, String> metrics = manager.metrics();
       for(String key : metrics.keySet()) text.append(key).append(": ").append(metrics.get(key)).append('\n');
       text.append(problemsText());
-      infoArea.setText(text.toString());
+      if(!infoArea.getText().equals(text.toString())){
+         infoArea.setText(text.toString());
+         infoArea.setCaretPosition(0);
+      }
       if(visual instanceof GanttPanel) ((GanttPanel) visual).refresh();
+      else if(visual instanceof MemoryPanel) ((MemoryPanel) visual).refresh();
+      else if(visual instanceof FilePanel) ((FilePanel) visual).refresh();
+      else if(visual instanceof ParallelPanel) ((ParallelPanel) visual).refresh();
+      else if(visual instanceof SecurityPanel) ((SecurityPanel) visual).refresh();
+      else if(visual instanceof DeviceTimelinePanel) ((DeviceTimelinePanel) visual).refresh();
+      else if(visual instanceof TopologyPanel) ((TopologyPanel) visual).refresh();
       else visual.repaint();
+   }
+
+   public void syncSettings(){
+      policyBox.setSelectedItem(manager.getConfigValue("policy"));
+      for(String key : configFields.keySet()) configFields.get(key).setText(manager.getConfigValue(key));
    }
 }

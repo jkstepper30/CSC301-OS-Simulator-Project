@@ -1,8 +1,7 @@
 /*
-Jonah Goodwine - Group 6
-Dr. Walters Williams
-CSC 301
-Pending Simulation Event
+Jonah Goodwine
+Dr. Williams
+CSC301 Operating Systems
 */
 package engine;
 
@@ -29,12 +28,21 @@ public class ScheduledEvent implements Comparable<ScheduledEvent> {
       this.token = token;
    }
 
+   // R1: Equal times still need phase and insertion order for replay.
+   // Compare directly so large sequence values cannot overflow by subtraction.
    public int compareTo(ScheduledEvent other){
-      int result = Integer.compare(time, other.time);
-      if(result == 0)
-         result = Integer.compare(phase, other.phase);
-      if(result == 0)
-         result = Long.compare(sequence, other.sequence);
-      return result;
+      if(time < other.time)
+         return -1;
+      if(time > other.time)
+         return 1;
+      if(phase < other.phase)
+         return -1;
+      if(phase > other.phase)
+         return 1;
+      if(sequence < other.sequence)
+         return -1;
+      if(sequence > other.sequence)
+         return 1;
+      return 0;
    }
 }

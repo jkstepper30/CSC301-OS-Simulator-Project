@@ -1,0 +1,17 @@
+{
+  "roles": {
+    "administrator": ["file.read", "file.write", "device.use", "network.send", "memory.access"],
+    "student": ["file.read", "file.write", "device.use", "network.send", "memory.access"],
+    "guest": ["file.read", "memory.access"]
+  },
+  "users": [
+    {"name": "root", "role": "administrator", "demoPassword": "demo-root"},
+    {"name": "student", "role": "student", "demoPassword": "demo-student"},
+    {"name": "alice", "role": "student", "demoPassword": "demo-alice"},
+    {"name": "guest", "role": "guest", "demoPassword": "demo-guest"}
+  ],
+  "expected": {
+    "student": {"file.write": "allow", "device.use": "allow", "network.send": "allow"},
+    "guest": {"file.write": "deny", "device.use": "deny", "network.send": "deny", "memory.access": "allow"}
+  }
+}

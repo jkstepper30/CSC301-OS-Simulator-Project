@@ -1,0 +1,28 @@
+{
+  "devices": [
+    {"id":"disk0","type":"disk"},
+    {"id":"printer0","type":"printer"},
+    {"id":"keyboard0","type":"keyboard"}
+  ],
+  "requests": [
+    {"id":"D1","pid":"P1","user":"student","device":"disk0","arrival":0,"service":1,"cylinder":80},
+    {"id":"D2","pid":"P2","user":"student","device":"disk0","arrival":0,"service":1,"cylinder":40},
+    {"id":"D3","pid":"P3","user":"student","device":"disk0","arrival":0,"service":1,"cylinder":60},
+    {"id":"D4","pid":"P4","user":"student","device":"disk0","arrival":0,"service":1,"cylinder":20},
+    {"id":"PR1","pid":"P1","user":"student","device":"printer0","arrival":0,"service":3},
+    {"id":"PR2","pid":"P2","user":"student","device":"printer0","arrival":0,"service":0.5},
+    {"id":"PR3","pid":"P3","user":"student","device":"printer0","arrival":1.5,"service":1},
+    {"id":"PR4","pid":"P4","user":"student","device":"printer0","arrival":2,"service":1},
+    {"id":"K1","pid":"P1","user":"student","device":"keyboard0","arrival":0,"service":2},
+    {"id":"K2","pid":"P2","user":"student","device":"keyboard0","arrival":0,"service":1},
+    {"id":"K3","pid":"P3","user":"student","device":"keyboard0","arrival":1,"service":0.5},
+    {"id":"K4","pid":"P4","user":"student","device":"keyboard0","arrival":3,"service":0.5}
+  ],
+  "events": [
+    {"time":0.5,"action":"cancel","target":"K2"},
+    {"time":1,"action":"error","target":"printer0"},
+    {"time":2,"action":"recover","target":"printer0"},
+    {"time":3.6,"action":"offline","target":"keyboard0"},
+    {"time":4,"action":"recover","target":"keyboard0"}
+  ]
+}
