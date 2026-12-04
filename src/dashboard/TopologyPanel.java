@@ -27,13 +27,14 @@ public class TopologyPanel extends JPanel {
       JTabbedPane tabs = new JTabbedPane();
       JPanel route = new JPanel(new BorderLayout());
       JPanel choice = new JPanel(new FlowLayout(FlowLayout.LEFT));
-      choice.add(new JLabel("Highlight route"));
+      choice.add(new JLabel("Recorded packet route"));
       choice.add(packet);
       packet.addActionListener(new ActionListener(){
          public void actionPerformed(ActionEvent event){ topology.repaint(); }
       });
       route.add(choice,BorderLayout.NORTH);
       route.add(new JScrollPane(topology),BorderLayout.CENTER);
+      route.add(new JLabel("Link labels show current state and utilization. The highlighted path shows where the selected packet traveled."),BorderLayout.SOUTH);
       tabs.addTab("Topology",route);
       tabs.addTab("Link use and drops",new JScrollPane(traffic));
       tabs.addTab("Packet timeline",new JScrollPane(timeline));

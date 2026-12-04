@@ -1,0 +1,1575 @@
+Case,Manager,Measurement,Value
+rr-q2,Process,average population,completed processes only
+rr-q2,Process,average ready queue (count),2.0147
+rr-q2,Process,average response (ms),2.1750
+rr-q2,Process,average turnaround (ms),20.2000
+rr-q2,Process,average waiting (ms),13.7000
+rr-q2,Process,completed (count),4
+rr-q2,Process,context-switch overhead (ms),1.2
+rr-q2,Process,dispatches (count),14
+rr-q2,Process,elapsed time (ms),27.2
+rr-q2,Process,idle time (ms),0
+rr-q2,Process,maximum ready queue (count),4
+rr-q2,Process,preemptions (count),9
+rr-q2,Process,processes (count),4
+rr-q2,Process,ready queue (count),0
+rr-q2,Process,throughput (processes/ms),0.1471
+rr-q2,Process,time unit,1 tick = 0.1 ms
+rr-q2,Process,useful CPU time (ms),26
+rr-q2,Process,useful CPU utilization (%),95.5882
+rr-q2,Process,logged events (all managers),56
+rr-q4,Process,average population,completed processes only
+rr-q4,Process,average ready queue (count),1.8277
+rr-q4,Process,average response (ms),4.6500
+rr-q4,Process,average turnaround (ms),18.7000
+rr-q4,Process,average waiting (ms),12.2000
+rr-q4,Process,completed (count),4
+rr-q4,Process,context-switch overhead (ms),0.7
+rr-q4,Process,dispatches (count),8
+rr-q4,Process,elapsed time (ms),26.7
+rr-q4,Process,idle time (ms),0
+rr-q4,Process,maximum ready queue (count),4
+rr-q4,Process,preemptions (count),4
+rr-q4,Process,processes (count),4
+rr-q4,Process,ready queue (count),0
+rr-q4,Process,throughput (processes/ms),0.1498
+rr-q4,Process,time unit,1 tick = 0.1 ms
+rr-q4,Process,useful CPU time (ms),26
+rr-q4,Process,useful CPU utilization (%),97.3783
+rr-q4,Process,logged events (all managers),34
+rr-q8,Process,average population,completed processes only
+rr-q8,Process,average ready queue (count),1.5076
+rr-q8,Process,average response (ms),8.6500
+rr-q8,Process,average turnaround (ms),16.4500
+rr-q8,Process,average waiting (ms),9.9500
+rr-q8,Process,completed (count),4
+rr-q8,Process,context-switch overhead (ms),0.4
+rr-q8,Process,dispatches (count),5
+rr-q8,Process,elapsed time (ms),26.4
+rr-q8,Process,idle time (ms),0
+rr-q8,Process,maximum ready queue (count),3
+rr-q8,Process,preemptions (count),1
+rr-q8,Process,processes (count),4
+rr-q8,Process,ready queue (count),0
+rr-q8,Process,throughput (processes/ms),0.1515
+rr-q8,Process,time unit,1 tick = 0.1 ms
+rr-q8,Process,useful CPU time (ms),26
+rr-q8,Process,useful CPU utilization (%),98.4848
+rr-q8,Process,logged events (all managers),22
+rr-q16,Process,average population,completed processes only
+rr-q16,Process,average ready queue (count),1.3536
+rr-q16,Process,average response (ms),8.9000
+rr-q16,Process,average turnaround (ms),15.4000
+rr-q16,Process,average waiting (ms),8.9000
+rr-q16,Process,completed (count),4
+rr-q16,Process,context-switch overhead (ms),0.3
+rr-q16,Process,dispatches (count),4
+rr-q16,Process,elapsed time (ms),26.3
+rr-q16,Process,idle time (ms),0
+rr-q16,Process,maximum ready queue (count),3
+rr-q16,Process,preemptions (count),0
+rr-q16,Process,processes (count),4
+rr-q16,Process,ready queue (count),0
+rr-q16,Process,throughput (processes/ms),0.1521
+rr-q16,Process,time unit,1 tick = 0.1 ms
+rr-q16,Process,useful CPU time (ms),26
+rr-q16,Process,useful CPU utilization (%),98.8593
+rr-q16,Process,logged events (all managers),18
+fcfs-cs0,Process,average population,completed processes only
+fcfs-cs0,Process,average ready queue (count),1.3462
+fcfs-cs0,Process,average response (ms),8.7500
+fcfs-cs0,Process,average turnaround (ms),15.2500
+fcfs-cs0,Process,average waiting (ms),8.7500
+fcfs-cs0,Process,completed (count),4
+fcfs-cs0,Process,context-switch overhead (ms),0
+fcfs-cs0,Process,dispatches (count),4
+fcfs-cs0,Process,elapsed time (ms),26
+fcfs-cs0,Process,idle time (ms),0
+fcfs-cs0,Process,maximum ready queue (count),3
+fcfs-cs0,Process,preemptions (count),0
+fcfs-cs0,Process,processes (count),4
+fcfs-cs0,Process,ready queue (count),0
+fcfs-cs0,Process,throughput (processes/ms),0.1538
+fcfs-cs0,Process,time unit,1 tick = 0.1 ms
+fcfs-cs0,Process,useful CPU time (ms),26
+fcfs-cs0,Process,useful CPU utilization (%),100.0000
+fcfs-cs0,Process,logged events (all managers),12
+fcfs-cs0.1,Process,average population,completed processes only
+fcfs-cs0.1,Process,average ready queue (count),1.3536
+fcfs-cs0.1,Process,average response (ms),8.9000
+fcfs-cs0.1,Process,average turnaround (ms),15.4000
+fcfs-cs0.1,Process,average waiting (ms),8.9000
+fcfs-cs0.1,Process,completed (count),4
+fcfs-cs0.1,Process,context-switch overhead (ms),0.3
+fcfs-cs0.1,Process,dispatches (count),4
+fcfs-cs0.1,Process,elapsed time (ms),26.3
+fcfs-cs0.1,Process,idle time (ms),0
+fcfs-cs0.1,Process,maximum ready queue (count),3
+fcfs-cs0.1,Process,preemptions (count),0
+fcfs-cs0.1,Process,processes (count),4
+fcfs-cs0.1,Process,ready queue (count),0
+fcfs-cs0.1,Process,throughput (processes/ms),0.1521
+fcfs-cs0.1,Process,time unit,1 tick = 0.1 ms
+fcfs-cs0.1,Process,useful CPU time (ms),26
+fcfs-cs0.1,Process,useful CPU utilization (%),98.8593
+fcfs-cs0.1,Process,logged events (all managers),18
+fcfs-cs0.5,Process,average population,completed processes only
+fcfs-cs0.5,Process,average ready queue (count),1.3818
+fcfs-cs0.5,Process,average response (ms),9.5000
+fcfs-cs0.5,Process,average turnaround (ms),16.0000
+fcfs-cs0.5,Process,average waiting (ms),9.5000
+fcfs-cs0.5,Process,completed (count),4
+fcfs-cs0.5,Process,context-switch overhead (ms),1.5
+fcfs-cs0.5,Process,dispatches (count),4
+fcfs-cs0.5,Process,elapsed time (ms),27.5
+fcfs-cs0.5,Process,idle time (ms),0
+fcfs-cs0.5,Process,maximum ready queue (count),3
+fcfs-cs0.5,Process,preemptions (count),0
+fcfs-cs0.5,Process,processes (count),4
+fcfs-cs0.5,Process,ready queue (count),0
+fcfs-cs0.5,Process,throughput (processes/ms),0.1455
+fcfs-cs0.5,Process,time unit,1 tick = 0.1 ms
+fcfs-cs0.5,Process,useful CPU time (ms),26
+fcfs-cs0.5,Process,useful CPU utilization (%),94.5455
+fcfs-cs0.5,Process,logged events (all managers),18
+fcfs-cs1,Process,average population,completed processes only
+fcfs-cs1,Process,average ready queue (count),1.4138
+fcfs-cs1,Process,average response (ms),10.2500
+fcfs-cs1,Process,average turnaround (ms),16.7500
+fcfs-cs1,Process,average waiting (ms),10.2500
+fcfs-cs1,Process,completed (count),4
+fcfs-cs1,Process,context-switch overhead (ms),3
+fcfs-cs1,Process,dispatches (count),4
+fcfs-cs1,Process,elapsed time (ms),29
+fcfs-cs1,Process,idle time (ms),0
+fcfs-cs1,Process,maximum ready queue (count),3
+fcfs-cs1,Process,preemptions (count),0
+fcfs-cs1,Process,processes (count),4
+fcfs-cs1,Process,ready queue (count),0
+fcfs-cs1,Process,throughput (processes/ms),0.1379
+fcfs-cs1,Process,time unit,1 tick = 0.1 ms
+fcfs-cs1,Process,useful CPU time (ms),26
+fcfs-cs1,Process,useful CPU utilization (%),89.6552
+fcfs-cs1,Process,logged events (all managers),18
+aging-step0,Process,average population,completed processes only
+aging-step0,Process,average ready queue (count),0.8571
+aging-step0,Process,average response (ms),6.0000
+aging-step0,Process,average turnaround (ms),13.0000
+aging-step0,Process,average waiting (ms),6.0000
+aging-step0,Process,completed (count),2
+aging-step0,Process,context-switch overhead (ms),0
+aging-step0,Process,dispatches (count),2
+aging-step0,Process,elapsed time (ms),14
+aging-step0,Process,idle time (ms),0
+aging-step0,Process,maximum ready queue (count),2
+aging-step0,Process,preemptions (count),0
+aging-step0,Process,processes (count),2
+aging-step0,Process,ready queue (count),0
+aging-step0,Process,throughput (processes/ms),0.1429
+aging-step0,Process,time unit,1 tick = 0.1 ms
+aging-step0,Process,useful CPU time (ms),14
+aging-step0,Process,useful CPU utilization (%),100.0000
+aging-step0,Process,logged events (all managers),6
+aging-step1,Process,average population,completed processes only
+aging-step1,Process,average ready queue (count),0.5714
+aging-step1,Process,average response (ms),3.0000
+aging-step1,Process,average turnaround (ms),11.0000
+aging-step1,Process,average waiting (ms),4.0000
+aging-step1,Process,completed (count),2
+aging-step1,Process,context-switch overhead (ms),0
+aging-step1,Process,dispatches (count),3
+aging-step1,Process,elapsed time (ms),14
+aging-step1,Process,idle time (ms),0
+aging-step1,Process,maximum ready queue (count),2
+aging-step1,Process,preemptions (count),1
+aging-step1,Process,processes (count),2
+aging-step1,Process,ready queue (count),0
+aging-step1,Process,throughput (processes/ms),0.1429
+aging-step1,Process,time unit,1 tick = 0.1 ms
+aging-step1,Process,useful CPU time (ms),14
+aging-step1,Process,useful CPU utilization (%),100.0000
+aging-step1,Process,logged events (all managers),16
+srtf-stagger,Process,average population,completed processes only
+srtf-stagger,Process,average ready queue (count),1.0000
+srtf-stagger,Process,average response (ms),4.2500
+srtf-stagger,Process,average turnaround (ms),13.0000
+srtf-stagger,Process,average waiting (ms),6.5000
+srtf-stagger,Process,completed (count),4
+srtf-stagger,Process,context-switch overhead (ms),0
+srtf-stagger,Process,dispatches (count),5
+srtf-stagger,Process,elapsed time (ms),26
+srtf-stagger,Process,idle time (ms),0
+srtf-stagger,Process,maximum ready queue (count),3
+srtf-stagger,Process,preemptions (count),1
+srtf-stagger,Process,processes (count),4
+srtf-stagger,Process,ready queue (count),0
+srtf-stagger,Process,throughput (processes/ms),0.1538
+srtf-stagger,Process,time unit,1 tick = 0.1 ms
+srtf-stagger,Process,useful CPU time (ms),26
+srtf-stagger,Process,useful CPU utilization (%),100.0000
+srtf-stagger,Process,logged events (all managers),14
+six-fcfs,Process,average population,completed processes only
+six-fcfs,Process,average ready queue (count),1.1667
+six-fcfs,Process,average response (ms),1.5833
+six-fcfs,Process,average turnaround (ms),3.5833
+six-fcfs,Process,average waiting (ms),1.7500
+six-fcfs,Process,completed (count),6
+six-fcfs,Process,context-switch overhead (ms),0
+six-fcfs,Process,dispatches (count),7
+six-fcfs,Process,elapsed time (ms),9
+six-fcfs,Process,idle time (ms),0
+six-fcfs,Process,maximum ready queue (count),3
+six-fcfs,Process,preemptions (count),0
+six-fcfs,Process,processes (count),6
+six-fcfs,Process,ready queue (count),0
+six-fcfs,Process,throughput (processes/ms),0.6667
+six-fcfs,Process,time unit,1 tick = 0.1 ms
+six-fcfs,Process,useful CPU time (ms),9
+six-fcfs,Process,useful CPU utilization (%),100.0000
+six-fcfs,Process,logged events (all managers),21
+six-rr,Process,average population,completed processes only
+six-rr,Process,average ready queue (count),1.2222
+six-rr,Process,average response (ms),0.9167
+six-rr,Process,average turnaround (ms),3.6667
+six-rr,Process,average waiting (ms),1.8333
+six-rr,Process,completed (count),6
+six-rr,Process,context-switch overhead (ms),0
+six-rr,Process,dispatches (count),10
+six-rr,Process,elapsed time (ms),9
+six-rr,Process,idle time (ms),0
+six-rr,Process,maximum ready queue (count),4
+six-rr,Process,preemptions (count),3
+six-rr,Process,processes (count),6
+six-rr,Process,ready queue (count),0
+six-rr,Process,throughput (processes/ms),0.6667
+six-rr,Process,time unit,1 tick = 0.1 ms
+six-rr,Process,useful CPU time (ms),9
+six-rr,Process,useful CPU utilization (%),100.0000
+six-rr,Process,logged events (all managers),27
+six-rr-q0.5,Process,average population,completed processes only
+six-rr-q0.5,Process,average ready queue (count),1.3333
+six-rr-q0.5,Process,average response (ms),0.5000
+six-rr-q0.5,Process,average turnaround (ms),3.8333
+six-rr-q0.5,Process,average waiting (ms),2.0000
+six-rr-q0.5,Process,completed (count),6
+six-rr-q0.5,Process,context-switch overhead (ms),0
+six-rr-q0.5,Process,dispatches (count),18
+six-rr-q0.5,Process,elapsed time (ms),9
+six-rr-q0.5,Process,idle time (ms),0
+six-rr-q0.5,Process,maximum ready queue (count),4
+six-rr-q0.5,Process,preemptions (count),11
+six-rr-q0.5,Process,processes (count),6
+six-rr-q0.5,Process,ready queue (count),0
+six-rr-q0.5,Process,throughput (processes/ms),0.6667
+six-rr-q0.5,Process,time unit,1 tick = 0.1 ms
+six-rr-q0.5,Process,useful CPU time (ms),9
+six-rr-q0.5,Process,useful CPU utilization (%),100.0000
+six-rr-q0.5,Process,logged events (all managers),43
+six-rr-q2,Process,average population,completed processes only
+six-rr-q2,Process,average ready queue (count),1.1667
+six-rr-q2,Process,average response (ms),1.5833
+six-rr-q2,Process,average turnaround (ms),3.5833
+six-rr-q2,Process,average waiting (ms),1.7500
+six-rr-q2,Process,completed (count),6
+six-rr-q2,Process,context-switch overhead (ms),0
+six-rr-q2,Process,dispatches (count),7
+six-rr-q2,Process,elapsed time (ms),9
+six-rr-q2,Process,idle time (ms),0
+six-rr-q2,Process,maximum ready queue (count),3
+six-rr-q2,Process,preemptions (count),0
+six-rr-q2,Process,processes (count),6
+six-rr-q2,Process,ready queue (count),0
+six-rr-q2,Process,throughput (processes/ms),0.6667
+six-rr-q2,Process,time unit,1 tick = 0.1 ms
+six-rr-q2,Process,useful CPU time (ms),9
+six-rr-q2,Process,useful CPU utilization (%),100.0000
+six-rr-q2,Process,logged events (all managers),21
+trace-FIFO-2,Memory,active requests (count),0
+trace-FIFO-2,Memory,average access time (ms),5.1000
+trace-FIFO-2,Memory,average queue wait (ms),0.0000
+trace-FIFO-2,Memory,average service time (ms),5.1000
+trace-FIFO-2,Memory,completed service cost (ms),61.2
+trace-FIFO-2,Memory,evictions (count),10
+trace-FIFO-2,Memory,fault rate (%),100.0000
+trace-FIFO-2,Memory,faults (count),12
+trace-FIFO-2,Memory,frames (count),2
+trace-FIFO-2,Memory,frames reclaimed (count),0
+trace-FIFO-2,Memory,hit rate (%),0.0000
+trace-FIFO-2,Memory,hits (count),0
+trace-FIFO-2,Memory,last completion (ms),61.2
+trace-FIFO-2,Memory,loaded trace references (count),12
+trace-FIFO-2,Memory,metric population,completed references only; access time includes queue wait
+trace-FIFO-2,Memory,mode,trace
+trace-FIFO-2,Memory,page identity,global page number; PID is request metadata
+trace-FIFO-2,Memory,page size (bytes),256
+trace-FIFO-2,Memory,queued requests (count),0
+trace-FIFO-2,Memory,references (count),12
+trace-FIFO-2,Memory,submitted references (count),12
+trace-FIFO-2,Memory,time unit,1 tick = 0.1 ms
+trace-FIFO-2,Memory,logged events (all managers),24
+trace-FIFO-3,Memory,active requests (count),0
+trace-FIFO-3,Memory,average access time (ms),3.8500
+trace-FIFO-3,Memory,average queue wait (ms),0.0000
+trace-FIFO-3,Memory,average service time (ms),3.8500
+trace-FIFO-3,Memory,completed service cost (ms),46.2
+trace-FIFO-3,Memory,evictions (count),6
+trace-FIFO-3,Memory,fault rate (%),75.0000
+trace-FIFO-3,Memory,faults (count),9
+trace-FIFO-3,Memory,frames (count),3
+trace-FIFO-3,Memory,frames reclaimed (count),0
+trace-FIFO-3,Memory,hit rate (%),25.0000
+trace-FIFO-3,Memory,hits (count),3
+trace-FIFO-3,Memory,last completion (ms),46.2
+trace-FIFO-3,Memory,loaded trace references (count),12
+trace-FIFO-3,Memory,metric population,completed references only; access time includes queue wait
+trace-FIFO-3,Memory,mode,trace
+trace-FIFO-3,Memory,page identity,global page number; PID is request metadata
+trace-FIFO-3,Memory,page size (bytes),256
+trace-FIFO-3,Memory,queued requests (count),0
+trace-FIFO-3,Memory,references (count),12
+trace-FIFO-3,Memory,submitted references (count),12
+trace-FIFO-3,Memory,time unit,1 tick = 0.1 ms
+trace-FIFO-3,Memory,logged events (all managers),24
+trace-FIFO-4,Memory,active requests (count),0
+trace-FIFO-4,Memory,average access time (ms),4.2667
+trace-FIFO-4,Memory,average queue wait (ms),0.0000
+trace-FIFO-4,Memory,average service time (ms),4.2667
+trace-FIFO-4,Memory,completed service cost (ms),51.2
+trace-FIFO-4,Memory,evictions (count),6
+trace-FIFO-4,Memory,fault rate (%),83.3333
+trace-FIFO-4,Memory,faults (count),10
+trace-FIFO-4,Memory,frames (count),4
+trace-FIFO-4,Memory,frames reclaimed (count),0
+trace-FIFO-4,Memory,hit rate (%),16.6667
+trace-FIFO-4,Memory,hits (count),2
+trace-FIFO-4,Memory,last completion (ms),51.2
+trace-FIFO-4,Memory,loaded trace references (count),12
+trace-FIFO-4,Memory,metric population,completed references only; access time includes queue wait
+trace-FIFO-4,Memory,mode,trace
+trace-FIFO-4,Memory,page identity,global page number; PID is request metadata
+trace-FIFO-4,Memory,page size (bytes),256
+trace-FIFO-4,Memory,queued requests (count),0
+trace-FIFO-4,Memory,references (count),12
+trace-FIFO-4,Memory,submitted references (count),12
+trace-FIFO-4,Memory,time unit,1 tick = 0.1 ms
+trace-FIFO-4,Memory,logged events (all managers),24
+trace-LRU-2,Memory,active requests (count),0
+trace-LRU-2,Memory,average access time (ms),5.1000
+trace-LRU-2,Memory,average queue wait (ms),0.0000
+trace-LRU-2,Memory,average service time (ms),5.1000
+trace-LRU-2,Memory,completed service cost (ms),61.2
+trace-LRU-2,Memory,evictions (count),10
+trace-LRU-2,Memory,fault rate (%),100.0000
+trace-LRU-2,Memory,faults (count),12
+trace-LRU-2,Memory,frames (count),2
+trace-LRU-2,Memory,frames reclaimed (count),0
+trace-LRU-2,Memory,hit rate (%),0.0000
+trace-LRU-2,Memory,hits (count),0
+trace-LRU-2,Memory,last completion (ms),61.2
+trace-LRU-2,Memory,loaded trace references (count),12
+trace-LRU-2,Memory,metric population,completed references only; access time includes queue wait
+trace-LRU-2,Memory,mode,trace
+trace-LRU-2,Memory,page identity,global page number; PID is request metadata
+trace-LRU-2,Memory,page size (bytes),256
+trace-LRU-2,Memory,queued requests (count),0
+trace-LRU-2,Memory,references (count),12
+trace-LRU-2,Memory,submitted references (count),12
+trace-LRU-2,Memory,time unit,1 tick = 0.1 ms
+trace-LRU-2,Memory,logged events (all managers),24
+trace-LRU-3,Memory,active requests (count),0
+trace-LRU-3,Memory,average access time (ms),4.2667
+trace-LRU-3,Memory,average queue wait (ms),0.0000
+trace-LRU-3,Memory,average service time (ms),4.2667
+trace-LRU-3,Memory,completed service cost (ms),51.2
+trace-LRU-3,Memory,evictions (count),7
+trace-LRU-3,Memory,fault rate (%),83.3333
+trace-LRU-3,Memory,faults (count),10
+trace-LRU-3,Memory,frames (count),3
+trace-LRU-3,Memory,frames reclaimed (count),0
+trace-LRU-3,Memory,hit rate (%),16.6667
+trace-LRU-3,Memory,hits (count),2
+trace-LRU-3,Memory,last completion (ms),51.2
+trace-LRU-3,Memory,loaded trace references (count),12
+trace-LRU-3,Memory,metric population,completed references only; access time includes queue wait
+trace-LRU-3,Memory,mode,trace
+trace-LRU-3,Memory,page identity,global page number; PID is request metadata
+trace-LRU-3,Memory,page size (bytes),256
+trace-LRU-3,Memory,queued requests (count),0
+trace-LRU-3,Memory,references (count),12
+trace-LRU-3,Memory,submitted references (count),12
+trace-LRU-3,Memory,time unit,1 tick = 0.1 ms
+trace-LRU-3,Memory,logged events (all managers),24
+trace-LRU-4,Memory,active requests (count),0
+trace-LRU-4,Memory,average access time (ms),3.4333
+trace-LRU-4,Memory,average queue wait (ms),0.0000
+trace-LRU-4,Memory,average service time (ms),3.4333
+trace-LRU-4,Memory,completed service cost (ms),41.2
+trace-LRU-4,Memory,evictions (count),4
+trace-LRU-4,Memory,fault rate (%),66.6667
+trace-LRU-4,Memory,faults (count),8
+trace-LRU-4,Memory,frames (count),4
+trace-LRU-4,Memory,frames reclaimed (count),0
+trace-LRU-4,Memory,hit rate (%),33.3333
+trace-LRU-4,Memory,hits (count),4
+trace-LRU-4,Memory,last completion (ms),41.2
+trace-LRU-4,Memory,loaded trace references (count),12
+trace-LRU-4,Memory,metric population,completed references only; access time includes queue wait
+trace-LRU-4,Memory,mode,trace
+trace-LRU-4,Memory,page identity,global page number; PID is request metadata
+trace-LRU-4,Memory,page size (bytes),256
+trace-LRU-4,Memory,queued requests (count),0
+trace-LRU-4,Memory,references (count),12
+trace-LRU-4,Memory,submitted references (count),12
+trace-LRU-4,Memory,time unit,1 tick = 0.1 ms
+trace-LRU-4,Memory,logged events (all managers),24
+trace-Optimal-2,Memory,active requests (count),0
+trace-Optimal-2,Memory,average access time (ms),3.8500
+trace-Optimal-2,Memory,average queue wait (ms),0.0000
+trace-Optimal-2,Memory,average service time (ms),3.8500
+trace-Optimal-2,Memory,completed service cost (ms),46.2
+trace-Optimal-2,Memory,evictions (count),7
+trace-Optimal-2,Memory,fault rate (%),75.0000
+trace-Optimal-2,Memory,faults (count),9
+trace-Optimal-2,Memory,frames (count),2
+trace-Optimal-2,Memory,frames reclaimed (count),0
+trace-Optimal-2,Memory,hit rate (%),25.0000
+trace-Optimal-2,Memory,hits (count),3
+trace-Optimal-2,Memory,last completion (ms),46.2
+trace-Optimal-2,Memory,loaded trace references (count),12
+trace-Optimal-2,Memory,metric population,completed references only; access time includes queue wait
+trace-Optimal-2,Memory,mode,trace
+trace-Optimal-2,Memory,page identity,global page number; PID is request metadata
+trace-Optimal-2,Memory,page size (bytes),256
+trace-Optimal-2,Memory,queued requests (count),0
+trace-Optimal-2,Memory,references (count),12
+trace-Optimal-2,Memory,submitted references (count),12
+trace-Optimal-2,Memory,time unit,1 tick = 0.1 ms
+trace-Optimal-2,Memory,logged events (all managers),24
+trace-Optimal-3,Memory,active requests (count),0
+trace-Optimal-3,Memory,average access time (ms),3.0167
+trace-Optimal-3,Memory,average queue wait (ms),0.0000
+trace-Optimal-3,Memory,average service time (ms),3.0167
+trace-Optimal-3,Memory,completed service cost (ms),36.2
+trace-Optimal-3,Memory,evictions (count),4
+trace-Optimal-3,Memory,fault rate (%),58.3333
+trace-Optimal-3,Memory,faults (count),7
+trace-Optimal-3,Memory,frames (count),3
+trace-Optimal-3,Memory,frames reclaimed (count),0
+trace-Optimal-3,Memory,hit rate (%),41.6667
+trace-Optimal-3,Memory,hits (count),5
+trace-Optimal-3,Memory,last completion (ms),36.2
+trace-Optimal-3,Memory,loaded trace references (count),12
+trace-Optimal-3,Memory,metric population,completed references only; access time includes queue wait
+trace-Optimal-3,Memory,mode,trace
+trace-Optimal-3,Memory,page identity,global page number; PID is request metadata
+trace-Optimal-3,Memory,page size (bytes),256
+trace-Optimal-3,Memory,queued requests (count),0
+trace-Optimal-3,Memory,references (count),12
+trace-Optimal-3,Memory,submitted references (count),12
+trace-Optimal-3,Memory,time unit,1 tick = 0.1 ms
+trace-Optimal-3,Memory,logged events (all managers),24
+trace-Optimal-4,Memory,active requests (count),0
+trace-Optimal-4,Memory,average access time (ms),2.6000
+trace-Optimal-4,Memory,average queue wait (ms),0.0000
+trace-Optimal-4,Memory,average service time (ms),2.6000
+trace-Optimal-4,Memory,completed service cost (ms),31.2
+trace-Optimal-4,Memory,evictions (count),2
+trace-Optimal-4,Memory,fault rate (%),50.0000
+trace-Optimal-4,Memory,faults (count),6
+trace-Optimal-4,Memory,frames (count),4
+trace-Optimal-4,Memory,frames reclaimed (count),0
+trace-Optimal-4,Memory,hit rate (%),50.0000
+trace-Optimal-4,Memory,hits (count),6
+trace-Optimal-4,Memory,last completion (ms),31.2
+trace-Optimal-4,Memory,loaded trace references (count),12
+trace-Optimal-4,Memory,metric population,completed references only; access time includes queue wait
+trace-Optimal-4,Memory,mode,trace
+trace-Optimal-4,Memory,page identity,global page number; PID is request metadata
+trace-Optimal-4,Memory,page size (bytes),256
+trace-Optimal-4,Memory,queued requests (count),0
+trace-Optimal-4,Memory,references (count),12
+trace-Optimal-4,Memory,submitted references (count),12
+trace-Optimal-4,Memory,time unit,1 tick = 0.1 ms
+trace-Optimal-4,Memory,logged events (all managers),24
+trace_locality_stress-FIFO-2,Memory,active requests (count),0
+trace_locality_stress-FIFO-2,Memory,average access time (ms),0.8750
+trace_locality_stress-FIFO-2,Memory,average queue wait (ms),0.0000
+trace_locality_stress-FIFO-2,Memory,average service time (ms),0.8750
+trace_locality_stress-FIFO-2,Memory,completed service cost (ms),175
+trace_locality_stress-FIFO-2,Memory,evictions (count),29
+trace_locality_stress-FIFO-2,Memory,fault rate (%),15.5000
+trace_locality_stress-FIFO-2,Memory,faults (count),31
+trace_locality_stress-FIFO-2,Memory,frames (count),2
+trace_locality_stress-FIFO-2,Memory,frames reclaimed (count),0
+trace_locality_stress-FIFO-2,Memory,hit rate (%),84.5000
+trace_locality_stress-FIFO-2,Memory,hits (count),169
+trace_locality_stress-FIFO-2,Memory,last completion (ms),175
+trace_locality_stress-FIFO-2,Memory,loaded trace references (count),200
+trace_locality_stress-FIFO-2,Memory,metric population,completed references only; access time includes queue wait
+trace_locality_stress-FIFO-2,Memory,mode,trace
+trace_locality_stress-FIFO-2,Memory,page identity,global page number; PID is request metadata
+trace_locality_stress-FIFO-2,Memory,page size (bytes),256
+trace_locality_stress-FIFO-2,Memory,queued requests (count),0
+trace_locality_stress-FIFO-2,Memory,references (count),200
+trace_locality_stress-FIFO-2,Memory,submitted references (count),200
+trace_locality_stress-FIFO-2,Memory,time unit,1 tick = 0.1 ms
+trace_locality_stress-FIFO-2,Memory,logged events (all managers),400
+trace_locality_stress-FIFO-3,Memory,active requests (count),0
+trace_locality_stress-FIFO-3,Memory,average access time (ms),0.7500
+trace_locality_stress-FIFO-3,Memory,average queue wait (ms),0.0000
+trace_locality_stress-FIFO-3,Memory,average service time (ms),0.7500
+trace_locality_stress-FIFO-3,Memory,completed service cost (ms),150
+trace_locality_stress-FIFO-3,Memory,evictions (count),23
+trace_locality_stress-FIFO-3,Memory,fault rate (%),13.0000
+trace_locality_stress-FIFO-3,Memory,faults (count),26
+trace_locality_stress-FIFO-3,Memory,frames (count),3
+trace_locality_stress-FIFO-3,Memory,frames reclaimed (count),0
+trace_locality_stress-FIFO-3,Memory,hit rate (%),87.0000
+trace_locality_stress-FIFO-3,Memory,hits (count),174
+trace_locality_stress-FIFO-3,Memory,last completion (ms),150
+trace_locality_stress-FIFO-3,Memory,loaded trace references (count),200
+trace_locality_stress-FIFO-3,Memory,metric population,completed references only; access time includes queue wait
+trace_locality_stress-FIFO-3,Memory,mode,trace
+trace_locality_stress-FIFO-3,Memory,page identity,global page number; PID is request metadata
+trace_locality_stress-FIFO-3,Memory,page size (bytes),256
+trace_locality_stress-FIFO-3,Memory,queued requests (count),0
+trace_locality_stress-FIFO-3,Memory,references (count),200
+trace_locality_stress-FIFO-3,Memory,submitted references (count),200
+trace_locality_stress-FIFO-3,Memory,time unit,1 tick = 0.1 ms
+trace_locality_stress-FIFO-3,Memory,logged events (all managers),400
+trace_locality_stress-FIFO-4,Memory,active requests (count),0
+trace_locality_stress-FIFO-4,Memory,average access time (ms),0.7500
+trace_locality_stress-FIFO-4,Memory,average queue wait (ms),0.0000
+trace_locality_stress-FIFO-4,Memory,average service time (ms),0.7500
+trace_locality_stress-FIFO-4,Memory,completed service cost (ms),150
+trace_locality_stress-FIFO-4,Memory,evictions (count),22
+trace_locality_stress-FIFO-4,Memory,fault rate (%),13.0000
+trace_locality_stress-FIFO-4,Memory,faults (count),26
+trace_locality_stress-FIFO-4,Memory,frames (count),4
+trace_locality_stress-FIFO-4,Memory,frames reclaimed (count),0
+trace_locality_stress-FIFO-4,Memory,hit rate (%),87.0000
+trace_locality_stress-FIFO-4,Memory,hits (count),174
+trace_locality_stress-FIFO-4,Memory,last completion (ms),150
+trace_locality_stress-FIFO-4,Memory,loaded trace references (count),200
+trace_locality_stress-FIFO-4,Memory,metric population,completed references only; access time includes queue wait
+trace_locality_stress-FIFO-4,Memory,mode,trace
+trace_locality_stress-FIFO-4,Memory,page identity,global page number; PID is request metadata
+trace_locality_stress-FIFO-4,Memory,page size (bytes),256
+trace_locality_stress-FIFO-4,Memory,queued requests (count),0
+trace_locality_stress-FIFO-4,Memory,references (count),200
+trace_locality_stress-FIFO-4,Memory,submitted references (count),200
+trace_locality_stress-FIFO-4,Memory,time unit,1 tick = 0.1 ms
+trace_locality_stress-FIFO-4,Memory,logged events (all managers),400
+trace_locality_stress-LRU-2,Memory,active requests (count),0
+trace_locality_stress-LRU-2,Memory,average access time (ms),0.8750
+trace_locality_stress-LRU-2,Memory,average queue wait (ms),0.0000
+trace_locality_stress-LRU-2,Memory,average service time (ms),0.8750
+trace_locality_stress-LRU-2,Memory,completed service cost (ms),175
+trace_locality_stress-LRU-2,Memory,evictions (count),29
+trace_locality_stress-LRU-2,Memory,fault rate (%),15.5000
+trace_locality_stress-LRU-2,Memory,faults (count),31
+trace_locality_stress-LRU-2,Memory,frames (count),2
+trace_locality_stress-LRU-2,Memory,frames reclaimed (count),0
+trace_locality_stress-LRU-2,Memory,hit rate (%),84.5000
+trace_locality_stress-LRU-2,Memory,hits (count),169
+trace_locality_stress-LRU-2,Memory,last completion (ms),175
+trace_locality_stress-LRU-2,Memory,loaded trace references (count),200
+trace_locality_stress-LRU-2,Memory,metric population,completed references only; access time includes queue wait
+trace_locality_stress-LRU-2,Memory,mode,trace
+trace_locality_stress-LRU-2,Memory,page identity,global page number; PID is request metadata
+trace_locality_stress-LRU-2,Memory,page size (bytes),256
+trace_locality_stress-LRU-2,Memory,queued requests (count),0
+trace_locality_stress-LRU-2,Memory,references (count),200
+trace_locality_stress-LRU-2,Memory,submitted references (count),200
+trace_locality_stress-LRU-2,Memory,time unit,1 tick = 0.1 ms
+trace_locality_stress-LRU-2,Memory,logged events (all managers),400
+trace_locality_stress-LRU-3,Memory,active requests (count),0
+trace_locality_stress-LRU-3,Memory,average access time (ms),0.7750
+trace_locality_stress-LRU-3,Memory,average queue wait (ms),0.0000
+trace_locality_stress-LRU-3,Memory,average service time (ms),0.7750
+trace_locality_stress-LRU-3,Memory,completed service cost (ms),155
+trace_locality_stress-LRU-3,Memory,evictions (count),24
+trace_locality_stress-LRU-3,Memory,fault rate (%),13.5000
+trace_locality_stress-LRU-3,Memory,faults (count),27
+trace_locality_stress-LRU-3,Memory,frames (count),3
+trace_locality_stress-LRU-3,Memory,frames reclaimed (count),0
+trace_locality_stress-LRU-3,Memory,hit rate (%),86.5000
+trace_locality_stress-LRU-3,Memory,hits (count),173
+trace_locality_stress-LRU-3,Memory,last completion (ms),155
+trace_locality_stress-LRU-3,Memory,loaded trace references (count),200
+trace_locality_stress-LRU-3,Memory,metric population,completed references only; access time includes queue wait
+trace_locality_stress-LRU-3,Memory,mode,trace
+trace_locality_stress-LRU-3,Memory,page identity,global page number; PID is request metadata
+trace_locality_stress-LRU-3,Memory,page size (bytes),256
+trace_locality_stress-LRU-3,Memory,queued requests (count),0
+trace_locality_stress-LRU-3,Memory,references (count),200
+trace_locality_stress-LRU-3,Memory,submitted references (count),200
+trace_locality_stress-LRU-3,Memory,time unit,1 tick = 0.1 ms
+trace_locality_stress-LRU-3,Memory,logged events (all managers),400
+trace_locality_stress-LRU-4,Memory,active requests (count),0
+trace_locality_stress-LRU-4,Memory,average access time (ms),0.6500
+trace_locality_stress-LRU-4,Memory,average queue wait (ms),0.0000
+trace_locality_stress-LRU-4,Memory,average service time (ms),0.6500
+trace_locality_stress-LRU-4,Memory,completed service cost (ms),130
+trace_locality_stress-LRU-4,Memory,evictions (count),18
+trace_locality_stress-LRU-4,Memory,fault rate (%),11.0000
+trace_locality_stress-LRU-4,Memory,faults (count),22
+trace_locality_stress-LRU-4,Memory,frames (count),4
+trace_locality_stress-LRU-4,Memory,frames reclaimed (count),0
+trace_locality_stress-LRU-4,Memory,hit rate (%),89.0000
+trace_locality_stress-LRU-4,Memory,hits (count),178
+trace_locality_stress-LRU-4,Memory,last completion (ms),130
+trace_locality_stress-LRU-4,Memory,loaded trace references (count),200
+trace_locality_stress-LRU-4,Memory,metric population,completed references only; access time includes queue wait
+trace_locality_stress-LRU-4,Memory,mode,trace
+trace_locality_stress-LRU-4,Memory,page identity,global page number; PID is request metadata
+trace_locality_stress-LRU-4,Memory,page size (bytes),256
+trace_locality_stress-LRU-4,Memory,queued requests (count),0
+trace_locality_stress-LRU-4,Memory,references (count),200
+trace_locality_stress-LRU-4,Memory,submitted references (count),200
+trace_locality_stress-LRU-4,Memory,time unit,1 tick = 0.1 ms
+trace_locality_stress-LRU-4,Memory,logged events (all managers),400
+trace_locality_stress-Optimal-2,Memory,active requests (count),0
+trace_locality_stress-Optimal-2,Memory,average access time (ms),0.6500
+trace_locality_stress-Optimal-2,Memory,average queue wait (ms),0.0000
+trace_locality_stress-Optimal-2,Memory,average service time (ms),0.6500
+trace_locality_stress-Optimal-2,Memory,completed service cost (ms),130
+trace_locality_stress-Optimal-2,Memory,evictions (count),20
+trace_locality_stress-Optimal-2,Memory,fault rate (%),11.0000
+trace_locality_stress-Optimal-2,Memory,faults (count),22
+trace_locality_stress-Optimal-2,Memory,frames (count),2
+trace_locality_stress-Optimal-2,Memory,frames reclaimed (count),0
+trace_locality_stress-Optimal-2,Memory,hit rate (%),89.0000
+trace_locality_stress-Optimal-2,Memory,hits (count),178
+trace_locality_stress-Optimal-2,Memory,last completion (ms),130
+trace_locality_stress-Optimal-2,Memory,loaded trace references (count),200
+trace_locality_stress-Optimal-2,Memory,metric population,completed references only; access time includes queue wait
+trace_locality_stress-Optimal-2,Memory,mode,trace
+trace_locality_stress-Optimal-2,Memory,page identity,global page number; PID is request metadata
+trace_locality_stress-Optimal-2,Memory,page size (bytes),256
+trace_locality_stress-Optimal-2,Memory,queued requests (count),0
+trace_locality_stress-Optimal-2,Memory,references (count),200
+trace_locality_stress-Optimal-2,Memory,submitted references (count),200
+trace_locality_stress-Optimal-2,Memory,time unit,1 tick = 0.1 ms
+trace_locality_stress-Optimal-2,Memory,logged events (all managers),400
+trace_locality_stress-Optimal-3,Memory,active requests (count),0
+trace_locality_stress-Optimal-3,Memory,average access time (ms),0.5000
+trace_locality_stress-Optimal-3,Memory,average queue wait (ms),0.0000
+trace_locality_stress-Optimal-3,Memory,average service time (ms),0.5000
+trace_locality_stress-Optimal-3,Memory,completed service cost (ms),100
+trace_locality_stress-Optimal-3,Memory,evictions (count),13
+trace_locality_stress-Optimal-3,Memory,fault rate (%),8.0000
+trace_locality_stress-Optimal-3,Memory,faults (count),16
+trace_locality_stress-Optimal-3,Memory,frames (count),3
+trace_locality_stress-Optimal-3,Memory,frames reclaimed (count),0
+trace_locality_stress-Optimal-3,Memory,hit rate (%),92.0000
+trace_locality_stress-Optimal-3,Memory,hits (count),184
+trace_locality_stress-Optimal-3,Memory,last completion (ms),100
+trace_locality_stress-Optimal-3,Memory,loaded trace references (count),200
+trace_locality_stress-Optimal-3,Memory,metric population,completed references only; access time includes queue wait
+trace_locality_stress-Optimal-3,Memory,mode,trace
+trace_locality_stress-Optimal-3,Memory,page identity,global page number; PID is request metadata
+trace_locality_stress-Optimal-3,Memory,page size (bytes),256
+trace_locality_stress-Optimal-3,Memory,queued requests (count),0
+trace_locality_stress-Optimal-3,Memory,references (count),200
+trace_locality_stress-Optimal-3,Memory,submitted references (count),200
+trace_locality_stress-Optimal-3,Memory,time unit,1 tick = 0.1 ms
+trace_locality_stress-Optimal-3,Memory,logged events (all managers),400
+trace_locality_stress-Optimal-4,Memory,active requests (count),0
+trace_locality_stress-Optimal-4,Memory,average access time (ms),0.3500
+trace_locality_stress-Optimal-4,Memory,average queue wait (ms),0.0000
+trace_locality_stress-Optimal-4,Memory,average service time (ms),0.3500
+trace_locality_stress-Optimal-4,Memory,completed service cost (ms),70
+trace_locality_stress-Optimal-4,Memory,evictions (count),6
+trace_locality_stress-Optimal-4,Memory,fault rate (%),5.0000
+trace_locality_stress-Optimal-4,Memory,faults (count),10
+trace_locality_stress-Optimal-4,Memory,frames (count),4
+trace_locality_stress-Optimal-4,Memory,frames reclaimed (count),0
+trace_locality_stress-Optimal-4,Memory,hit rate (%),95.0000
+trace_locality_stress-Optimal-4,Memory,hits (count),190
+trace_locality_stress-Optimal-4,Memory,last completion (ms),70
+trace_locality_stress-Optimal-4,Memory,loaded trace references (count),200
+trace_locality_stress-Optimal-4,Memory,metric population,completed references only; access time includes queue wait
+trace_locality_stress-Optimal-4,Memory,mode,trace
+trace_locality_stress-Optimal-4,Memory,page identity,global page number; PID is request metadata
+trace_locality_stress-Optimal-4,Memory,page size (bytes),256
+trace_locality_stress-Optimal-4,Memory,queued requests (count),0
+trace_locality_stress-Optimal-4,Memory,references (count),200
+trace_locality_stress-Optimal-4,Memory,submitted references (count),200
+trace_locality_stress-Optimal-4,Memory,time unit,1 tick = 0.1 ms
+trace_locality_stress-Optimal-4,Memory,logged events (all managers),400
+file-student,File,active requests (count),0
+file-student,File,append average latency (ms),5.5000
+file-student,File,append failed (count),1
+file-student,File,append operations (count),2
+file-student,File,append successful (count),1
+file-student,File,average request latency (ms),9.0000
+file-student,File,bytes read,16
+file-student,File,bytes written,8
+file-student,File,cat average latency (ms),6.5000
+file-student,File,cat failed (count),0
+file-student,File,cat operations (count),2
+file-student,File,cat successful (count),2
+file-student,File,chmod average latency (ms),7.5000
+file-student,File,chmod failed (count),0
+file-student,File,chmod operations (count),2
+file-student,File,chmod successful (count),2
+file-student,File,commands loaded (count),17
+file-student,File,completed operations (count),17
+file-student,File,directories created (count),2
+file-student,File,directories deleted (count),2
+file-student,File,directories including root (count),1
+file-student,File,failed operations (count),2
+file-student,File,files (count),0
+file-student,File,files created (count),1
+file-student,File,files deleted (count),1
+file-student,File,ls average latency (ms),14.3333
+file-student,File,ls failed (count),0
+file-student,File,ls operations (count),3
+file-student,File,ls successful (count),3
+file-student,File,mkdir average latency (ms),5.5000
+file-student,File,mkdir failed (count),0
+file-student,File,mkdir operations (count),2
+file-student,File,mkdir successful (count),2
+file-student,File,mkfile average latency (ms),2.0000
+file-student,File,mkfile failed (count),0
+file-student,File,mkfile operations (count),1
+file-student,File,mkfile successful (count),1
+file-student,File,permission model,owner/other; group bits stored but not used; root bypass
+file-student,File,queued requests (count),0
+file-student,File,rm average latency (ms),13.0000
+file-student,File,rm failed (count),0
+file-student,File,rm operations (count),1
+file-student,File,rm successful (count),1
+file-student,File,rmdir average latency (ms),14.0000
+file-student,File,rmdir failed (count),1
+file-student,File,rmdir operations (count),3
+file-student,File,rmdir successful (count),2
+file-student,File,storage used (bytes),0
+file-student,File,successful operations (count),15
+file-student,File,total service time (ms),17
+file-student,File,write average latency (ms),3.0000
+file-student,File,write failed (count),0
+file-student,File,write operations (count),1
+file-student,File,write successful (count),1
+file-student,File,logged events (all managers),34
+file-guest,File,active requests (count),0
+file-guest,File,append average latency (ms),5.5000
+file-guest,File,append failed (count),2
+file-guest,File,append operations (count),2
+file-guest,File,append successful (count),0
+file-guest,File,average request latency (ms),9.0000
+file-guest,File,bytes read,0
+file-guest,File,bytes written,0
+file-guest,File,cat average latency (ms),6.5000
+file-guest,File,cat failed (count),2
+file-guest,File,cat operations (count),2
+file-guest,File,cat successful (count),0
+file-guest,File,chmod average latency (ms),7.5000
+file-guest,File,chmod failed (count),2
+file-guest,File,chmod operations (count),2
+file-guest,File,chmod successful (count),0
+file-guest,File,commands loaded (count),17
+file-guest,File,completed operations (count),17
+file-guest,File,directories created (count),0
+file-guest,File,directories deleted (count),0
+file-guest,File,directories including root (count),1
+file-guest,File,failed operations (count),16
+file-guest,File,files (count),0
+file-guest,File,files created (count),0
+file-guest,File,files deleted (count),0
+file-guest,File,ls average latency (ms),14.3333
+file-guest,File,ls failed (count),2
+file-guest,File,ls operations (count),3
+file-guest,File,ls successful (count),1
+file-guest,File,mkdir average latency (ms),5.5000
+file-guest,File,mkdir failed (count),2
+file-guest,File,mkdir operations (count),2
+file-guest,File,mkdir successful (count),0
+file-guest,File,mkfile average latency (ms),2.0000
+file-guest,File,mkfile failed (count),1
+file-guest,File,mkfile operations (count),1
+file-guest,File,mkfile successful (count),0
+file-guest,File,permission model,owner/other; group bits stored but not used; root bypass
+file-guest,File,queued requests (count),0
+file-guest,File,rm average latency (ms),13.0000
+file-guest,File,rm failed (count),1
+file-guest,File,rm operations (count),1
+file-guest,File,rm successful (count),0
+file-guest,File,rmdir average latency (ms),14.0000
+file-guest,File,rmdir failed (count),3
+file-guest,File,rmdir operations (count),3
+file-guest,File,rmdir successful (count),0
+file-guest,File,storage used (bytes),0
+file-guest,File,successful operations (count),1
+file-guest,File,total service time (ms),17
+file-guest,File,write average latency (ms),3.0000
+file-guest,File,write failed (count),1
+file-guest,File,write operations (count),1
+file-guest,File,write successful (count),0
+file-guest,File,logged events (all managers),34
+disk-FCFS,Device,canceled (count),1
+disk-FCFS,Device,completed (count),8
+disk-FCFS,Device,disk travel (cylinders),130
+disk-FCFS,Device,failed (count),3
+disk-FCFS,Device,logged events (all managers),37
+disk-FCFS-head20,Device,canceled (count),1
+disk-FCFS-head20,Device,completed (count),8
+disk-FCFS-head20,Device,disk travel (cylinders),160
+disk-FCFS-head20,Device,failed (count),3
+disk-FCFS-head20,Device,logged events (all managers),37
+disk-FCFS-head80,Device,canceled (count),1
+disk-FCFS-head80,Device,completed (count),8
+disk-FCFS-head80,Device,disk travel (cylinders),100
+disk-FCFS-head80,Device,failed (count),3
+disk-FCFS-head80,Device,logged events (all managers),37
+disk-SSTF,Device,canceled (count),1
+disk-SSTF,Device,completed (count),8
+disk-SSTF,Device,disk travel (cylinders),110
+disk-SSTF,Device,failed (count),3
+disk-SSTF,Device,logged events (all managers),37
+disk-SSTF-head20,Device,canceled (count),1
+disk-SSTF-head20,Device,completed (count),8
+disk-SSTF-head20,Device,disk travel (cylinders),60
+disk-SSTF-head20,Device,failed (count),3
+disk-SSTF-head20,Device,logged events (all managers),37
+disk-SSTF-head80,Device,canceled (count),1
+disk-SSTF-head80,Device,completed (count),8
+disk-SSTF-head80,Device,disk travel (cylinders),60
+disk-SSTF-head80,Device,failed (count),3
+disk-SSTF-head80,Device,logged events (all managers),37
+disk-SCAN,Device,canceled (count),1
+disk-SCAN,Device,completed (count),8
+disk-SCAN,Device,disk travel (cylinders),328
+disk-SCAN,Device,failed (count),3
+disk-SCAN,Device,logged events (all managers),37
+disk-SCAN-head20,Device,canceled (count),1
+disk-SCAN-head20,Device,completed (count),8
+disk-SCAN-head20,Device,disk travel (cylinders),60
+disk-SCAN-head20,Device,failed (count),3
+disk-SCAN-head20,Device,logged events (all managers),37
+disk-SCAN-head80,Device,canceled (count),1
+disk-SCAN-head80,Device,completed (count),8
+disk-SCAN-head80,Device,disk travel (cylinders),298
+disk-SCAN-head80,Device,failed (count),3
+disk-SCAN-head80,Device,logged events (all managers),37
+network-fifo,Network,A bytes sent / received,800 / 0
+network-fifo,Network,A sent / received,8 / 0
+network-fifo,Network,B bytes sent / received,0 / 0
+network-fifo,Network,B sent / received,0 / 0
+network-fifo,Network,C bytes sent / received,0 / 0
+network-fifo,Network,C sent / received,0 / 0
+network-fifo,Network,D bytes sent / received,0 / 300
+network-fifo,Network,D sent / received,0 / 3
+network-fifo,Network,delivered (packets),3
+network-fifo,Network,delivery (%),37.500
+network-fifo,Network,drop (%),62.500
+network-fifo,Network,dropped (packets),5
+network-fifo,Network,mean delay jitter (ms),0.000
+network-fifo,Network,mean delivery delay (ms),2.200
+network-fifo,Network,queued (packets),0
+network-fifo,Network,sent (packets),8
+network-fifo,Network,throughput (bytes/ms),41.667
+network-fifo,Network,logged events (all managers),44
+network-fifo-buffer1,Network,A bytes sent / received,800 / 0
+network-fifo-buffer1,Network,A sent / received,8 / 0
+network-fifo-buffer1,Network,B bytes sent / received,0 / 0
+network-fifo-buffer1,Network,B sent / received,0 / 0
+network-fifo-buffer1,Network,C bytes sent / received,0 / 0
+network-fifo-buffer1,Network,C sent / received,0 / 0
+network-fifo-buffer1,Network,D bytes sent / received,0 / 300
+network-fifo-buffer1,Network,D sent / received,0 / 3
+network-fifo-buffer1,Network,delivered (packets),3
+network-fifo-buffer1,Network,delivery (%),37.500
+network-fifo-buffer1,Network,drop (%),62.500
+network-fifo-buffer1,Network,dropped (packets),5
+network-fifo-buffer1,Network,mean delay jitter (ms),0.000
+network-fifo-buffer1,Network,mean delivery delay (ms),2.200
+network-fifo-buffer1,Network,queued (packets),0
+network-fifo-buffer1,Network,sent (packets),8
+network-fifo-buffer1,Network,throughput (bytes/ms),41.667
+network-fifo-buffer1,Network,logged events (all managers),43
+network-fifo-buffer4,Network,A bytes sent / received,800 / 0
+network-fifo-buffer4,Network,A sent / received,8 / 0
+network-fifo-buffer4,Network,B bytes sent / received,0 / 0
+network-fifo-buffer4,Network,B sent / received,0 / 0
+network-fifo-buffer4,Network,C bytes sent / received,0 / 0
+network-fifo-buffer4,Network,C sent / received,0 / 0
+network-fifo-buffer4,Network,D bytes sent / received,0 / 300
+network-fifo-buffer4,Network,D sent / received,0 / 3
+network-fifo-buffer4,Network,delivered (packets),3
+network-fifo-buffer4,Network,delivery (%),37.500
+network-fifo-buffer4,Network,drop (%),62.500
+network-fifo-buffer4,Network,dropped (packets),5
+network-fifo-buffer4,Network,mean delay jitter (ms),0.000
+network-fifo-buffer4,Network,mean delivery delay (ms),2.200
+network-fifo-buffer4,Network,queued (packets),0
+network-fifo-buffer4,Network,sent (packets),8
+network-fifo-buffer4,Network,throughput (bytes/ms),41.667
+network-fifo-buffer4,Network,logged events (all managers),45
+network-priority,Network,A bytes sent / received,800 / 0
+network-priority,Network,A sent / received,8 / 0
+network-priority,Network,B bytes sent / received,0 / 0
+network-priority,Network,B sent / received,0 / 0
+network-priority,Network,C bytes sent / received,0 / 0
+network-priority,Network,C sent / received,0 / 0
+network-priority,Network,D bytes sent / received,0 / 300
+network-priority,Network,D sent / received,0 / 3
+network-priority,Network,delivered (packets),3
+network-priority,Network,delivery (%),37.500
+network-priority,Network,drop (%),62.500
+network-priority,Network,dropped (packets),5
+network-priority,Network,mean delay jitter (ms),0.000
+network-priority,Network,mean delivery delay (ms),2.200
+network-priority,Network,queued (packets),0
+network-priority,Network,sent (packets),8
+network-priority,Network,throughput (bytes/ms),41.667
+network-priority,Network,logged events (all managers),44
+network-priority-buffer1,Network,A bytes sent / received,800 / 0
+network-priority-buffer1,Network,A sent / received,8 / 0
+network-priority-buffer1,Network,B bytes sent / received,0 / 0
+network-priority-buffer1,Network,B sent / received,0 / 0
+network-priority-buffer1,Network,C bytes sent / received,0 / 0
+network-priority-buffer1,Network,C sent / received,0 / 0
+network-priority-buffer1,Network,D bytes sent / received,0 / 300
+network-priority-buffer1,Network,D sent / received,0 / 3
+network-priority-buffer1,Network,delivered (packets),3
+network-priority-buffer1,Network,delivery (%),37.500
+network-priority-buffer1,Network,drop (%),62.500
+network-priority-buffer1,Network,dropped (packets),5
+network-priority-buffer1,Network,mean delay jitter (ms),0.000
+network-priority-buffer1,Network,mean delivery delay (ms),2.200
+network-priority-buffer1,Network,queued (packets),0
+network-priority-buffer1,Network,sent (packets),8
+network-priority-buffer1,Network,throughput (bytes/ms),41.667
+network-priority-buffer1,Network,logged events (all managers),43
+network-priority-buffer4,Network,A bytes sent / received,800 / 0
+network-priority-buffer4,Network,A sent / received,8 / 0
+network-priority-buffer4,Network,B bytes sent / received,0 / 0
+network-priority-buffer4,Network,B sent / received,0 / 0
+network-priority-buffer4,Network,C bytes sent / received,0 / 0
+network-priority-buffer4,Network,C sent / received,0 / 0
+network-priority-buffer4,Network,D bytes sent / received,0 / 300
+network-priority-buffer4,Network,D sent / received,0 / 3
+network-priority-buffer4,Network,delivered (packets),3
+network-priority-buffer4,Network,delivery (%),37.500
+network-priority-buffer4,Network,drop (%),62.500
+network-priority-buffer4,Network,dropped (packets),5
+network-priority-buffer4,Network,mean delay jitter (ms),0.000
+network-priority-buffer4,Network,mean delivery delay (ms),2.200
+network-priority-buffer4,Network,queued (packets),0
+network-priority-buffer4,Network,sent (packets),8
+network-priority-buffer4,Network,throughput (bytes/ms),41.667
+network-priority-buffer4,Network,logged events (all managers),45
+Global-1-dispatch0,Parallel,core 0 useful utilization (%),100.000
+Global-1-dispatch0,Parallel,core overhead (ms),0.000
+Global-1-dispatch0,Parallel,creation latency (summed task-ms),0.000
+Global-1-dispatch0,Parallel,deadlock,none
+Global-1-dispatch0,Parallel,dependency transfers (summed task-ms),0.000
+Global-1-dispatch0,Parallel,elapsed (ms),14
+Global-1-dispatch0,Parallel,idle core time (ms),0.000
+Global-1-dispatch0,Parallel,"load imbalance, max-minus-min useful time (ms)",0
+Global-1-dispatch0,Parallel,shared counter / completed increments,0/0
+Global-1-dispatch0,Parallel,synchronization waits,0
+Global-1-dispatch0,Parallel,tasks complete,4/4
+Global-1-dispatch0,Parallel,throughput (tasks/ms),0.286
+Global-1-dispatch0,Parallel,useful core time (ms),14.000
+Global-1-dispatch0,Parallel,logged events (all managers),16
+Global-1-dispatch0.2,Parallel,core 0 useful utilization (%),94.595
+Global-1-dispatch0.2,Parallel,core overhead (ms),0.800
+Global-1-dispatch0.2,Parallel,creation latency (summed task-ms),0.000
+Global-1-dispatch0.2,Parallel,deadlock,none
+Global-1-dispatch0.2,Parallel,dependency transfers (summed task-ms),0.000
+Global-1-dispatch0.2,Parallel,elapsed (ms),14.8
+Global-1-dispatch0.2,Parallel,idle core time (ms),0.000
+Global-1-dispatch0.2,Parallel,"load imbalance, max-minus-min useful time (ms)",0
+Global-1-dispatch0.2,Parallel,shared counter / completed increments,0/0
+Global-1-dispatch0.2,Parallel,synchronization waits,0
+Global-1-dispatch0.2,Parallel,tasks complete,4/4
+Global-1-dispatch0.2,Parallel,throughput (tasks/ms),0.270
+Global-1-dispatch0.2,Parallel,useful core time (ms),14.000
+Global-1-dispatch0.2,Parallel,logged events (all managers),16
+Global-2-dispatch0,Parallel,core 0 useful utilization (%),100.000
+Global-2-dispatch0,Parallel,core 1 useful utilization (%),75.000
+Global-2-dispatch0,Parallel,core overhead (ms),0.000
+Global-2-dispatch0,Parallel,creation latency (summed task-ms),0.000
+Global-2-dispatch0,Parallel,deadlock,none
+Global-2-dispatch0,Parallel,dependency transfers (summed task-ms),0.000
+Global-2-dispatch0,Parallel,elapsed (ms),8
+Global-2-dispatch0,Parallel,idle core time (ms),2.000
+Global-2-dispatch0,Parallel,"load imbalance, max-minus-min useful time (ms)",2
+Global-2-dispatch0,Parallel,shared counter / completed increments,0/0
+Global-2-dispatch0,Parallel,synchronization waits,0
+Global-2-dispatch0,Parallel,tasks complete,4/4
+Global-2-dispatch0,Parallel,throughput (tasks/ms),0.500
+Global-2-dispatch0,Parallel,useful core time (ms),14.000
+Global-2-dispatch0,Parallel,logged events (all managers),16
+Global-2-dispatch0.2,Parallel,core 0 useful utilization (%),93.023
+Global-2-dispatch0.2,Parallel,core 1 useful utilization (%),69.767
+Global-2-dispatch0.2,Parallel,core overhead (ms),0.800
+Global-2-dispatch0.2,Parallel,creation latency (summed task-ms),0.000
+Global-2-dispatch0.2,Parallel,deadlock,none
+Global-2-dispatch0.2,Parallel,dependency transfers (summed task-ms),0.000
+Global-2-dispatch0.2,Parallel,elapsed (ms),8.6
+Global-2-dispatch0.2,Parallel,idle core time (ms),2.400
+Global-2-dispatch0.2,Parallel,"load imbalance, max-minus-min useful time (ms)",2
+Global-2-dispatch0.2,Parallel,shared counter / completed increments,0/0
+Global-2-dispatch0.2,Parallel,synchronization waits,0
+Global-2-dispatch0.2,Parallel,tasks complete,4/4
+Global-2-dispatch0.2,Parallel,throughput (tasks/ms),0.465
+Global-2-dispatch0.2,Parallel,useful core time (ms),14.000
+Global-2-dispatch0.2,Parallel,logged events (all managers),16
+Global-4-dispatch0,Parallel,core 0 useful utilization (%),100.000
+Global-4-dispatch0,Parallel,core 1 useful utilization (%),50.000
+Global-4-dispatch0,Parallel,core 2 useful utilization (%),25.000
+Global-4-dispatch0,Parallel,core 3 useful utilization (%),0.000
+Global-4-dispatch0,Parallel,core overhead (ms),0.000
+Global-4-dispatch0,Parallel,creation latency (summed task-ms),0.000
+Global-4-dispatch0,Parallel,deadlock,none
+Global-4-dispatch0,Parallel,dependency transfers (summed task-ms),0.000
+Global-4-dispatch0,Parallel,elapsed (ms),8
+Global-4-dispatch0,Parallel,idle core time (ms),18.000
+Global-4-dispatch0,Parallel,"load imbalance, max-minus-min useful time (ms)",8
+Global-4-dispatch0,Parallel,shared counter / completed increments,0/0
+Global-4-dispatch0,Parallel,synchronization waits,0
+Global-4-dispatch0,Parallel,tasks complete,4/4
+Global-4-dispatch0,Parallel,throughput (tasks/ms),0.500
+Global-4-dispatch0,Parallel,useful core time (ms),14.000
+Global-4-dispatch0,Parallel,logged events (all managers),16
+Global-4-dispatch0.2,Parallel,core 0 useful utilization (%),95.238
+Global-4-dispatch0.2,Parallel,core 1 useful utilization (%),47.619
+Global-4-dispatch0.2,Parallel,core 2 useful utilization (%),23.810
+Global-4-dispatch0.2,Parallel,core 3 useful utilization (%),0.000
+Global-4-dispatch0.2,Parallel,core overhead (ms),0.800
+Global-4-dispatch0.2,Parallel,creation latency (summed task-ms),0.000
+Global-4-dispatch0.2,Parallel,deadlock,none
+Global-4-dispatch0.2,Parallel,dependency transfers (summed task-ms),0.000
+Global-4-dispatch0.2,Parallel,elapsed (ms),8.4
+Global-4-dispatch0.2,Parallel,idle core time (ms),18.800
+Global-4-dispatch0.2,Parallel,"load imbalance, max-minus-min useful time (ms)",8
+Global-4-dispatch0.2,Parallel,shared counter / completed increments,0/0
+Global-4-dispatch0.2,Parallel,synchronization waits,0
+Global-4-dispatch0.2,Parallel,tasks complete,4/4
+Global-4-dispatch0.2,Parallel,throughput (tasks/ms),0.476
+Global-4-dispatch0.2,Parallel,useful core time (ms),14.000
+Global-4-dispatch0.2,Parallel,logged events (all managers),16
+Static-1-dispatch0,Parallel,core 0 useful utilization (%),100.000
+Static-1-dispatch0,Parallel,core overhead (ms),0.000
+Static-1-dispatch0,Parallel,creation latency (summed task-ms),0.000
+Static-1-dispatch0,Parallel,deadlock,none
+Static-1-dispatch0,Parallel,dependency transfers (summed task-ms),0.000
+Static-1-dispatch0,Parallel,elapsed (ms),14
+Static-1-dispatch0,Parallel,idle core time (ms),0.000
+Static-1-dispatch0,Parallel,"load imbalance, max-minus-min useful time (ms)",0
+Static-1-dispatch0,Parallel,shared counter / completed increments,0/0
+Static-1-dispatch0,Parallel,synchronization waits,0
+Static-1-dispatch0,Parallel,tasks complete,4/4
+Static-1-dispatch0,Parallel,throughput (tasks/ms),0.286
+Static-1-dispatch0,Parallel,useful core time (ms),14.000
+Static-1-dispatch0,Parallel,logged events (all managers),16
+Static-1-dispatch0.2,Parallel,core 0 useful utilization (%),94.595
+Static-1-dispatch0.2,Parallel,core overhead (ms),0.800
+Static-1-dispatch0.2,Parallel,creation latency (summed task-ms),0.000
+Static-1-dispatch0.2,Parallel,deadlock,none
+Static-1-dispatch0.2,Parallel,dependency transfers (summed task-ms),0.000
+Static-1-dispatch0.2,Parallel,elapsed (ms),14.8
+Static-1-dispatch0.2,Parallel,idle core time (ms),0.000
+Static-1-dispatch0.2,Parallel,"load imbalance, max-minus-min useful time (ms)",0
+Static-1-dispatch0.2,Parallel,shared counter / completed increments,0/0
+Static-1-dispatch0.2,Parallel,synchronization waits,0
+Static-1-dispatch0.2,Parallel,tasks complete,4/4
+Static-1-dispatch0.2,Parallel,throughput (tasks/ms),0.270
+Static-1-dispatch0.2,Parallel,useful core time (ms),14.000
+Static-1-dispatch0.2,Parallel,logged events (all managers),16
+Static-2-dispatch0,Parallel,core 0 useful utilization (%),80.000
+Static-2-dispatch0,Parallel,core 1 useful utilization (%),60.000
+Static-2-dispatch0,Parallel,core overhead (ms),0.000
+Static-2-dispatch0,Parallel,creation latency (summed task-ms),0.000
+Static-2-dispatch0,Parallel,deadlock,none
+Static-2-dispatch0,Parallel,dependency transfers (summed task-ms),0.000
+Static-2-dispatch0,Parallel,elapsed (ms),10
+Static-2-dispatch0,Parallel,idle core time (ms),6.000
+Static-2-dispatch0,Parallel,"load imbalance, max-minus-min useful time (ms)",2
+Static-2-dispatch0,Parallel,shared counter / completed increments,0/0
+Static-2-dispatch0,Parallel,synchronization waits,0
+Static-2-dispatch0,Parallel,tasks complete,4/4
+Static-2-dispatch0,Parallel,throughput (tasks/ms),0.400
+Static-2-dispatch0,Parallel,useful core time (ms),14.000
+Static-2-dispatch0,Parallel,logged events (all managers),16
+Static-2-dispatch0.2,Parallel,core 0 useful utilization (%),75.472
+Static-2-dispatch0.2,Parallel,core 1 useful utilization (%),56.604
+Static-2-dispatch0.2,Parallel,core overhead (ms),0.800
+Static-2-dispatch0.2,Parallel,creation latency (summed task-ms),0.000
+Static-2-dispatch0.2,Parallel,deadlock,none
+Static-2-dispatch0.2,Parallel,dependency transfers (summed task-ms),0.000
+Static-2-dispatch0.2,Parallel,elapsed (ms),10.6
+Static-2-dispatch0.2,Parallel,idle core time (ms),6.400
+Static-2-dispatch0.2,Parallel,"load imbalance, max-minus-min useful time (ms)",2
+Static-2-dispatch0.2,Parallel,shared counter / completed increments,0/0
+Static-2-dispatch0.2,Parallel,synchronization waits,0
+Static-2-dispatch0.2,Parallel,tasks complete,4/4
+Static-2-dispatch0.2,Parallel,throughput (tasks/ms),0.377
+Static-2-dispatch0.2,Parallel,useful core time (ms),14.000
+Static-2-dispatch0.2,Parallel,logged events (all managers),16
+Static-4-dispatch0,Parallel,core 0 useful utilization (%),75.000
+Static-4-dispatch0,Parallel,core 1 useful utilization (%),50.000
+Static-4-dispatch0,Parallel,core 2 useful utilization (%),25.000
+Static-4-dispatch0,Parallel,core 3 useful utilization (%),25.000
+Static-4-dispatch0,Parallel,core overhead (ms),0.000
+Static-4-dispatch0,Parallel,creation latency (summed task-ms),0.000
+Static-4-dispatch0,Parallel,deadlock,none
+Static-4-dispatch0,Parallel,dependency transfers (summed task-ms),0.000
+Static-4-dispatch0,Parallel,elapsed (ms),8
+Static-4-dispatch0,Parallel,idle core time (ms),18.000
+Static-4-dispatch0,Parallel,"load imbalance, max-minus-min useful time (ms)",4
+Static-4-dispatch0,Parallel,shared counter / completed increments,0/0
+Static-4-dispatch0,Parallel,synchronization waits,0
+Static-4-dispatch0,Parallel,tasks complete,4/4
+Static-4-dispatch0,Parallel,throughput (tasks/ms),0.500
+Static-4-dispatch0,Parallel,useful core time (ms),14.000
+Static-4-dispatch0,Parallel,logged events (all managers),16
+Static-4-dispatch0.2,Parallel,core 0 useful utilization (%),71.429
+Static-4-dispatch0.2,Parallel,core 1 useful utilization (%),47.619
+Static-4-dispatch0.2,Parallel,core 2 useful utilization (%),23.810
+Static-4-dispatch0.2,Parallel,core 3 useful utilization (%),23.810
+Static-4-dispatch0.2,Parallel,core overhead (ms),0.800
+Static-4-dispatch0.2,Parallel,creation latency (summed task-ms),0.000
+Static-4-dispatch0.2,Parallel,deadlock,none
+Static-4-dispatch0.2,Parallel,dependency transfers (summed task-ms),0.000
+Static-4-dispatch0.2,Parallel,elapsed (ms),8.4
+Static-4-dispatch0.2,Parallel,idle core time (ms),18.800
+Static-4-dispatch0.2,Parallel,"load imbalance, max-minus-min useful time (ms)",4
+Static-4-dispatch0.2,Parallel,shared counter / completed increments,0/0
+Static-4-dispatch0.2,Parallel,synchronization waits,0
+Static-4-dispatch0.2,Parallel,tasks complete,4/4
+Static-4-dispatch0.2,Parallel,throughput (tasks/ms),0.476
+Static-4-dispatch0.2,Parallel,useful core time (ms),14.000
+Static-4-dispatch0.2,Parallel,logged events (all managers),16
+sync-race,Parallel,core 0 useful utilization (%),100.000
+sync-race,Parallel,core 1 useful utilization (%),100.000
+sync-race,Parallel,core overhead (ms),0.000
+sync-race,Parallel,creation latency (summed task-ms),0.000
+sync-race,Parallel,deadlock,none
+sync-race,Parallel,dependency transfers (summed task-ms),0.000
+sync-race,Parallel,elapsed (ms),1
+sync-race,Parallel,idle core time (ms),0.000
+sync-race,Parallel,"load imbalance, max-minus-min useful time (ms)",0
+sync-race,Parallel,shared counter / completed increments,1/2
+sync-race,Parallel,synchronization waits,0
+sync-race,Parallel,tasks complete,2/2
+sync-race,Parallel,throughput (tasks/ms),2.000
+sync-race,Parallel,useful core time (ms),2.000
+sync-race,Parallel,logged events (all managers),12
+sync-mutex,Parallel,core 0 useful utilization (%),100.000
+sync-mutex,Parallel,core 1 useful utilization (%),0.000
+sync-mutex,Parallel,core overhead (ms),0.000
+sync-mutex,Parallel,creation latency (summed task-ms),0.000
+sync-mutex,Parallel,deadlock,none
+sync-mutex,Parallel,dependency transfers (summed task-ms),0.000
+sync-mutex,Parallel,elapsed (ms),2
+sync-mutex,Parallel,idle core time (ms),2.000
+sync-mutex,Parallel,"load imbalance, max-minus-min useful time (ms)",2
+sync-mutex,Parallel,mutex/counter,"owners [], waiting []"
+sync-mutex,Parallel,shared counter / completed increments,2/2
+sync-mutex,Parallel,synchronization waits,1
+sync-mutex,Parallel,tasks complete,2/2
+sync-mutex,Parallel,throughput (tasks/ms),1.000
+sync-mutex,Parallel,useful core time (ms),2.000
+sync-mutex,Parallel,logged events (all managers),19
+sync-deadlock,Parallel,core 0 useful utilization (%),100.000
+sync-deadlock,Parallel,core 1 useful utilization (%),100.000
+sync-deadlock,Parallel,core overhead (ms),0.000
+sync-deadlock,Parallel,creation latency (summed task-ms),0.000
+sync-deadlock,Parallel,deadlock,Left waits for mutex/B held by Right ; Right waits for mutex/A held by Left
+sync-deadlock,Parallel,dependency transfers (summed task-ms),0.000
+sync-deadlock,Parallel,elapsed (ms),1
+sync-deadlock,Parallel,idle core time (ms),0.000
+sync-deadlock,Parallel,"load imbalance, max-minus-min useful time (ms)",0
+sync-deadlock,Parallel,mutex/A,"owners [Left], waiting [Right]"
+sync-deadlock,Parallel,mutex/B,"owners [Right], waiting [Left]"
+sync-deadlock,Parallel,shared counter / completed increments,0/0
+sync-deadlock,Parallel,synchronization waits,2
+sync-deadlock,Parallel,tasks complete,0/2
+sync-deadlock,Parallel,throughput (tasks/ms),0.000
+sync-deadlock,Parallel,useful core time (ms),2.000
+sync-deadlock,Parallel,logged events (all managers),12
+load-0,Process,average population,completed processes only
+load-0,Process,average ready queue (count),0.0036
+load-0,Process,average response (ms),0.0500
+load-0,Process,average turnaround (ms),18.7500
+load-0,Process,average waiting (ms),0.0500
+load-0,Process,completed (count),2
+load-0,Process,context-switch overhead (ms),0
+load-0,Process,dispatches (count),14
+load-0,Process,elapsed time (ms),27.8
+load-0,Process,idle time (ms),20.3
+load-0,Process,maximum ready queue (count),2
+load-0,Process,preemptions (count),0
+load-0,Process,processes (count),2
+load-0,Process,ready queue (count),0
+load-0,Process,throughput (processes/ms),0.0719
+load-0,Process,time unit,1 tick = 0.1 ms
+load-0,Process,useful CPU time (ms),7.5
+load-0,Process,useful CPU utilization (%),26.9784
+load-0,Memory,active requests (count),0
+load-0,Memory,average access time (ms),5.1000
+load-0,Memory,average queue wait (ms),0.0000
+load-0,Memory,average service time (ms),5.1000
+load-0,Memory,completed service cost (ms),15.3
+load-0,Memory,evictions (count),0
+load-0,Memory,fault rate (%),100.0000
+load-0,Memory,faults (count),3
+load-0,Memory,frames (count),3
+load-0,Memory,frames reclaimed (count),3
+load-0,Memory,hit rate (%),0.0000
+load-0,Memory,hits (count),0
+load-0,Memory,last completion (ms),20.7
+load-0,Memory,loaded trace references (count),0
+load-0,Memory,metric population,completed references only; access time includes queue wait
+load-0,Memory,mode,process
+load-0,Memory,page identity,private page number per owner
+load-0,Memory,page size (bytes),256
+load-0,Memory,queued requests (count),0
+load-0,Memory,references (count),3
+load-0,Memory,submitted references (count),3
+load-0,Memory,time unit,1 tick = 0.1 ms
+load-0,File,active requests (count),0
+load-0,File,append average latency (ms),0.0000
+load-0,File,append failed (count),0
+load-0,File,append operations (count),0
+load-0,File,append successful (count),0
+load-0,File,average request latency (ms),1.0000
+load-0,File,bytes read,5
+load-0,File,bytes written,5
+load-0,File,cat average latency (ms),1.0000
+load-0,File,cat failed (count),0
+load-0,File,cat operations (count),1
+load-0,File,cat successful (count),1
+load-0,File,chmod average latency (ms),0.0000
+load-0,File,chmod failed (count),0
+load-0,File,chmod operations (count),0
+load-0,File,chmod successful (count),0
+load-0,File,commands loaded (count),0
+load-0,File,completed operations (count),6
+load-0,File,directories created (count),1
+load-0,File,directories deleted (count),0
+load-0,File,directories including root (count),2
+load-0,File,failed operations (count),1
+load-0,File,files (count),2
+load-0,File,files created (count),2
+load-0,File,files deleted (count),0
+load-0,File,ls average latency (ms),0.0000
+load-0,File,ls failed (count),0
+load-0,File,ls operations (count),0
+load-0,File,ls successful (count),0
+load-0,File,mkdir average latency (ms),1.0000
+load-0,File,mkdir failed (count),0
+load-0,File,mkdir operations (count),1
+load-0,File,mkdir successful (count),1
+load-0,File,mkfile average latency (ms),1.0000
+load-0,File,mkfile failed (count),0
+load-0,File,mkfile operations (count),2
+load-0,File,mkfile successful (count),2
+load-0,File,permission model,owner/other; group bits stored but not used; root bypass
+load-0,File,queued requests (count),0
+load-0,File,rm average latency (ms),0.0000
+load-0,File,rm failed (count),0
+load-0,File,rm operations (count),0
+load-0,File,rm successful (count),0
+load-0,File,rmdir average latency (ms),0.0000
+load-0,File,rmdir failed (count),0
+load-0,File,rmdir operations (count),0
+load-0,File,rmdir successful (count),0
+load-0,File,storage used (bytes),5
+load-0,File,successful operations (count),5
+load-0,File,total service time (ms),6
+load-0,File,write average latency (ms),1.0000
+load-0,File,write failed (count),1
+load-0,File,write operations (count),2
+load-0,File,write successful (count),1
+load-0,Security,HIGH,2
+load-0,Security,INFO,14
+load-0,Security,WARNING,2
+load-0,Security,alerts,2
+load-0,Security,allowed operations,13
+load-0,Security,denied operations,2
+load-0,Security,failed logins,0
+load-0,Security,policy changes,0
+load-0,Security,successful logins,1
+load-0,Device,canceled (count),0
+load-0,Device,completed (count),2
+load-0,Device,disk travel (cylinders),5
+load-0,Device,failed (count),0
+load-0,Network,A bytes sent / received,600 / 0
+load-0,Network,A sent / received,3 / 0
+load-0,Network,B bytes sent / received,0 / 0
+load-0,Network,B sent / received,0 / 0
+load-0,Network,C bytes sent / received,0 / 200
+load-0,Network,C sent / received,0 / 2
+load-0,Network,D bytes sent / received,0 / 0
+load-0,Network,D sent / received,0 / 0
+load-0,Network,delivered (packets),2
+load-0,Network,delivery (%),66.667
+load-0,Network,drop (%),33.333
+load-0,Network,dropped (packets),1
+load-0,Network,mean delay jitter (ms),0.000
+load-0,Network,mean delivery delay (ms),1.100
+load-0,Network,queued (packets),0
+load-0,Network,sent (packets),3
+load-0,Network,throughput (bytes/ms),7.194
+load-0,Parallel,core 0 useful utilization (%),9.346
+load-0,Parallel,core 1 useful utilization (%),14.019
+load-0,Parallel,core overhead (ms),0.000
+load-0,Parallel,creation latency (summed task-ms),0.000
+load-0,Parallel,deadlock,none
+load-0,Parallel,dependency transfers (summed task-ms),0.000
+load-0,Parallel,elapsed (ms),10.7
+load-0,Parallel,idle core time (ms),18.900
+load-0,Parallel,"load imbalance, max-minus-min useful time (ms)",0.5
+load-0,Parallel,sem/slots,"owners [], waiting []"
+load-0,Parallel,shared counter / completed increments,0/0
+load-0,Parallel,synchronization waits,1
+load-0,Parallel,tasks complete,3/3
+load-0,Parallel,throughput (tasks/ms),0.280
+load-0,Parallel,useful core time (ms),2.500
+replay-1,System,elapsed ms,27.8
+replay-1,System,ordered log matches first run,true
+replay-2,System,elapsed ms,27.8
+replay-2,System,ordered log matches first run,true
+replay-3,System,elapsed ms,27.8
+replay-3,System,ordered log matches first run,true
+load-4,Process,average population,completed processes only
+load-4,Process,average ready queue (count),0.0518
+load-4,Process,average response (ms),0.5500
+load-4,Process,average turnaround (ms),43.8667
+load-4,Process,average waiting (ms),0.5500
+load-4,Process,completed (count),6
+load-4,Process,context-switch overhead (ms),0
+load-4,Process,dispatches (count),34
+load-4,Process,elapsed time (ms),63.7
+load-4,Process,idle time (ms),48.2
+load-4,Process,maximum ready queue (count),6
+load-4,Process,preemptions (count),0
+load-4,Process,processes (count),6
+load-4,Process,ready queue (count),0
+load-4,Process,throughput (processes/ms),0.0942
+load-4,Process,time unit,1 tick = 0.1 ms
+load-4,Process,useful CPU time (ms),15.5
+load-4,Process,useful CPU utilization (%),24.3328
+load-4,Memory,active requests (count),0
+load-4,Memory,average access time (ms),20.1273
+load-4,Memory,average queue wait (ms),15.0273
+load-4,Memory,average service time (ms),5.1000
+load-4,Memory,completed service cost (ms),56.1
+load-4,Memory,evictions (count),4
+load-4,Memory,fault rate (%),100.0000
+load-4,Memory,faults (count),11
+load-4,Memory,frames (count),3
+load-4,Memory,frames reclaimed (count),7
+load-4,Memory,hit rate (%),0.0000
+load-4,Memory,hits (count),0
+load-4,Memory,last completion (ms),56.6
+load-4,Memory,loaded trace references (count),0
+load-4,Memory,metric population,completed references only; access time includes queue wait
+load-4,Memory,mode,process
+load-4,Memory,page identity,private page number per owner
+load-4,Memory,page size (bytes),256
+load-4,Memory,queued requests (count),0
+load-4,Memory,references (count),11
+load-4,Memory,submitted references (count),11
+load-4,Memory,time unit,1 tick = 0.1 ms
+load-4,File,active requests (count),0
+load-4,File,append average latency (ms),0.0000
+load-4,File,append failed (count),0
+load-4,File,append operations (count),0
+load-4,File,append successful (count),0
+load-4,File,average request latency (ms),1.0000
+load-4,File,bytes read,5
+load-4,File,bytes written,5
+load-4,File,cat average latency (ms),1.0000
+load-4,File,cat failed (count),0
+load-4,File,cat operations (count),1
+load-4,File,cat successful (count),1
+load-4,File,chmod average latency (ms),0.0000
+load-4,File,chmod failed (count),0
+load-4,File,chmod operations (count),0
+load-4,File,chmod successful (count),0
+load-4,File,commands loaded (count),0
+load-4,File,completed operations (count),6
+load-4,File,directories created (count),1
+load-4,File,directories deleted (count),0
+load-4,File,directories including root (count),2
+load-4,File,failed operations (count),1
+load-4,File,files (count),2
+load-4,File,files created (count),2
+load-4,File,files deleted (count),0
+load-4,File,ls average latency (ms),0.0000
+load-4,File,ls failed (count),0
+load-4,File,ls operations (count),0
+load-4,File,ls successful (count),0
+load-4,File,mkdir average latency (ms),1.0000
+load-4,File,mkdir failed (count),0
+load-4,File,mkdir operations (count),1
+load-4,File,mkdir successful (count),1
+load-4,File,mkfile average latency (ms),1.0000
+load-4,File,mkfile failed (count),0
+load-4,File,mkfile operations (count),2
+load-4,File,mkfile successful (count),2
+load-4,File,permission model,owner/other; group bits stored but not used; root bypass
+load-4,File,queued requests (count),0
+load-4,File,rm average latency (ms),0.0000
+load-4,File,rm failed (count),0
+load-4,File,rm operations (count),0
+load-4,File,rm successful (count),0
+load-4,File,rmdir average latency (ms),0.0000
+load-4,File,rmdir failed (count),0
+load-4,File,rmdir operations (count),0
+load-4,File,rmdir successful (count),0
+load-4,File,storage used (bytes),5
+load-4,File,successful operations (count),5
+load-4,File,total service time (ms),6
+load-4,File,write average latency (ms),1.0000
+load-4,File,write failed (count),1
+load-4,File,write operations (count),2
+load-4,File,write successful (count),1
+load-4,Security,HIGH,2
+load-4,Security,INFO,30
+load-4,Security,WARNING,2
+load-4,Security,alerts,2
+load-4,Security,allowed operations,29
+load-4,Security,denied operations,2
+load-4,Security,failed logins,0
+load-4,Security,policy changes,0
+load-4,Security,successful logins,1
+load-4,Device,canceled (count),0
+load-4,Device,completed (count),6
+load-4,Device,disk travel (cylinders),5
+load-4,Device,failed (count),0
+load-4,Network,A bytes sent / received,1000 / 0
+load-4,Network,A sent / received,7 / 0
+load-4,Network,B bytes sent / received,0 / 0
+load-4,Network,B sent / received,0 / 0
+load-4,Network,C bytes sent / received,0 / 600
+load-4,Network,C sent / received,0 / 6
+load-4,Network,D bytes sent / received,0 / 0
+load-4,Network,D sent / received,0 / 0
+load-4,Network,delivered (packets),6
+load-4,Network,delivery (%),85.714
+load-4,Network,drop (%),14.286
+load-4,Network,dropped (packets),1
+load-4,Network,mean delay jitter (ms),0.000
+load-4,Network,mean delivery delay (ms),1.100
+load-4,Network,queued (packets),0
+load-4,Network,sent (packets),7
+load-4,Network,throughput (bytes/ms),9.419
+load-4,Parallel,core 0 useful utilization (%),3.817
+load-4,Parallel,core 1 useful utilization (%),5.725
+load-4,Parallel,core overhead (ms),0.000
+load-4,Parallel,creation latency (summed task-ms),0.000
+load-4,Parallel,deadlock,none
+load-4,Parallel,dependency transfers (summed task-ms),0.000
+load-4,Parallel,elapsed (ms),26.2
+load-4,Parallel,idle core time (ms),49.900
+load-4,Parallel,"load imbalance, max-minus-min useful time (ms)",0.5
+load-4,Parallel,sem/slots,"owners [], waiting []"
+load-4,Parallel,shared counter / completed increments,0/0
+load-4,Parallel,synchronization waits,1
+load-4,Parallel,tasks complete,3/3
+load-4,Parallel,throughput (tasks/ms),0.115
+load-4,Parallel,useful core time (ms),2.500
+stress-process,Process,average population,completed processes only
+stress-process,Process,average ready queue (count),49.5000
+stress-process,Process,average response (ms),49.5000
+stress-process,Process,average turnaround (ms),50.5000
+stress-process,Process,average waiting (ms),49.5000
+stress-process,Process,completed (count),100
+stress-process,Process,context-switch overhead (ms),0
+stress-process,Process,dispatches (count),100
+stress-process,Process,elapsed time (ms),100
+stress-process,Process,idle time (ms),0
+stress-process,Process,maximum ready queue (count),100
+stress-process,Process,preemptions (count),0
+stress-process,Process,processes (count),100
+stress-process,Process,ready queue (count),0
+stress-process,Process,throughput (processes/ms),1.0000
+stress-process,Process,time unit,1 tick = 0.1 ms
+stress-process,Process,useful CPU time (ms),100
+stress-process,Process,useful CPU utilization (%),100.0000
+stress-process,Process,logged events (all managers),300
+stress-process,Dashboard,offscreen CPU Gantt intervals painted,100
+stress-files,File,active requests (count),0
+stress-files,File,append average latency (ms),0.0000
+stress-files,File,append failed (count),0
+stress-files,File,append operations (count),0
+stress-files,File,append successful (count),0
+stress-files,File,average request latency (ms),125.5000
+stress-files,File,bytes read,0
+stress-files,File,bytes written,0
+stress-files,File,cat average latency (ms),0.0000
+stress-files,File,cat failed (count),0
+stress-files,File,cat operations (count),0
+stress-files,File,cat successful (count),0
+stress-files,File,chmod average latency (ms),0.0000
+stress-files,File,chmod failed (count),0
+stress-files,File,chmod operations (count),0
+stress-files,File,chmod successful (count),0
+stress-files,File,commands loaded (count),250
+stress-files,File,completed operations (count),250
+stress-files,File,directories created (count),0
+stress-files,File,directories deleted (count),0
+stress-files,File,directories including root (count),1
+stress-files,File,failed operations (count),0
+stress-files,File,files (count),250
+stress-files,File,files created (count),250
+stress-files,File,files deleted (count),0
+stress-files,File,ls average latency (ms),0.0000
+stress-files,File,ls failed (count),0
+stress-files,File,ls operations (count),0
+stress-files,File,ls successful (count),0
+stress-files,File,mkdir average latency (ms),0.0000
+stress-files,File,mkdir failed (count),0
+stress-files,File,mkdir operations (count),0
+stress-files,File,mkdir successful (count),0
+stress-files,File,mkfile average latency (ms),125.5000
+stress-files,File,mkfile failed (count),0
+stress-files,File,mkfile operations (count),250
+stress-files,File,mkfile successful (count),250
+stress-files,File,permission model,owner/other; group bits stored but not used; root bypass
+stress-files,File,queued requests (count),0
+stress-files,File,rm average latency (ms),0.0000
+stress-files,File,rm failed (count),0
+stress-files,File,rm operations (count),0
+stress-files,File,rm successful (count),0
+stress-files,File,rmdir average latency (ms),0.0000
+stress-files,File,rmdir failed (count),0
+stress-files,File,rmdir operations (count),0
+stress-files,File,rmdir successful (count),0
+stress-files,File,storage used (bytes),0
+stress-files,File,successful operations (count),250
+stress-files,File,total service time (ms),250
+stress-files,File,write average latency (ms),0.0000
+stress-files,File,write failed (count),0
+stress-files,File,write operations (count),0
+stress-files,File,write successful (count),0
+stress-files,File,logged events (all managers),500
+stress-device,Device,canceled (count),0
+stress-device,Device,completed (count),250
+stress-device,Device,disk travel (cylinders),0
+stress-device,Device,failed (count),0
+stress-device,Device,logged events (all managers),750
+stress-network,Network,A bytes sent / received,2500 / 0
+stress-network,Network,A sent / received,250 / 0
+stress-network,Network,B bytes sent / received,0 / 2500
+stress-network,Network,B sent / received,0 / 250
+stress-network,Network,C bytes sent / received,0 / 0
+stress-network,Network,C sent / received,0 / 0
+stress-network,Network,delivered (packets),250
+stress-network,Network,delivery (%),100.000
+stress-network,Network,drop (%),0.000
+stress-network,Network,dropped (packets),0
+stress-network,Network,mean delay jitter (ms),0.000
+stress-network,Network,mean delivery delay (ms),0.200
+stress-network,Network,queued (packets),0
+stress-network,Network,sent (packets),250
+stress-network,Network,throughput (bytes/ms),10.032
+stress-network,Network,logged events (all managers),1250

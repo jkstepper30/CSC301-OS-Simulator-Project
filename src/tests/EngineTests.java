@@ -61,6 +61,10 @@ public class EngineTests {
       r.add(new TestResult(G, "sequence numbers in order", "1,2", log.getAll().get(0).getSequence() + "," + log.getAll().get(1).getSequence()));
       r.add(new TestResult(G, "filter by manager", "1", "" + log.filter("Memory", "").size()));
       r.add(new TestResult(G, "filter by text", "1", "" + log.filter("All", "p1").size()));
+      log.add(new SimEvent(72, "Security", "AUTHZ", "guest", "file.write", "-", "WARNING", "DENY", 0, "/docs/x", "SCN-1"));
+      r.add(new TestResult(G, "search finds event time, outcome and severity", "1/1/1",
+            log.filter("Security", "7.2").size() + "/" + log.filter("Security", "deny").size() + "/"
+            + log.filter("Security", "warning").size()));
 
       // a bad setting is rejected and nothing changes
       ProcessManager pm = new ProcessManager(new EventLog(), new SimClock());

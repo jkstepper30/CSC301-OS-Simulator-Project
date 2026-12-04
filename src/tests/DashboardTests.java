@@ -9,6 +9,7 @@ package tests;
 import dashboard.GanttPanel;
 import dashboard.MetricComparisonPanel;
 import dashboard.RunExports;
+import dashboard.ScenarioBuilderPanel;
 import dashboard.StateTimelinePanel;
 import engine.SimTime;
 import engine.SimulationController;
@@ -17,6 +18,7 @@ import model.SimProcess;
 import tests.TestRunner.TestResult;
 import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
+import javax.swing.table.DefaultTableModel;
 import java.awt.Graphics2D;
 import java.awt.image.BufferedImage;
 import java.nio.charset.StandardCharsets;
@@ -32,6 +34,16 @@ public class DashboardTests {
    public static ArrayList<TestResult> runAll(){
       ArrayList<TestResult> results = new ArrayList<TestResult>();
       try {
+         DefaultTableModel editorRows = new DefaultTableModel(new String[]{"pid"}, 0);
+         editorRows.addRow(new String[]{ScenarioBuilderPanel.suggestProcessId(editorRows)});
+         editorRows.addRow(new String[]{ScenarioBuilderPanel.suggestProcessId(editorRows)});
+         editorRows.removeRow(0);
+         results.add(new TestResult(GROUP, "Add after removing a row skips the surviving PID", "P3",
+            ScenarioBuilderPanel.suggestProcessId(editorRows)));
+         editorRows.setValueAt(" P2 ", 0, 0);
+         results.add(new TestResult(GROUP, "Suggested PID honors a user-edited ID with surrounding spaces", "P3",
+            ScenarioBuilderPanel.suggestProcessId(editorRows)));
+
          final SimulationController controller = new SimulationController();
          final ProcessManager manager = new ProcessManager(controller.getLog(), controller.getClock());
          controller.addManager(manager);
@@ -69,12 +81,19 @@ public class DashboardTests {
          Path folder = Files.createTempDirectory("os-simulator-dashboard-");
          RunExports.writeRun(manager, controller, folder.toString());
          results.add(new TestResult(GROUP, "Export preserves live state, time and events", "true", "" + before.equals(fingerprint(manager, controller))));
-         String[] names = {"configuration.csv", "processes.csv", "process_results.csv", "states.csv", "gantt.csv", "metrics.csv", "events.csv"};
+         String[] names = {"configuration.csv", "processes.csv", "process_results.csv", "states.csv", "gantt.csv", "metrics.csv", "events.csv", "summary.txt", "cpu_gantt.png"};
          int complete = 0;
          for(int i = 0; i < names.length; i++){
             if(Files.size(folder.resolve(names[i])) > 0) complete++;
          }
-         results.add(new TestResult(GROUP, "Run bundle has all reproducibility files", "7", "" + complete));
+         results.add(new TestResult(GROUP, "Run bundle has all reproducibility files", "" + names.length, "" + complete));
+         String summary = Files.readString(folder.resolve("summary.txt"));
+         results.add(new TestResult(GROUP, "Text summary identifies run, seed and actual elapsed time", "true",
+            "" + (summary.contains(controller.getScenarioName()) && summary.contains("Seed: 42")
+            && summary.contains("Simulated time (ms): " + SimTime.format(controller.getClock().getTime())))));
+         BufferedImage chart = javax.imageio.ImageIO.read(folder.resolve("cpu_gantt.png").toFile());
+         results.add(new TestResult(GROUP, "Exported Gantt is a readable 1200 by 155 image", "1200x155",
+            chart.getWidth() + "x" + chart.getHeight()));
 
          SimulationController replayController = new SimulationController();
          ProcessManager replay = new ProcessManager(replayController.getLog(), replayController.getClock());

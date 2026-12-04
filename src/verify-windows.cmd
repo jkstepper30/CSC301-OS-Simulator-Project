@@ -1,6 +1,7 @@
 @echo off
 setlocal
 cd /d "%~dp0"
+if not exist sim.bat if exist "..\sim.bat" cd ..
 if not exist sim.bat (
   echo Put this file in the simulator folder beside sim.bat.
   pause

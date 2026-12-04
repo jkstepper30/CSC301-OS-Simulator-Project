@@ -30,6 +30,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
+import java.util.HashSet;
 
 public class ScenarioBuilderPanel extends JPanel {
    Dashboard dash;
@@ -86,7 +87,10 @@ public class ScenarioBuilderPanel extends JPanel {
       JButton button = new JButton(title);
       button.addActionListener(new ActionListener(){
          public void actionPerformed(ActionEvent event){
-            if(action.equals("add")) processModel.addRow(new String[]{"P" + (processModel.getRowCount() + 1), "0", "1", "1", "0", "0", "student"});
+            if(action.equals("add")){
+               if(processTable.isEditing() && !processTable.getCellEditor().stopCellEditing()) return;
+               processModel.addRow(new String[]{suggestProcessId(processModel), "0", "1", "1", "0", "0", "student"});
+            }
             if(action.equals("remove")) removeRow();
             if(action.equals("example")) sixProcesses();
             if(action.equals("copy")) copyInput(dash.getProcessManager());
@@ -98,10 +102,23 @@ public class ScenarioBuilderPanel extends JPanel {
       return button;
    }
 
+   public static String suggestProcessId(DefaultTableModel rows){
+      HashSet<String> used = new HashSet<String>();
+      for(int i = 0; i < rows.getRowCount(); i++){
+         Object pid = rows.getValueAt(i, 0);
+         if(pid != null) used.add(pid.toString().trim());
+      }
+      // A deleted row or a hand-edited PID can leave the next number in use.
+      int number = rows.getRowCount() + 1;
+      while(used.contains("P" + number)) number++;
+      return "P" + number;
+   }
+
    private void scenarioDialog(boolean saving){
       if(!dash.prepareEdit()) return;
       JFileChooser chooser = new JFileChooser(new File("data/scenarios"));
-      chooser.setFileFilter(new FileNameExtensionFilter("OS Simulator scenario (.scenario)", "scenario"));
+      if(saving) chooser.setFileFilter(new FileNameExtensionFilter("OS Simulator scenario (.scenario)", "scenario"));
+      else chooser.setFileFilter(new FileNameExtensionFilter("OS Simulator scenario (.scenario, .json)", "scenario", "json"));
       try {
          if(saving){
             if(!dash.applyRunSettings() || chooser.showSaveDialog(this) != JFileChooser.APPROVE_OPTION) return;

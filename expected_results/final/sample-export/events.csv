@@ -1,0 +1,146 @@
+sequence,timestamp_ms,manager,eventType,entityId,action,previousState,newState,outcome,cost_ms,message,correlationId
+1,0,Security,LOGIN,student,login,-,INFO,OK,0,session,SCN-M4 shared requests-seed-42
+2,0,Process,STATE,P1,ARRIVAL,NEW,READY,OK,0,ARRIVAL,SCN-M4 shared requests-seed-42
+3,0,Process,STATE,P2,ARRIVAL,NEW,READY,OK,0,ARRIVAL,SCN-M4 shared requests-seed-42
+4,0,Process,STATE,P1,Dispatch,READY,RUNNING,OK,0,Dispatch,SCN-M4 shared requests-seed-42
+5,0.1,Process,STATE,P1,network request: A D 400 2 4,RUNNING,BLOCKED,OK,0,network request: A D 400 2 4,SCN-M4 shared requests-seed-42
+6,0.1,Security,AUTHORIZATION,student,network.send,-,INFO,ALLOW,0,D,SCN-M4 shared requests-seed-42
+7,0.1,Network,INJECT,PK:0,A,,CREATED,OK,0,P1,SCN-M4 shared requests-seed-42
+8,0.1,Network,QUEUE,PK:0,AB,CREATED,QUEUED,OK,0,P1 at A,SCN-M4 shared requests-seed-42
+9,0.1,Network,TRANSMIT,PK:0,AB,QUEUED,TRANSMITTING,OK,4,P1,SCN-M4 shared requests-seed-42
+10,0.1,Process,STATE,P2,Dispatch,READY,RUNNING,OK,0,Dispatch,SCN-M4 shared requests-seed-42
+11,0.5,Process,STATE,P2,memory request: 0x0000,RUNNING,BLOCKED,OK,0,memory request: 0x0000,SCN-M4 shared requests-seed-42
+12,0.5,Security,AUTHORIZATION,guest,memory.access,-,INFO,ALLOW,0,P2/0,SCN-M4 shared requests-seed-42
+13,0.5,Memory,REQUEST,P2,memory request,BLOCKED,QUEUED,PENDING,0,Page 0 queued for serialized memory service,SCN-M4 shared requests-seed-42
+14,0.5,Memory,REFERENCE,P2,start memory service,QUEUED,FAULT,PENDING,5.1,"Page 0, frame 0",SCN-M4 shared requests-seed-42
+15,1,Device,STATE,printer0,error,AVAILABLE,ERROR,OK,0,Device control,SCN-M4 shared requests-seed-42
+16,1.5,Network,LINK,AB,state,UP,DOWN,OK,0,Simulated link DOWN,SCN-M4 shared requests-seed-42
+17,1.5,Network,DROPPED,PK:0,A,TRANSMITTING,DROPPED,LINK_DOWN,0,P1 A,SCN-M4 shared requests-seed-42
+18,1.5,Process,STATE,P1,network service complete,BLOCKED,READY,OK,0,network service complete,SCN-M4 shared requests-seed-42
+19,1.5,Process,STATE,P1,Dispatch,READY,RUNNING,OK,0,Dispatch,SCN-M4 shared requests-seed-42
+20,1.7,Process,STATE,P1,file request: mkdir /docs,RUNNING,BLOCKED,OK,0,file request: mkdir /docs,SCN-M4 shared requests-seed-42
+21,1.7,File,FILE_REQUEST,P1,mkdir,-,QUEUED,PENDING,0,student: mkdir /docs,SCN-M4 shared requests-seed-42
+22,2,Device,STATE,printer0,recover,ERROR,AVAILABLE,OK,0,Device control,SCN-M4 shared requests-seed-42
+23,2.7,Security,AUTHORIZATION,student,file.write,-,INFO,ALLOW,0,/docs,SCN-M4 shared requests-seed-42
+24,2.7,File,FILE_COMPLETE,P1,mkdir,BUSY,COMPLETE,OK,1,student /docs: created,SCN-M4 shared requests-seed-42
+25,2.7,Process,STATE,P1,file service complete,BLOCKED,READY,OK,0,file service complete,SCN-M4 shared requests-seed-42
+26,2.7,Process,STATE,P1,Dispatch,READY,RUNNING,OK,0,Dispatch,SCN-M4 shared requests-seed-42
+27,3,Process,STATE,P1,file request: mkfile /docs/notes.txt,RUNNING,BLOCKED,OK,0,file request: mkfile /docs/notes.txt,SCN-M4 shared requests-seed-42
+28,3,File,FILE_REQUEST,P1,mkfile,-,QUEUED,PENDING,0,student: mkfile /docs/notes.txt,SCN-M4 shared requests-seed-42
+29,3.6,Device,STATE,keyboard0,offline,AVAILABLE,OFFLINE,OK,0,Device control,SCN-M4 shared requests-seed-42
+30,4,Security,AUTHORIZATION,student,file.write,-,INFO,ALLOW,0,/docs/notes.txt,SCN-M4 shared requests-seed-42
+31,4,File,FILE_COMPLETE,P1,mkfile,BUSY,COMPLETE,OK,1,student /docs/notes.txt: created,SCN-M4 shared requests-seed-42
+32,4,Process,STATE,P1,file service complete,BLOCKED,READY,OK,0,file service complete,SCN-M4 shared requests-seed-42
+33,4,Device,STATE,keyboard0,recover,OFFLINE,AVAILABLE,OK,0,Device control,SCN-M4 shared requests-seed-42
+34,4,Process,STATE,P1,Dispatch,READY,RUNNING,OK,0,Dispatch,SCN-M4 shared requests-seed-42
+35,4.2,Network,LINK,AC,state,UP,DOWN,OK,0,Simulated link DOWN,SCN-M4 shared requests-seed-42
+36,4.3,Process,STATE,P1,file request: write /docs/notes.txt Hello,RUNNING,BLOCKED,OK,0,file request: write /docs/notes.txt Hello,SCN-M4 shared requests-seed-42
+37,4.3,File,FILE_REQUEST,P1,write,-,QUEUED,PENDING,0,student: write /docs/notes.txt Hello,SCN-M4 shared requests-seed-42
+38,4.5,Network,LINK,AB,state,DOWN,UP,OK,0,Simulated link UP,SCN-M4 shared requests-seed-42
+39,4.6,Network,LINK,AC,state,DOWN,UP,OK,0,Simulated link UP,SCN-M4 shared requests-seed-42
+40,5.3,Security,AUTHORIZATION,student,file.write,-,INFO,ALLOW,0,/docs/notes.txt,SCN-M4 shared requests-seed-42
+41,5.3,File,FILE_COMPLETE,P1,write,BUSY,COMPLETE,OK,1,student /docs/notes.txt: wrote 5 bytes,SCN-M4 shared requests-seed-42
+42,5.3,Process,STATE,P1,file service complete,BLOCKED,READY,OK,0,file service complete,SCN-M4 shared requests-seed-42
+43,5.3,Process,STATE,P1,Dispatch,READY,RUNNING,OK,0,Dispatch,SCN-M4 shared requests-seed-42
+44,5.6,Memory,MEMORY_COMPLETE,P2,finish memory service,SERVICING,COMPLETE,FAULT,5.1,Page 0 in frame 0,SCN-M4 shared requests-seed-42
+45,5.6,Process,STATE,P2,memory service complete,BLOCKED,READY,OK,0,memory service complete,SCN-M4 shared requests-seed-42
+46,5.6,Process,STATE,P1,memory request: 0x0000,RUNNING,BLOCKED,OK,0,memory request: 0x0000,SCN-M4 shared requests-seed-42
+47,5.6,Security,AUTHORIZATION,student,memory.access,-,INFO,ALLOW,0,P1/0,SCN-M4 shared requests-seed-42
+48,5.6,Memory,REQUEST,P1,memory request,BLOCKED,QUEUED,PENDING,0,Page 0 queued for serialized memory service,SCN-M4 shared requests-seed-42
+49,5.6,Process,STATE,P2,Dispatch,READY,RUNNING,OK,0,Dispatch,SCN-M4 shared requests-seed-42
+50,5.6,Memory,REFERENCE,P1,start memory service,QUEUED,FAULT,PENDING,5.1,"Page 0, frame 1",SCN-M4 shared requests-seed-42
+51,6.2,Process,STATE,P2,file request: write /docs/notes.txt intrude,RUNNING,BLOCKED,OK,0,file request: write /docs/notes.txt intrude,SCN-M4 shared requests-seed-42
+52,6.2,File,FILE_REQUEST,P2,write,-,QUEUED,PENDING,0,guest: write /docs/notes.txt intrude,SCN-M4 shared requests-seed-42
+53,7.2,Security,AUTHORIZATION,guest,file.write,-,WARNING,DENY,0,/docs/notes.txt,SCN-M4 shared requests-seed-42
+54,7.2,Security,ALERT,guest,forbidden file.write,-,HIGH,ALERT,0,/docs/notes.txt,SCN-M4 shared requests-seed-42
+55,7.2,File,FILE_COMPLETE,P2,write,BUSY,COMPLETE,ERROR,1,guest /docs/notes.txt: permission denied: file write,SCN-M4 shared requests-seed-42
+56,7.2,Process,STATE,P2,file service complete,BLOCKED,READY,OK,0,file service complete,SCN-M4 shared requests-seed-42
+57,7.2,Process,STATE,P2,Dispatch,READY,RUNNING,OK,0,Dispatch,SCN-M4 shared requests-seed-42
+58,7.7,Process,STATE,P2,device request: disk0 1.0 60,RUNNING,BLOCKED,OK,0,device request: disk0 1.0 60,SCN-M4 shared requests-seed-42
+59,7.7,Security,AUTHORIZATION,guest,device.use,-,WARNING,DENY,0,disk0,SCN-M4 shared requests-seed-42
+60,7.7,Security,ALERT,guest,forbidden device.use,-,HIGH,ALERT,0,disk0,SCN-M4 shared requests-seed-42
+61,7.7,Process,STATE,P2,device service complete,BLOCKED,READY,OK,0,device service complete,SCN-M4 shared requests-seed-42
+62,7.7,Process,STATE,P2,Dispatch,READY,RUNNING,OK,0,Dispatch,SCN-M4 shared requests-seed-42
+63,9.7,Process,STATE,P2,CPU work complete,RUNNING,TERMINATED,OK,0,CPU work complete,SCN-M4 shared requests-seed-42
+64,9.7,Memory,FRAME_RECLAIM,P2,release private frames,MAPPED,FREE,OK,0,1 frames released,SCN-M4 shared requests-seed-42
+65,10.7,Memory,MEMORY_COMPLETE,P1,finish memory service,SERVICING,COMPLETE,FAULT,5.1,Page 0 in frame 1,SCN-M4 shared requests-seed-42
+66,10.7,Process,STATE,P1,memory service complete,BLOCKED,READY,OK,0,memory service complete,SCN-M4 shared requests-seed-42
+67,10.7,Process,STATE,P1,Dispatch,READY,RUNNING,OK,0,Dispatch,SCN-M4 shared requests-seed-42
+68,11,Process,STATE,P1,device request: disk0 1.0 55,RUNNING,BLOCKED,OK,0,device request: disk0 1.0 55,SCN-M4 shared requests-seed-42
+69,11,Security,AUTHORIZATION,student,device.use,-,INFO,ALLOW,0,disk0,SCN-M4 shared requests-seed-42
+70,11,Device,REQUEST,IO:0,disk0,NEW,QUEUED,OK,0,P1,SCN-M4 shared requests-seed-42
+71,11,Device,START,IO:0,disk0,QUEUED,ACTIVE,OK,1.5,P1,SCN-M4 shared requests-seed-42
+72,12.5,Device,INTERRUPT,IO:0,disk0,ACTIVE,COMPLETED,COMPLETED,0,P1 interrupt,SCN-M4 shared requests-seed-42
+73,12.5,Process,STATE,P1,device service complete,BLOCKED,READY,OK,0,device service complete,SCN-M4 shared requests-seed-42
+74,12.5,Process,STATE,P1,Dispatch,READY,RUNNING,OK,0,Dispatch,SCN-M4 shared requests-seed-42
+75,13,Process,STATE,P1,network request: A C 100 2 4,RUNNING,BLOCKED,OK,0,network request: A C 100 2 4,SCN-M4 shared requests-seed-42
+76,13,Security,AUTHORIZATION,student,network.send,-,INFO,ALLOW,0,C,SCN-M4 shared requests-seed-42
+77,13,Network,INJECT,PK:1,A,,CREATED,OK,0,P1,SCN-M4 shared requests-seed-42
+78,13,Network,QUEUE,PK:1,AC,CREATED,QUEUED,OK,0,P1 at A,SCN-M4 shared requests-seed-42
+79,13,Network,TRANSMIT,PK:1,AC,QUEUED,TRANSMITTING,OK,1,P1,SCN-M4 shared requests-seed-42
+80,14,Network,SEND,PK:1,AC,TRANSMITTING,PROPAGATING,OK,0.1,P1,SCN-M4 shared requests-seed-42
+81,14.1,Network,DELIVERED,PK:1,C,PROPAGATING,DELIVERED,destination,0,P1 A>C,SCN-M4 shared requests-seed-42
+82,14.1,Process,STATE,P1,network service complete,BLOCKED,READY,OK,0,network service complete,SCN-M4 shared requests-seed-42
+83,14.1,Process,STATE,P1,Dispatch,READY,RUNNING,OK,0,Dispatch,SCN-M4 shared requests-seed-42
+84,14.6,Process,STATE,P1,parallel request: J1,RUNNING,BLOCKED,OK,0,parallel request: J1,SCN-M4 shared requests-seed-42
+85,14.6,Parallel,JOB_START,J1,fork,NEW,PENDING,OK,0,Requested by process P1,SCN-M4 shared requests-seed-42
+86,14.6,Parallel,TASK_CREATE,MapA,CREATE,-,CREATING,OK,0,"job J1, creation latency 0 ms",SCN-M4 shared requests-seed-42
+87,14.6,Parallel,TASK_READY,MapA,READY,-,READY,OK,0,parents satisfied,SCN-M4 shared requests-seed-42
+88,14.6,Parallel,TASK_CREATE,MapB,CREATE,-,CREATING,OK,0,"job J1, creation latency 0 ms",SCN-M4 shared requests-seed-42
+89,14.6,Parallel,TASK_READY,MapB,READY,-,READY,OK,0,parents satisfied,SCN-M4 shared requests-seed-42
+90,14.6,Parallel,TASK_CREATE,Join,CREATE,-,CREATING,OK,0,"job J1, creation latency 0 ms",SCN-M4 shared requests-seed-42
+91,14.6,Parallel,TASK_DISPATCH,MapA,DISPATCH,-,RUNNING,OK,0,core 0,SCN-M4 shared requests-seed-42
+92,14.6,Parallel,TASK_ACQUIRE,MapA,ACQUIRE,-,RUNNING,OK,0,sem/slots,SCN-M4 shared requests-seed-42
+93,14.6,Parallel,TASK_DISPATCH,MapB,DISPATCH,-,RUNNING,OK,0,core 1,SCN-M4 shared requests-seed-42
+94,14.6,Parallel,TASK_WAIT,MapB,WAIT,-,WAITING,OK,0,sem/slots,SCN-M4 shared requests-seed-42
+95,15.6,Parallel,TASK_REQUEST,MapA,REQUEST,-,BLOCKED,OK,0,memory 0,SCN-M4 shared requests-seed-42
+96,15.6,Security,AUTHORIZATION,student,memory.access,-,INFO,ALLOW,0,task:MapA/0,SCN-M4 shared requests-seed-42
+97,15.6,Memory,REQUEST,task:MapA,memory request,BLOCKED,QUEUED,PENDING,0,Page 0 queued for serialized memory service,SCN-M4 shared requests-seed-42
+98,15.6,Memory,REFERENCE,task:MapA,start memory service,QUEUED,FAULT,PENDING,5.1,"Page 0, frame 0",SCN-M4 shared requests-seed-42
+99,20.7,Memory,MEMORY_COMPLETE,task:MapA,finish memory service,SERVICING,COMPLETE,FAULT,5.1,Page 0 in frame 0,SCN-M4 shared requests-seed-42
+100,20.7,Parallel,TASK_READY,MapA,READY,-,READY,OK,0,memory service returned,SCN-M4 shared requests-seed-42
+101,20.7,Parallel,TASK_DISPATCH,MapA,DISPATCH,-,RUNNING,OK,0,core 0,SCN-M4 shared requests-seed-42
+102,20.7,Parallel,TASK_REQUEST,MapA,REQUEST,-,BLOCKED,OK,0,file mkfile /parallel.txt,SCN-M4 shared requests-seed-42
+103,20.7,File,FILE_REQUEST,MapA,mkfile,-,QUEUED,PENDING,0,student: mkfile /parallel.txt,SCN-M4 shared requests-seed-42
+104,21.7,Security,AUTHORIZATION,student,file.write,-,INFO,ALLOW,0,/parallel.txt,SCN-M4 shared requests-seed-42
+105,21.7,File,FILE_COMPLETE,MapA,mkfile,BUSY,COMPLETE,OK,1,student /parallel.txt: created,SCN-M4 shared requests-seed-42
+106,21.7,Parallel,TASK_READY,MapA,READY,-,READY,OK,0,file service returned,SCN-M4 shared requests-seed-42
+107,21.7,Parallel,TASK_DISPATCH,MapA,DISPATCH,-,RUNNING,OK,0,core 0,SCN-M4 shared requests-seed-42
+108,21.7,Parallel,TASK_RELEASE,MapA,RELEASE,-,RUNNING,OK,0,sem/slots,SCN-M4 shared requests-seed-42
+109,21.7,Parallel,TASK_ACQUIRE,MapB,ACQUIRE,-,WAITING,OK,0,sem/slots (FIFO handoff),SCN-M4 shared requests-seed-42
+110,21.7,Parallel,TASK_READY,MapB,READY,-,READY,OK,0,sem/slots released,SCN-M4 shared requests-seed-42
+111,21.7,Memory,FRAME_RECLAIM,task:MapA,release private frames,MAPPED,FREE,OK,0,1 frames released,SCN-M4 shared requests-seed-42
+112,21.7,Parallel,TASK_COMPLETE,MapA,COMPLETE,-,DONE,OK,0,job J1,SCN-M4 shared requests-seed-42
+113,21.7,Parallel,TASK_DISPATCH,MapB,DISPATCH,-,RUNNING,OK,0,core 1,SCN-M4 shared requests-seed-42
+114,22.7,Parallel,TASK_REQUEST,MapB,REQUEST,-,BLOCKED,OK,0,device disk0 1.0 55,SCN-M4 shared requests-seed-42
+115,22.7,Security,AUTHORIZATION,student,device.use,-,INFO,ALLOW,0,disk0,SCN-M4 shared requests-seed-42
+116,22.7,Device,REQUEST,IO:1,disk0,NEW,QUEUED,OK,0,MapB,SCN-M4 shared requests-seed-42
+117,22.7,Device,START,IO:1,disk0,QUEUED,ACTIVE,OK,1,MapB,SCN-M4 shared requests-seed-42
+118,23.7,Device,INTERRUPT,IO:1,disk0,ACTIVE,COMPLETED,COMPLETED,0,MapB interrupt,SCN-M4 shared requests-seed-42
+119,23.7,Parallel,TASK_READY,MapB,READY,-,READY,OK,0,device service returned,SCN-M4 shared requests-seed-42
+120,23.7,Parallel,TASK_DISPATCH,MapB,DISPATCH,-,RUNNING,OK,0,core 0,SCN-M4 shared requests-seed-42
+121,23.7,Parallel,TASK_REQUEST,MapB,REQUEST,-,BLOCKED,OK,0,network A C 100 2 4,SCN-M4 shared requests-seed-42
+122,23.7,Security,AUTHORIZATION,student,network.send,-,INFO,ALLOW,0,C,SCN-M4 shared requests-seed-42
+123,23.7,Network,INJECT,PK:2,A,,CREATED,OK,0,MapB,SCN-M4 shared requests-seed-42
+124,23.7,Network,QUEUE,PK:2,AC,CREATED,QUEUED,OK,0,MapB at A,SCN-M4 shared requests-seed-42
+125,23.7,Network,TRANSMIT,PK:2,AC,QUEUED,TRANSMITTING,OK,1,MapB,SCN-M4 shared requests-seed-42
+126,24.7,Network,SEND,PK:2,AC,TRANSMITTING,PROPAGATING,OK,0.1,MapB,SCN-M4 shared requests-seed-42
+127,24.8,Network,DELIVERED,PK:2,C,PROPAGATING,DELIVERED,destination,0,MapB A>C,SCN-M4 shared requests-seed-42
+128,24.8,Parallel,TASK_READY,MapB,READY,-,READY,OK,0,network service returned,SCN-M4 shared requests-seed-42
+129,24.8,Parallel,TASK_DISPATCH,MapB,DISPATCH,-,RUNNING,OK,0,core 0,SCN-M4 shared requests-seed-42
+130,24.8,Parallel,TASK_RELEASE,MapB,RELEASE,-,RUNNING,OK,0,sem/slots,SCN-M4 shared requests-seed-42
+131,24.8,Parallel,TASK_COMPLETE,MapB,COMPLETE,-,DONE,OK,0,job J1,SCN-M4 shared requests-seed-42
+132,24.8,Parallel,TASK_READY,Join,READY,-,READY,OK,0,parents satisfied,SCN-M4 shared requests-seed-42
+133,24.8,Parallel,TASK_DISPATCH,Join,DISPATCH,-,RUNNING,OK,0,core 1,SCN-M4 shared requests-seed-42
+134,25.3,Parallel,TASK_COMPLETE,Join,COMPLETE,-,DONE,OK,0,job J1,SCN-M4 shared requests-seed-42
+135,25.3,Parallel,JOB_JOIN,J1,join,ACTIVE,DONE,OK,0,Wake process P1,SCN-M4 shared requests-seed-42
+136,25.3,Process,STATE,P1,parallel service complete,BLOCKED,READY,OK,0,parallel service complete,SCN-M4 shared requests-seed-42
+137,25.3,Process,STATE,P1,Dispatch,READY,RUNNING,OK,0,Dispatch,SCN-M4 shared requests-seed-42
+138,25.8,Process,STATE,P1,file request: cat /docs/notes.txt,RUNNING,BLOCKED,OK,0,file request: cat /docs/notes.txt,SCN-M4 shared requests-seed-42
+139,25.8,File,FILE_REQUEST,P1,cat,-,QUEUED,PENDING,0,student: cat /docs/notes.txt,SCN-M4 shared requests-seed-42
+140,26.8,Security,AUTHORIZATION,student,file.read,-,INFO,ALLOW,0,/docs/notes.txt,SCN-M4 shared requests-seed-42
+141,26.8,File,FILE_COMPLETE,P1,cat,BUSY,COMPLETE,OK,1,student /docs/notes.txt: Hello,SCN-M4 shared requests-seed-42
+142,26.8,Process,STATE,P1,file service complete,BLOCKED,READY,OK,0,file service complete,SCN-M4 shared requests-seed-42
+143,26.8,Process,STATE,P1,Dispatch,READY,RUNNING,OK,0,Dispatch,SCN-M4 shared requests-seed-42
+144,27.8,Process,STATE,P1,CPU work complete,RUNNING,TERMINATED,OK,0,CPU work complete,SCN-M4 shared requests-seed-42
+145,27.8,Memory,FRAME_RECLAIM,P1,release private frames,MAPPED,FREE,OK,0,1 frames released,SCN-M4 shared requests-seed-42

@@ -20,6 +20,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 import java.util.HashMap;
+import java.util.Map;
 import java.util.Properties;
 
 public class ScenarioFile {
@@ -132,8 +133,23 @@ public class ScenarioFile {
    public static SimulationController open(Path path) throws IOException {
       if(Files.size(path) > 16000000) throw new IOException("Scenario exceeds 16 MB");
       Properties p = new Properties();
-      try(Reader reader = Files.newBufferedReader(path)){
-         p.load(reader);
+      if(path.getFileName().toString().toLowerCase(java.util.Locale.ROOT).endsWith(".json")){
+         try {
+            Object parsed = new SimpleJson(Files.readString(path)).read();
+            if(!(parsed instanceof Map<?,?>)) throw new IOException("Scenario JSON must contain an object");
+            Map<?,?> fields = (Map<?,?>) parsed;
+            for(Map.Entry<?,?> entry : fields.entrySet()){
+               if(!(entry.getValue() instanceof String))
+                  throw new IOException("Expected scenario field value for " + entry.getKey());
+               p.setProperty((String)entry.getKey(), (String)entry.getValue());
+            }
+         } catch(IllegalArgumentException error){
+            throw new IOException("Invalid scenario JSON: " + error.getMessage(), error);
+         }
+      } else {
+         try(Reader reader = Files.newBufferedReader(path)){
+            p.load(reader);
+         }
       }
       return restore(p);
    }

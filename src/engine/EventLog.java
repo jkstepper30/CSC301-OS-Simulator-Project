@@ -1,8 +1,11 @@
 package engine;
 
-import java.io.PrintWriter;
-import java.io.FileNotFoundException;
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.Locale;
 
 // one shared log that every manager writes to
 public class EventLog {
@@ -31,22 +34,25 @@ public class EventLog {
       nextSequence = 1;
    }
 
-   // manager can be "All", search text is checked against the message and entity id
+   // Search the displayed cells, including times, outcomes and security severity.
    public ArrayList<SimEvent> filter(String manager, String searchText){
       ArrayList<SimEvent> result = new ArrayList<SimEvent>();
-      String search = searchText.toLowerCase().trim();
+      String search = searchText.toLowerCase(Locale.ROOT).trim();
 
       for(int i = 0; i < events.size(); i++){
          SimEvent e = events.get(i);
          boolean managerMatch = manager.equals("All") || e.getManager().equals(manager);
-         boolean textMatch = search.equals("")
-            || e.getMessage().toLowerCase().contains(search)
-            || e.getEntityId().toLowerCase().contains(search)
-            || e.getEventType().toLowerCase().contains(search)
-            || e.getCorrelationId().toLowerCase().contains(search);
-
-         if(managerMatch && textMatch)
+         if(!managerMatch) continue;
+         if(search.isEmpty()){
             result.add(e);
+         } else {
+            for(String cell : e.toRow()){
+               if(cell != null && cell.toLowerCase(Locale.ROOT).contains(search)){
+                  result.add(e);
+                  break;
+               }
+            }
+         }
       }
       return result;
    }
@@ -61,20 +67,23 @@ public class EventLog {
    }
 
    public String toCsv(){
-      String csv = SimEvent.csvHeader() + "\n";
+      StringBuilder csv = new StringBuilder(SimEvent.csvHeader()).append('\n');
       for(int i = 0; i < events.size(); i++){
-         csv += events.get(i).toCsvRow() + "\n";
+         csv.append(events.get(i).toCsvRow()).append('\n');
       }
-      return csv;
+      return csv.toString();
    }
 
    public boolean exportCsv(String filePath){
-      try {
-         PrintWriter out = new PrintWriter(filePath);
-         out.print(toCsv());
-         out.close();
+      try(BufferedWriter out = Files.newBufferedWriter(Path.of(filePath))){
+         out.write(SimEvent.csvHeader());
+         out.write('\n');
+         for(SimEvent event : events){
+            out.write(event.toCsvRow());
+            out.write('\n');
+         }
          return true;
-      } catch (FileNotFoundException e){
+      } catch(IOException e){
          System.out.println("Could not write " + filePath);
          return false;
       }
