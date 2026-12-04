@@ -455,7 +455,7 @@ public class Dashboard extends JPanel {
       if(!prepareEdit()) return;
       try {
          RunExports.writeRun(processManager, controller, "exports/current");
-         info("Saved manager results, metrics and shared event evidence to exports/current.\nTo reload process inputs, copy them into data/scenarios first.");
+         info("Saved the run summary, CPU Gantt image, manager tables and event log to exports/current.\nTo reload process inputs, copy them into data/scenarios first.");
       } catch(Exception exception){
          error("Export failed: " + exception.getMessage());
       }

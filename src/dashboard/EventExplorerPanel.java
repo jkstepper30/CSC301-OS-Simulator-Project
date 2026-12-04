@@ -64,7 +64,7 @@ public class EventExplorerPanel extends JPanel {
       top.add(filterButton);
       top.add(clearButton);
       add(countLabel, BorderLayout.SOUTH);
-      searchField.setToolTipText("Search entity, event type, message or correlation ID");
+      searchField.setToolTipText("Search any visible field, including time in ms, outcome, security severity or scenario");
       add(top, BorderLayout.NORTH);
 
       // same order as SimEvent.toRow(), just easier to read than the csv names

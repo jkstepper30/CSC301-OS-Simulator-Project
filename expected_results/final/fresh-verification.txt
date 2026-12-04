@@ -1,0 +1,24 @@
+Group 6 | Final source verification | December 2026
+Local final candidate based on eac34ff9f1c8a9da64defc6276d1622cdebbf3e2 with subsequent local changes.
+
+Two separate fresh extractions of the source ZIP on Windows were built and run.
+JDK                          Automated tests     Integrated finish    Experiment replay
+Temurin 17.0.21.1             723 / 723           27.8 ms              1,574 reference rows matched
+Temurin 21.0.10               723 / 723           27.8 ms              1,574 reference rows matched
+
+Commands run in each extracted folder:
+  sim.bat test
+  sim.bat demo
+  java -cp out tools/FinalExperiments.java
+
+On each JDK the ordered exports/current/events.csv matched the sample export byte for byte.
+Both exports/final-experiments/measurements.csv files matched the reference across 74 case labels.
+The Windows verification helper also passed when launched as src/verify-windows.cmd.
+
+Fingerprints for this local build
+Source and input SHA-256: d540a5f32251c52cde91b646f859daced44be0771033863a93e4106c08092031
+Computed over 111 files in src/, tools/ and data/, plus sim.bat, sim.sh and .github/workflows/tests.yml. Excludes .gitkeep and compiled classes. For each path in sorted forward-slash order, hash its UTF-8 relative path, a NUL byte, the original file bytes and a NUL byte.
+Integrated events CSV SHA-256: b548deb730502abfee3c4b9486a25a45ff85bf4e79e43387f90d5ec922b2f7f7
+Expected measurements CSV SHA-256: 6fe612dfe103bf444e7066426304f48ee9550d759d11628b55b4b692f6158851
+
+The current local candidate still needs its own reviewed GitHub tag and CI run. The 717-test records in historical-ci belong to the earlier base commit.

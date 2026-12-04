@@ -1,0 +1,159 @@
+Group 6 OS Simulator
+M4 shared requests
+Run state: FINISHED
+Seed: 42
+Simulated time (ms): 27.8
+Events: 145
+
+Process
+processes (count): 2
+completed (count): 2
+ready queue (count): 0
+maximum ready queue (count): 2
+average ready queue (count): 0.0036
+elapsed time (ms): 27.8
+useful CPU time (ms): 7.5
+idle time (ms): 20.3
+context-switch overhead (ms): 0
+useful CPU utilization (%): 26.9784
+throughput (processes/ms): 0.0719
+average turnaround (ms): 18.7500
+average waiting (ms): 0.0500
+average response (ms): 0.0500
+dispatches (count): 14
+preemptions (count): 0
+time unit: 1 tick = 0.1 ms
+average population: completed processes only
+
+Memory
+references (count): 3
+submitted references (count): 3
+loaded trace references (count): 0
+hits (count): 0
+faults (count): 3
+evictions (count): 0
+hit rate (%): 0.0000
+fault rate (%): 100.0000
+average access time (ms): 5.1000
+average service time (ms): 5.1000
+average queue wait (ms): 0.0000
+completed service cost (ms): 15.3
+last completion (ms): 20.7
+queued requests (count): 0
+active requests (count): 0
+page size (bytes): 256
+frames (count): 3
+mode: process
+page identity: private page number per owner
+frames reclaimed (count): 3
+time unit: 1 tick = 0.1 ms
+metric population: completed references only; access time includes queue wait
+
+File
+commands loaded (count): 0
+completed operations (count): 6
+successful operations (count): 5
+failed operations (count): 1
+queued requests (count): 0
+active requests (count): 0
+bytes read: 5
+bytes written: 5
+files created (count): 2
+files deleted (count): 0
+directories created (count): 1
+directories deleted (count): 0
+files (count): 2
+directories including root (count): 2
+storage used (bytes): 5
+total service time (ms): 6
+average request latency (ms): 1.0000
+mkdir operations (count): 1
+mkdir successful (count): 1
+mkdir failed (count): 0
+mkdir average latency (ms): 1.0000
+ls operations (count): 0
+ls successful (count): 0
+ls failed (count): 0
+ls average latency (ms): 0.0000
+mkfile operations (count): 2
+mkfile successful (count): 2
+mkfile failed (count): 0
+mkfile average latency (ms): 1.0000
+write operations (count): 2
+write successful (count): 1
+write failed (count): 1
+write average latency (ms): 1.0000
+append operations (count): 0
+append successful (count): 0
+append failed (count): 0
+append average latency (ms): 0.0000
+cat operations (count): 1
+cat successful (count): 1
+cat failed (count): 0
+cat average latency (ms): 1.0000
+rm operations (count): 0
+rm successful (count): 0
+rm failed (count): 0
+rm average latency (ms): 0.0000
+rmdir operations (count): 0
+rmdir successful (count): 0
+rmdir failed (count): 0
+rmdir average latency (ms): 0.0000
+chmod operations (count): 0
+chmod successful (count): 0
+chmod failed (count): 0
+chmod average latency (ms): 0.0000
+permission model: owner/other; group bits stored but not used; root bypass
+
+Security
+successful logins: 1
+failed logins: 0
+allowed operations: 13
+denied operations: 2
+policy changes: 0
+alerts: 2
+INFO: 14
+WARNING: 2
+HIGH: 2
+
+Device
+completed (count): 2
+failed (count): 0
+canceled (count): 0
+disk travel (cylinders): 5
+
+Network
+sent (packets): 3
+delivered (packets): 2
+dropped (packets): 1
+queued (packets): 0
+delivery (%): 66.667
+drop (%): 33.333
+throughput (bytes/ms): 7.194
+mean delivery delay (ms): 1.100
+mean delay jitter (ms): 0.000
+A sent / received: 3 / 0
+A bytes sent / received: 600 / 0
+B sent / received: 0 / 0
+B bytes sent / received: 0 / 0
+C sent / received: 0 / 2
+C bytes sent / received: 0 / 200
+D sent / received: 0 / 0
+D bytes sent / received: 0 / 0
+
+Parallel
+core 0 useful utilization (%): 9.346
+core 1 useful utilization (%): 14.019
+tasks complete: 3/3
+elapsed (ms): 10.7
+throughput (tasks/ms): 0.280
+useful core time (ms): 2.500
+core overhead (ms): 0.000
+idle core time (ms): 18.900
+creation latency (summed task-ms): 0.000
+dependency transfers (summed task-ms): 0.000
+load imbalance, max-minus-min useful time (ms): 0.5
+shared counter / completed increments: 0/0
+synchronization waits: 1
+deadlock: none
+sem/slots: owners [], waiting []

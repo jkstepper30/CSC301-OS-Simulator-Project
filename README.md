@@ -1,135 +1,62 @@
-# Group 6 OS Simulator | Milestone 4
-Six manager workspaces and Parallel Computing share a deterministic 0.1 ms clock. For architecture, worked examples and the final-month experiment plan, see [the submission report](M4-Submission.docx).
+# Group 6 OS Simulator
 
-## Run the simulator
+CSC 301, Operating Systems I, Hampton University. This Java desktop simulator runs six operating-system managers and a parallel-computing workspace on one discrete-event clock. A process can request a page, read a file, wait for disk or network service, or start a parallel job. The event log records what happens to each caller.
 
-Extract the full build. From the project folder, use a JDK 17 or 21 with java and javac on PATH.
+## Start from the extracted source folder
 
-| Task | Windows | macOS or Linux |
+Install a JDK with `java` and `javac` on PATH. Java 17 and 21 are the supported versions. The dashboard uses Swing and Java2D from the JDK. The build uses the launch scripts and does not download application dependencies. Extract the entire source ZIP to a writable folder. Open the folder that contains `sim.bat`, `sim.sh`, `src` and `data`.
+
+| Task | Windows PowerShell | macOS or Linux |
 |---|---|---|
-| Dashboard | `sim.bat` | `sh sim.sh` |
-| Automated tests | `sim.bat test` | `sh sim.sh test` |
-| Integrated demo and CSV export | `sim.bat demo` | `sh sim.sh demo` |
+| Check installed JDK | `java -version` and `javac -version` | `java -version` and `javac -version` |
+| Open the dashboard | `.\sim.bat` | `sh sim.sh` |
+| Build only | `.\sim.bat build` | `sh sim.sh build` |
+| Run the tests | `.\sim.bat test` | `sh sim.sh test` |
+| Run the integrated case and export it | `.\sim.bat demo` | `sh sim.sh demo` |
 
-Load the M4 integration scenario, step once, then run to completion. At 27.8 ms both processes have terminated. Check Security for two denials, Memory for three reclaimed frames, and Network for two deliveries and one drop. Scenario Builder saves applied inputs and reopens them at time zero. Independent fixtures are in `data/m4/`. [Test record](expected_results/m4_tests.txt) · [Recorded demo](docs/m4_dashboard_demo.mp4)
+On Windows, double-clicking `sim.bat` also starts the dashboard. For the Windows verification helper, run `.\src\verify-windows.cmd`. The ordinary test command exits with a nonzero status if a test fails. After a build, run `java -cp out tools/FinalExperiments.java` to reproduce the final experiment set. Its default output directory is `exports/final-experiments/`. The reference measurements are in `expected_results/final/measurements.csv`.
 
-## Contribution and peer review
+## A first run
 
-| Change | Author / reviewer | Review evidence                                                                   |
-|---|---|-----------------------------------------------------------------------------------|
-| Functional build and dashboard | Jonah / Jude | `11/25 peer-approved PR and local windows/mac testing`                            |
-| Windows verification | Jude / Jonah | `11/25 peer-approved PR and local windows/mac testing` |
+1. In the upper command bar choose **Load scenario → Load M4 Integration**. The preset uses seed 42, FCFS and a 1000 ms horizon. The left rail changes to **Process Manager**.
+2. Choose **Run settings → Animation speed → Fast → OK**. **Step** settles one event timestamp. **Run** continues until the workload finishes or the horizon is reached. The bottom status bar shows simulated time.
+3. At **27.8 ms**, open **Event Explorer** in the left rail. Choose **Network** in the Manager list, enter **AB** beside **Search events**, then click **Filter**. AB goes down at 1.5 ms and recovers at 4.5 ms. **Clear Filter** restores the full history.
+4. Choose **Security Manager → Audit log**. Set severity to **WARNING** and click **Filter**. The denied guest file write completes at 7.2 ms. Under **File Manager → Operation history**, the authorized read at 26.8 ms still returns `Hello`.
+5. Click **Export run** in the top command bar and dismiss the confirmation. Open `exports/current/events.csv` from the source folder. The final rows record process termination and frame reclamation at 27.8 ms. To retain more than one export, copy this run directory before exporting again.
 
+## Inputs and comparisons
 
-## Sourced tools
+Use a fresh dashboard window for an independent experiment. In a manager, enter its relative path in **File to import** and click **Validate and load**. Change policy or settings and click **Apply settings and reset** before running. Covered examples include:
 
-**T1 · Course materials.** CSC 301 project outline, Canvas M4 requirements, submitted M3 build and Dr. Williams’s November 18 feedback guided scope and expected evidence.
+| Example | File | What to inspect |
+|---|---|---|
+| CPU scheduling | `data/samples/processes_six_io.csv` | FCFS vs RR in **Results / Compare**. Set quantum to 1 ms and contextSwitch to 0 for the presentation comparison. |
+| Paging | `data/m3/trace.txt` | Use trace mode, 256-byte pages, 3 frames. Compare FIFO, LRU and Optimal on the same twelve references. |
+| Files | `data/m3/fs_script.txt` | Script mode. Operation history records 15 successes and 2 intentional errors. |
+| Users and permissions | `data/m4/security.json` | Demo users and roles. Login and authorization decisions appear in the audit. These are classroom identities. |
+| Devices and network | `data/m4/devices.json`, `data/m4/network.json` | Device or Network fixture mode. Inspect disk movement, queued requests, route history and link status. |
+| Parallel computing | `data/m4/parallel_tasks.csv` | Standalone mode. Compare global vs static assignment at 1, 2 and 4 cores. |
+| Full scenario | `data/final/integrated_scenario.json` | In **Scenario Builder**, use **Open scenario**. Applied inputs and settings restart at zero. |
 
-**T2 · GenAI.** From November 18–25, OpenAI ChatGPT assisted with tests, documentation, source discovery and packaging. Verification included worked traces and Java test runs. Student Modifications and review include Student changes to proposed ideas and rejected suggestions.
+The dashboard accepts process CSV or JSON, address traces, command scripts, JSON device/network/security inputs and CSV task graphs. **Scenario Builder → Save applied scenario** stores a portable `.scenario` file with the applied data. Edited text or cells must be validated and applied before saving. **Testing Center → Suite → Run tests** uses the same test runner as the scripts. **Export test evidence** writes `exports/test_results.csv`.
 
-**T3 · Build and evidence.** Temurin 21.0.10+7 compiled the original Java 17 target. Java 17 and 21 were used for local regression checks. Git and GitHub Actions support release verification. Python, Pillow and FFmpeg supported the original demonstration and packaging.
+## Where to find the work
 
-### GenAI prompts
+- `src/engine/` owns the clock, queue, event records, controller and scenario format. `src/model/` contains shared data records.
+- `src/managers/` implements the six managers and parallel tasks. `src/dashboard/` contains the Swing workspaces, charts, comparison views and exporters.
+- `src/tests/`, `data/` and `expected_results/` contain executable checks, inputs and independent expectations. `.github/workflows/tests.yml` builds, runs tests and exports an integrated run on Windows and Ubuntu with Java 17 and 21.
+- See the **Technical Design Document** for the architecture and the **User Guide** for operating instructions. Appendix A of the **Final Project Report** contains the submitted Sourced Tools and research entries from Milestones 1–4.
 
+## Build and release evidence
 
-**G1 · Finding evidence for integration.**
+The repository is public. The [M4 release](https://github.com/jkstepper30/CSC301-OS-Simulator-Project/releases/tag/milestone-4) points to `30d9e0fbb153e4d8bcd59b11b9688abc41b815d9`. [M4 peer review](https://github.com/jkstepper30/CSC301-OS-Simulator-Project/pull/3) · [Java 17 CI](https://github.com/jkstepper30/CSC301-OS-Simulator-Project/actions/runs/45758362355/job/139702243872) · [Java 21 CI](https://github.com/jkstepper30/CSC301-OS-Simulator-Project/actions/runs/45758362355/job/139702243651).
 
-> Professor recommended that we “Complete and integrate the Security, Device, Network, and Parallel Computing managers.” Find an introductory reading and a primary reference for authorization and I/O completion. Help me draw one timeline where a guest request is denied and one where an authorized caller blocks and wakes. Which manager owns each decision, and which state should I inspect before and after?
+The local final candidate builds on `eac34ff9f1c8a9da64defc6276d1622cdebbf3e2` and includes subsequent local changes. The [base commit](https://github.com/jkstepper30/CSC301-OS-Simulator-Project/commit/eac34ff9f1c8a9da64defc6276d1622cdebbf3e2) passed [Java 17 CI](https://github.com/jkstepper30/CSC301-OS-Simulator-Project/actions/runs/45758477210/job/139702620921) and [Java 21 CI](https://github.com/jkstepper30/CSC301-OS-Simulator-Project/actions/runs/45758477210/job/139702620596). Those hosted runs belong to that commit. Use the source archive to run the local candidate independently. The final tag and its hosted run links are pending team review and publication. The M4 release and its hosted test results can be opened without signing in.
 
-**G2 · Checking disk scheduling by hand.**
+Fresh Windows extractions passed **723/723** checks on both Temurin JDK 17.0.21.1 and 21.0.10. Both reproduced the **27.8 ms** integrated run and every row in the experiment reference. See `expected_results/final/fresh-verification.txt`. After extraction, read `expected_results/final/test-output.txt` and `expected_results/final/sample-export/` for the local suite and exported event log, configuration, CPU Gantt PNG, and run summary. The two Windows records under `expected_results/final/historical-ci/` preserve the base commit’s 717/717 Java 17 and 21 runs for offline inspection.
 
-> For the M4 device requirement, find a walkthrough and a textbook explanation of FCFS, SSTF and SCAN. Start the disk at cylinder 50 with pending requests 40, 70 and 10, moving upward on cylinders 0–99. Show how to calculate movement until the last request completes. Where do SCAN and LOOK diverge, and what would change if a request arrived during service?
+## Scope and license notes
 
-**G3 · Distinguishing network failures.**
+All CPU bursts, file contents, identities, packets, faults and latencies are simulated. Times are recorded in 0.1 ms units. The parallel model schedules tasks on virtual cores. Optimal replacement requires a known future reference trace. The file tree and security audit last for the current run. Dashboard exports retain the evidence across runs. For long logs, Event Explorer displays the latest 2,000 matching records and the complete run log stays available in CSV.
 
-> Find a source that explains packet lifetime and an introductory resource about bounded FIFO and priority queues. If a 400-byte packet enters a 100-byte/ms link at 0.1 ms and the link fails at 1.5 ms, which outcomes can we predict from arithmetic and which depend on our failure policy? Suggest separate inputs for buffer overflow, TTL expiration and an unreachable destination.
-
-**G4 · Testing parallel correctness.**
-
-> Professor wrote, “Add multicore scheduling, synchronization, race-condition, and deadlock demonstrations.” Find a textbook example I can use to learn the difference between a lost update and deadlock. Ask me to interleave two increments, repeat with a mutex, and draw a wait-for cycle for two locks. What should the simulator show while the dashboard remains responsive?
-
-**G5 · Checking reclamation and replay.**
-
-> The professor suggested private address spaces and frame reclamation if time allowed, and separately asked us to finish Scenario Builder save and reload. Help me design a fixture in which two processes use virtual page zero and only one exits. Which frames should survive? Which saved inputs and ordered events should agree after reopening, and which runtime state should restart?
-
-**G6 · Learning Windows UI and Swing behavior.**
-
-> Trying tot update UI to a Windows 11 Explorer-style dashboard. Find Microsoft guidance on type hierarchy and keyboard navigation, plus a forum iscussion and Java documentation on Swing responsiveness. How can I verify focus, readable headers and a usable Pause control at 100% and 125% scaling? Which observations need an actual Windows machine?
-
-**G7 · Reproducing the build without a local compiler.**
-## Sourced tools
-
-**T1 · Course materials.** CSC 301 project outline, Canvas M4 requirements, submitted M3 build and Dr. Williams’s November 18 feedback guided scope and expected evidence.
-
-**T2 · GenAI.** From November 18–25, OpenAI ChatGPT assisted with tests, documentation, source discovery and packaging. Verification included worked traces and Java test runs. Student Modifications and review include Student changes to proposed ideas and rejected suggestions.
-
-**T3 · Build and evidence.** Temurin 21.0.10+7 compiled the original Java 17 target. Java 17 and 21 were used for local regression checks. Git and GitHub Actions support release verification. Python, Pillow and FFmpeg supported the original demonstration and packaging.
-
-### GenAI prompts
-
-
-**G1 · Finding evidence for integration.**
-
-> Professor recommended that we “Complete and integrate the Security, Device, Network, and Parallel Computing managers.” Find an introductory reading and a primary reference for authorization and I/O completion. Help me draw one timeline where a guest request is denied and one where an authorized caller blocks and wakes. Which manager owns each decision, and which state should I inspect before and after?
-
-**G2 · Checking disk scheduling by hand.**
-
-> For the M4 device requirement, find a walkthrough and a textbook explanation of FCFS, SSTF and SCAN. Start the disk at cylinder 50 with pending requests 40, 70 and 10, moving upward on cylinders 0–99. Show how to calculate movement until the last request completes. Where do SCAN and LOOK diverge, and what would change if a request arrived during service?
-
-**G3 · Distinguishing network failures.**
-
-> Find a source that explains packet lifetime and an introductory resource about bounded FIFO and priority queues. If a 400-byte packet enters a 100-byte/ms link at 0.1 ms and the link fails at 1.5 ms, which outcomes can we predict from arithmetic and which depend on our failure policy? Suggest separate inputs for buffer overflow, TTL expiration and an unreachable destination.
-
-**G4 · Testing parallel correctness.**
-
-> Professor wrote, “Add multicore scheduling, synchronization, race-condition, and deadlock demonstrations.” Find a textbook example I can use to learn the difference between a lost update and deadlock. Ask me to interleave two increments, repeat with a mutex, and draw a wait-for cycle for two locks. What should the simulator show while the dashboard remains responsive?
-
-**G5 · Checking reclamation and replay.**
-
-> The professor suggested private address spaces and frame reclamation if time allowed, and separately asked us to finish Scenario Builder save and reload. Help me design a fixture in which two processes use virtual page zero and only one exits. Which frames should survive? Which saved inputs and ordered events should agree after reopening, and which runtime state should restart?
-
-**G6 · Learning Windows UI and Swing behavior.**
-
-> Trying tot update UI to a Windows 11 Explorer-style dashboard. Find Microsoft guidance on type hierarchy and keyboard navigation, plus a forum iscussion and Java documentation on Swing responsiveness. How can I verify focus, readable headers and a usable Pause control at 100% and 125% scaling? Which observations need an actual Windows machine?
-
-**G7 · Reproducing the build without a local compiler.**
-
-> The professor said, “The review environment did not include a Java compiler, so the test suite could not be rerun locally.” She recommended running GitHub Actions on Java 17 and 21 and keeping the successful links. Find GitHub documentation for a build matrix and artifacts. What evidence would let her inspect a run and identify its exact source revision?
-
-## Literature and source review
-
-ChatGPT helped find sources to review based on milestone 4 deliverables, and milestone 3 professor feedback. These sources helped inform implementation decisions and test cases.
-
-**R1 · GeeksforGeeks.** This tutorial explains how FCFS follows arrival order and SSTF selects the nearest pending cylinder. DeviceTests.java and data/m4/devices.json. [Disk Scheduling Algorithms](https://www.geeksforgeeks.org/operating-systems/disk-scheduling-algorithms/)
-
-**R2 · Stack Overflow contributors.** The answer follows a concrete freeze back to a sleep on Swing’s event thread. Dashboard.java and Testing Center.  [Why is my thread not working properly in Swing?](https://stackoverflow.com/questions/44086566/why-is-my-thread-not-working-properly-in-swing)
-
-**R3 · Remzi H. Arpaci-Dusseau and Andrea C. Arpaci-Dusseau.** The chapter distinguishes failures of atomicity from deadlock and illustrates how inconsistent lock acquisition order can create a cycle. ParallelTests.java and the race, mutex and deadlock fixtures.  [Operating Systems: Three Easy Pieces — Common Concurrency Problems](https://pages.cs.wisc.edu/~remzi/OSTEP/threads-bugs.pdf)
-
-**R4 · OWASP Cheat Sheet Series.** OWASP separates authentication from authorization and recommends checking access for each request. SecurityTests.java and IntegrationTests.java.  [Authorization Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html)
-
-**R5 · Fred Baker, editor; RFC Editor.** The forwarding rules explain how TTL bounds a datagram’s lifetime and when an expired datagram is discarded. NetworkTests.java and data/m4/network.json. [RFC 1812 — Requirements for IP Version 4 Routers, §5.3.1](https://www.rfc-editor.org/rfc/rfc1812#section-5.3.1)
-
-**R6 · Microsoft Learn.** Microsoft describes how size, weight and spacing establish hierarchy and identifies Segoe UI Variable as the Windows system font. WorkspaceTheme.java and OverviewPanel.java. [Typography in Windows](https://learn.microsoft.com/en-us/windows/apps/design/signature-experiences/typography)
-
-**R7 · GitHub Docs.** A matrix expands configuration values into separate job combinations. .github/workflows/tests.yml and the peer-review record. [Running variations of jobs in a workflow](https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/run-job-variations)
-
-> The professor said, “The review environment did not include a Java compiler, so the test suite could not be rerun locally.” She recommended running GitHub Actions on Java 17 and 21 and keeping the successful links. Find GitHub documentation for a build matrix and artifacts. What evidence would let her inspect a run and identify its exact source revision?
-
-## Literature and source review
-
-ChatGPT helped find sources to review based on milestone 4 deliverables, and milestone 3 professor feedback. These sources helped inform implementation decisions and test cases.
-
-**R1 · GeeksforGeeks.** This tutorial explains how FCFS follows arrival order and SSTF selects the nearest pending cylinder. DeviceTests.java and data/m4/devices.json. [Disk Scheduling Algorithms](https://www.geeksforgeeks.org/operating-systems/disk-scheduling-algorithms/)
-
-**R2 · Stack Overflow contributors.** The answer follows a concrete freeze back to a sleep on Swing’s event thread. Dashboard.java and Testing Center.  [Why is my thread not working properly in Swing?](https://stackoverflow.com/questions/44086566/why-is-my-thread-not-working-properly-in-swing)
-
-**R3 · Remzi H. Arpaci-Dusseau and Andrea C. Arpaci-Dusseau.** The chapter distinguishes failures of atomicity from deadlock and illustrates how inconsistent lock acquisition order can create a cycle. ParallelTests.java and the race, mutex and deadlock fixtures.  [Operating Systems: Three Easy Pieces — Common Concurrency Problems](https://pages.cs.wisc.edu/~remzi/OSTEP/threads-bugs.pdf)
-
-**R4 · OWASP Cheat Sheet Series.** OWASP separates authentication from authorization and recommends checking access for each request. SecurityTests.java and IntegrationTests.java.  [Authorization Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html)
-
-**R5 · Fred Baker, editor; RFC Editor.** The forwarding rules explain how TTL bounds a datagram’s lifetime and when an expired datagram is discarded. NetworkTests.java and data/m4/network.json. [RFC 1812 — Requirements for IP Version 4 Routers, §5.3.1](https://www.rfc-editor.org/rfc/rfc1812#section-5.3.1)
-
-**R6 · Microsoft Learn.** Microsoft describes how size, weight and spacing establish hierarchy and identifies Segoe UI Variable as the Windows system font. WorkspaceTheme.java and OverviewPanel.java. [Typography in Windows](https://learn.microsoft.com/en-us/windows/apps/design/signature-experiences/typography)
-
-**R7 · GitHub Docs.** A matrix expands configuration values into separate job combinations. .github/workflows/tests.yml and the peer-review record. [Running variations of jobs in a workflow](https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/run-job-variations)
+The project is Group 6 coursework. The source distribution has no separate reuse license. A JDK is installed separately under its provider’s license. `actions/checkout`, `actions/setup-java` and `actions/upload-artifact` are referenced by CI under their respective licenses. The accompanying project report identifies sources, tools and contributions by milestone.

@@ -1,0 +1,11 @@
+setting,value
+scenario,M4 shared requests
+seed,42
+stop_ms,1000
+time_unit_ms,0.1
+policy,FCFS
+quantum,4
+contextSwitch,0
+agingInterval,5
+agingStep,1
+priorityPreemptive,true

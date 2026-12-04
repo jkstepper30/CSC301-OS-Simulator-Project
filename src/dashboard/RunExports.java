@@ -18,9 +18,15 @@ import model.SimProcess;
 import java.io.File;
 import java.io.IOException;
 import java.io.PrintWriter;
+import java.awt.Graphics2D;
+import java.awt.image.BufferedImage;
+import javax.imageio.ImageIO;
+import javax.swing.SwingUtilities;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.nio.file.Files;
+import java.nio.file.Path;
 
 public class RunExports {
    public static String csvCell(String text){
@@ -85,6 +91,45 @@ public class RunExports {
             writeTable(folder + "/cores.csv", new String[]{"core","task","activity","start_tick","end_tick"}, parallel.getGanttRows());
          }
       }
+      writeSummary(controller, Path.of(directory, "summary.txt"));
+      writeCpuChart(manager, new File(directory, "cpu_gantt.png"));
+   }
+
+   private static void writeSummary(SimulationController sim, Path path) throws IOException {
+      StringBuilder text = new StringBuilder();
+      text.append("Group 6 OS Simulator\n").append(sim.getScenarioName()).append('\n');
+      text.append("Run state: ").append(sim.getRunState()).append("\nSeed: ").append(sim.getSeed());
+      text.append("\nSimulated time (ms): ").append(SimTime.format(sim.getClock().getTime()));
+      text.append("\nEvents: ").append(sim.getLog().size()).append('\n');
+      for(Manager manager : sim.getManagers()){
+         text.append('\n').append(manager.getName()).append('\n');
+         HashMap<String,String> values = manager.metrics();
+         for(String key : values.keySet()) text.append(key).append(": ").append(values.get(key)).append('\n');
+      }
+      Files.writeString(path, text);
+   }
+
+   private static void writeCpuChart(final ProcessManager manager, File target) throws IOException {
+      final BufferedImage image = new BufferedImage(1200, 155, BufferedImage.TYPE_INT_RGB);
+      Runnable draw = new Runnable(){
+         public void run(){
+            GanttPanel chart = new GanttPanel(manager);
+            chart.setSize(image.getWidth(), image.getHeight());
+            Graphics2D graphics = image.createGraphics();
+            try { chart.paint(graphics); }
+            finally { graphics.dispose(); }
+         }
+      };
+      try {
+         if(SwingUtilities.isEventDispatchThread()) draw.run();
+         else SwingUtilities.invokeAndWait(draw);
+      } catch(InterruptedException error){
+         Thread.currentThread().interrupt();
+         throw new IOException("CPU chart export interrupted", error);
+      } catch(java.lang.reflect.InvocationTargetException error){
+         throw new IOException("Could not draw CPU chart", error.getCause());
+      }
+      if(!ImageIO.write(image, "png", target)) throw new IOException("Could not write CPU chart");
    }
 
    public static void writeProcess(ProcessManager manager, long seed, int stop, String scenario, String directory) throws IOException {

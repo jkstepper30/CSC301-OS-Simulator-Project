@@ -96,6 +96,10 @@ public class ScenarioTests {
          check(rows, "all embedded inputs and settings round-trip", true, inputs.equals(ScenarioFile.capture(second)));
          second.runToEnd();
          check(rows, "replay reproduces ordered events", true, first.getLog().toCsv().equals(second.getLog().toCsv()));
+         SimulationController portable = ScenarioFile.open(Path.of("data/final/integrated_scenario.json"));
+         portable.runToEnd();
+         check(rows, "JSON scenario replays every event in order", true,
+            first.getLog().toCsv().equals(portable.getLog().toCsv()));
          ProcessManager process = (ProcessManager) first.getManager("Process");
          check(rows, "student completes mixed workload", "TERMINATED", process.getProcesses().get(0).getState());
          check(rows, "guest completes after denials", "TERMINATED", process.getProcesses().get(1).getState());
